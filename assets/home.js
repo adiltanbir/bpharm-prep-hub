@@ -1,8 +1,8 @@
 const subjects = [
-  { id: 'ima', code: 'BP 701 T', name: 'Instrumental Methods of Analysis', icon: 'flask', tone: 'teal',
+  { id: 'ima', code: 'BP 701 T', name: 'Instrumental Methods of Analysis', short: 'IMA', icon: 'flask', tone: 'teal',
     description: 'Spectroscopy, chromatography, and pharmaceutical analysis.',
-    mcq: { url: 'https://imamcq.netlify.app/', count: 150, sets: 15, external: true } },
-  { id: 'ip2', code: 'BP 702 T', name: 'Industrial Pharmacy II', icon: 'factory', tone: 'blue',
+    mcq: { url: 'ima-mcq.html', count: 150, sets: 15, key: 'bp701t_ima_mcq_state_v2_150' } },
+  { id: 'ip2', code: 'BP 702 T', name: 'Industrial Pharmacy II', short: 'IP II', icon: 'factory', tone: 'blue',
     description: 'Scale-up, technology transfer, quality systems, and drug regulation.',
     mcq: { url: 'ip2-mcq.html', count: 119, sets: 12, key: 'bp702t_ip2_mcq_state_v1' },
     pyq: { url: 'ip2-pyq.html', count: 87, sets: 5, topics: 17, key: 'bp702t_ip2_pyq_done_v1' } },
@@ -72,8 +72,10 @@ function syncNavigation() {
 }
 
 function renderProgress() {
-  document.querySelector('#progress-cards').innerHTML = Object.entries(modes).map(([key, mode]) => {
-    const resource = localSubject[key];
+  const cards = [];
+  for (const subject of subjects) for (const [key, mode] of Object.entries(modes)) {
+    const resource = subject[key];
+    if (!resource) continue;
     let completed = null;
     try {
       const saved = JSON.parse(localStorage.getItem(resource.key) || '{}');
@@ -81,11 +83,12 @@ function renderProgress() {
       completed = Math.min(resource.count, entries.filter(([id, value]) => key === 'mcq' ? /^\d+$/.test(id) && Number(id) >= 1 && Number(id) <= resource.count && Number.isInteger(value) && value >= 0 && value < 4 : /^\d+-\d+-\d+$/.test(id) && value).length);
     } catch {}
     const verb = key === 'mcq' ? 'attempted' : 'marked prepared';
-    const percent = Math.round(completed / resource.count * 100);
-    return `<article class="progress-card"><div class="progress-top">${iconBox(mode.icon, mode.tone)}<h3>${mode.title}</h3></div>
-      ${completed === null ? '<p>Saved progress is unavailable in this browser.</p>' : `<div class="progress-label"><span><strong>${completed} / ${resource.count}</strong> ${verb}</span><span>${percent}%</span></div><progress value="${completed}" max="${resource.count}" aria-label="${mode.title}: ${verb}"></progress>`}
-      <a href="${resource.url}" class="text-action">${completed ? 'Continue studying' : mode.action} ${icon('arrow')}</a></article>`;
-  }).join('');
+    const percent = completed === null ? 0 : Math.round(completed / resource.count * 100);
+    cards.push(`<article class="progress-card"><div class="progress-top">${iconBox(mode.icon, mode.tone)}<h3>${subject.short || subject.code} · ${mode.title}</h3></div>
+      ${completed === null ? '<p>Saved progress is unavailable in this browser.</p>' : `<div class="progress-label"><span><strong>${completed} / ${resource.count}</strong> ${verb}</span><span>${percent}%</span></div><progress value="${completed}" max="${resource.count}" aria-label="${subject.name} ${mode.title}: ${verb}"></progress>`}
+      <a href="${resource.url}" class="text-action">${completed ? 'Continue studying' : mode.action} ${icon('arrow')}</a></article>`);
+  }
+  document.querySelector('#progress-cards').innerHTML = cards.join('');
 }
 
 subjectCards.addEventListener('click', event => {

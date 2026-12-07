@@ -91,3 +91,5 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 @media(max-width:360px){.subject-grid{grid-template-columns:1fr}.hero-art{height:120px}.hero-actions .button{width:100%}}
 @media(min-width:365px) and (max-width:570px){.hero-actions .button{padding-inline:10px;font-size:.81rem;gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.progress-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
