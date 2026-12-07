@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BP 702 T — Industrial Pharmacy II | Topic-wise PYQ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏭%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fafafa;--surface:#fff;--soft:#f4f4f5;--border:#e4e4e7;--text:#18181b;--muted:#71717a;--accent:#18181b;--on-accent:#fff;
+    --ok:#15803d;--ok-bg:#f0fdf4;--warn:#854d0e;--warn-bg:#fefce8;--info:#1d4ed8;--info-bg:#eff6ff;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--surface:#18181b;--soft:#1f1f23;--border:#2e2e33;--text:#f4f4f5;--muted:#a1a1aa;--accent:#e4e4e7;--on-accent:#18181b;
+    --ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--warn:#fcd34d;--warn-bg:rgba(245,158,11,.14);--info:#93c5fd;--info-bg:rgba(59,130,246,.16);color-scheme:dark}}
+  :root[data-theme="dark"]{--bg:#0f0f11;--surface:#18181b;--soft:#1f1f23;--border:#2e2e33;--text:#f4f4f5;--muted:#a1a1aa;--accent:#e4e4e7;--on-accent:#18181b;
+    --ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--warn:#fcd34d;--warn-bg:rgba(245,158,11,.14);--info:#93c5fd;--info-bg:rgba(59,130,246,.16);color-scheme:dark}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:40}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--border)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+  .back{font-size:.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .back:hover{color:var(--text)}
+  .title-row{display:flex;align-items:center;gap:8px;margin-top:2px}
+  .code{font-size:.72rem;padding:1px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--border);font-weight:500}
+  h1{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+  .sub{font-size:.75rem;color:var(--muted);margin-top:1px}
+  .btn{font:inherit;font-size:.78rem;font-weight:500;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn:hover{background:var(--soft)}
+  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+  main{padding-top:18px;padding-bottom:70px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+  .stat b{font-size:1.15rem;font-weight:600;display:block}
+  .stat span{font-size:.72rem;color:var(--muted)}
+  .bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+  .tools{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px;min-width:44px}
+  .chip{font:inherit;font-size:.76rem;padding:5px 11px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:.15s}
+  .chip:hover{color:var(--text);border-color:var(--muted)}
+  .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .search{flex:1;min-width:200px;font:inherit;font-size:.84rem;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+  details.unit{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  details.unit>summary{list-style:none;cursor:pointer;background:var(--soft);padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+  details.unit>summary::-webkit-details-marker{display:none}
+  .ut{font-size:.93rem;font-weight:600}
+  .um{font-size:.72rem;color:var(--muted);display:flex;gap:10px;align-items:center}
+  .topic{padding:14px 16px;border-top:1px solid var(--border)}
+  .th{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .tt{font-size:.84rem;font-weight:600}
+  .tm{font-size:.7rem;color:var(--muted)}
+  .hot{color:var(--warn);background:var(--warn-bg);padding:1px 7px;border-radius:99px;font-weight:500}
+  .q{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--border)}
+  .q:first-of-type{border-top:0}
+  .q input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;flex:none;cursor:pointer}
+  .qt{font-size:.88rem;flex:1;min-width:0}
+  .q.done .qt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--border)}
+  .bd{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+  .b{font-size:.68rem;padding:1px 8px;border-radius:99px;border:1px solid var(--border);white-space:nowrap}
+  .b.m{background:var(--warn-bg);color:var(--warn);border-color:transparent;font-family:"JetBrains Mono",monospace}
+  .b.e{background:var(--soft);color:var(--muted)}
+  .b.s{background:var(--info-bg);color:var(--info);border-color:transparent}
+  .b.r{background:var(--ok-bg);color:var(--ok);border-color:transparent;font-weight:500}
+  .empty{text-align:center;color:var(--muted);padding:44px 0;font-size:.9rem}
+  @media print{header.top,.tools,.q input,.btn{display:none!important}details.unit>summary{background:none}.stats{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <a class="back" href="./">← All subjects</a>
+    <div class="title-row"><span class="code mono">BP 702 T</span><h1>Industrial Pharmacy II</h1></div>
+    <div class="sub">Topic-wise PYQ • End-Term 2021–25 + Tezpur &amp; Ghy Sessionals</div>
+  </div>
+  <div class="row"><a class="btn primary" href="ip2-mcq.html">MCQ practice →</a><button class="btn" onclick="window.print()">Print / PDF</button></div>
+</div></header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <div class="row"><span class="lbl">Unit</span><span id="fUnit" class="row"></span></div>
+    <div class="row"><span class="lbl">Source</span><span id="fSrc" class="row"></span></div>
+    <div class="row"><span class="lbl">Marks</span><span id="fMk" class="row"></span></div>
+    <div class="row"><span class="lbl">View</span><span id="fView" class="row"></span></div>
+    <div class="row"><input id="q" class="search" type="search" placeholder="Search a topic or keyword" aria-label="Search questions"></div>
+  </div>
+  <div id="out"></div>
+</main>
+
+<script>
+const DATA = [{"unit": "UNIT I — Pilot Plant Scale-Up Techniques (10 Hours)", "topics": [{"topic": "1. General Considerations, Personnel, Space & Raw Materials", "questions": [{"q": "What is pilot-plant? Explain the operations and general considerations for pilot-plant studies.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2024"]}, {"q": "Define pilot plant scale up? Explain the process of pilot plant scale up.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Explain pilot plant scale up with its process.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Write about the different operational aspects of pilot plant.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Discuss the importance of space requirements in the scale-up process.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Detail the key documentation required for pilot plant scale up.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}]}, {"topic": "2. Scale-Up Considerations: Solids, Liquid Orals & Semisolids", "questions": [{"q": "What is pilot plant scale up? Discuss the pilot plant scale up consideration for solid dosage form.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2021"]}, {"q": "Design the Scale up consideration for solids dosage forms. Describe the importance of Platform technology.", "label": "8+2=10M", "mk": 10.0, "srcs": ["Ghy Sessional 1"]}, {"q": "Explain the significance of raw materials in pilot plant scale up of liquid oral formulation.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Write short notes on: Pilot plant scale up for semi solids.", "label": "2.5M", "mk": 2.5, "srcs": ["Ghy Sessional 1"]}]}, {"topic": "3. SUPAC Guidelines & Platform Technology", "questions": [{"q": "What does SUPAC stand for? Provide a detailed explanation of the SUPAC guidelines, including their categories and impact of manufacturing changes.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Describe briefly about components and composition changes in accordance with SUPAC guidelines.", "label": "7+3=10M", "mk": 10.0, "srcs": ["Ghy Sessional 1"]}, {"q": "What is SUPAC? Explain the different levels of changes under SUPAC guidelines.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Write a note on different levels of changes under SUPAC guidelines.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Give a note on different levels of changes under SUPAC guidelines.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "What is SUPAC? Describe different levels of changes under SUPAC guidelines.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "How does Platform technology benefit pharmaceutical development?", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}]}]}, {"unit": "UNIT II — Technology Development and Transfer (10 Hours)", "topics": [{"topic": "1. WHO Guidelines, Terminology, Protocol & Steps of ToT", "questions": [{"q": "What do you mean by the term Technology Transfer? Discuss in detail about WHO guidelines for technology transfer.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2021"]}, {"q": "Write in details about the Transfer of technology with reference to WHO guidelines for it.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "Describe WHO guidelines for technology Transfer.", "label": "5M", "mk": 5.0, "srcs": ["Ghy Sessional 1"]}, {"q": "Define ToT as per WHO and write the characteristics of ToT as per WHO.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "What are the steps of technology transfer? Write the reason for technology transfer.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021", "End-Term 2022"]}, {"q": "Define Technology Transfer. Write the reason for technology transfer.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Explain Organization and management in details.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2022"]}, {"q": "Discuss in detail about organization and Management.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "Explain organisation and management of transfer of technology.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}]}, {"topic": "2. Sending Unit (SU), Receiving Unit (RU), R&D to Production & Granularity", "questions": [{"q": "Elaborate the Sending unit and receiving unit.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Discuss about sending unit and receiving unit.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Write short notes on: Transfer from R & D to production.", "label": "2.5M", "mk": 2.5, "srcs": ["Ghy Sessional 1"]}, {"q": "Describe the granularity of the Technology transfer process concerning excipients and packaging materials.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}]}, {"topic": "3. Quality Risk Management (QRM) & Analytical Method Transfer (AMT)", "questions": [{"q": "What is Quality Risk Management? Explain QRM process.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "What is quality risk management (QRM)? Explain QRM process.", "label": "1+4=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Define quality risk management. Explain its process.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Write a short note on Quality Risk Management.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "What is QRM? Write its application in Pharmaceuticals.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Explain Quality Risk Management importance in product design.", "label": "5M", "mk": 5.0, "srcs": ["Ghy Sessional 1"]}, {"q": "How does analytical method transfer contribute to ensuring product quality? Name and describe two technology transfer agencies in India and their roles in the process.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 3"]}]}, {"topic": "4. Technology Transfer Agencies in India & Legal Issues (APCTT, NRDC, TIFAC, BCIL, TBSE/SIDBI)", "questions": [{"q": "Explain the objectives and functions of APCTT.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "Explain the followings: (ii) TIFAC (iii) NRDC.", "label": "1.5+1.5M", "mk": 3.0, "srcs": ["Ghy Sessional 2"]}, {"q": "Name and describe two technology transfer agencies in India and their roles in the process (paired with Analytical Method Transfer).", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 3"]}]}]}, {"unit": "UNIT III — Regulatory Affairs & Drug Approval Requirements (10 Hours)", "topics": [{"topic": "1. Regulatory Affairs Overview, Authorities & Responsibilities", "questions": [{"q": "What do mean by Regulatory affairs? Write the historical overview of Regulatory affairs.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Elaborate the role of regulatory affairs department.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "Discuss the role of regulatory affairs department.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "How does regulatory affairs department of the company work as a bridge between the company and the government? Why regulatory affairs department is essential for the company?", "label": "2.5+2.5=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Discuss the role and responsibilities of Regulatory Affairs Professionals.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Give an overview of approved regulatory bodies and agencies and their responsibilities on regulatory affairs.", "label": "5M", "mk": 5.0, "srcs": ["Ghy Sessional 2"]}]}, {"topic": "2. Non-Clinical Drug Development (Pharmacology, Drug Metabolism & Toxicology)", "questions": [{"q": "Explain the Non-clinical drug development process.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "Explain the importance of Pharmacology in drug development and regulatory approval.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Explain the regulatory requirements for drug approval, covering non-clinical drug development, drug metabolism, toxicology and the role of the IND application.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Explain the following: (i) Pharmacokinetic profiles.", "label": "2M", "mk": 2.0, "srcs": ["Ghy Sessional 2"]}]}, {"topic": "3. IND Application, Investigator's Brochure (IB) & NDA Filing / FDA Submissions", "questions": [{"q": "Describe in detail general consideration for Investigational new drug application. Write a short note on Investigator's Brochure.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2021", "End-Term 2022"]}, {"q": "Write a note on Investigator's Brochure. Describe in detail general consideration for investigational new drug application.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "Explain the regulatory requirements for drug approval encompassing the various drug development teams. General considerations of Investigational New Drug (IND) Application.", "label": "10M", "mk": 10.0, "srcs": ["Ghy Sessional 2"]}, {"q": "Explain the steps involved in the drug approval process. What are the key requirements for filing an IND application with regulatory authorities?", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "What is the difference between NDA and INDA? Explain about the approval process of a new drug.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "What are the general considerations for data submission in FDA? Write in detail the procedure for NDA filing.", "label": "5+5=10M", "mk": 10.0, "srcs": ["End-Term 2024"]}, {"q": "Write a note on Investigator's Brochure.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "What is the purpose of an Investigator's Brochure in drug development?", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}]}, {"topic": "4. Clinical Research / Bioequivalence (BE) Studies & Biostatistics", "questions": [{"q": "What is bioequivalence studies? Describe in details.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021", "End-Term 2022"]}, {"q": "Elaborate the bioequivalence studies.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Explain the importance of biostatistics in drug development process.", "label": "2.5+2.5=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Explain how biostatistics tools help in product development and describe how NDA review is done in regulatory affairs?", "label": "3+2=5M", "mk": 5.0, "srcs": ["Ghy Sessional 2"]}]}]}, {"unit": "UNIT IV — Quality Management Systems (08 Hours)", "topics": [{"topic": "1. Concept of Quality, QC vs QA & Total Quality Management (TQM)", "questions": [{"q": "Discuss the concept of TQM with respect to its origin, principles, main objectives, advantages and disadvantages.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "Describe the Total Quality management in drug product design. Mention its advantages and disadvantages.", "label": "8+2=10M", "mk": 10.0, "srcs": ["Ghy Sessional 2"]}, {"q": "What is TQM? Explain the key elements of TQM.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "What are the key elements of TQM? Explain in details.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "How are quality control and quality assurance related to each other? Explain tools to maintain the quality of pharmaceutical products.", "label": "3+7=10M", "mk": 10.0, "srcs": ["End-Term 2024"]}, {"q": "Define briefly: TQM.", "label": "2M", "mk": 2.0, "srcs": ["End-Term 2021"]}]}, {"topic": "2. Quality by Design (QbD) & Six Sigma Concept", "questions": [{"q": "What is Six Sigma Concept? Write the characteristics and Objectives of Six Sigma.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2022"]}, {"q": "Explain the characteristics and objective of Six Sigma concept.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "What is Six Sigma concept? Explain its characteristics.", "label": "1+4=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Write a short note on Six Sigma concept.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021", "End-Term 2025"]}, {"q": "Enumerate the importance and scope of QbD.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}]}, {"topic": "3. Out of Specifications (OOS) & Change Control", "questions": [{"q": "Explain the reasons for occurrence of Out of Specifications (OOS).", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "What is the significance of OOS in ensuring product quality?", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}]}, {"topic": "4. ISO 9000, ISO 14000, NABL & GLP", "questions": [{"q": "Explain the significance of ISO 9000 and ISO 14000 standards, and discuss how these certifications contribute to quality management in pharmaceutical industry.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Discuss in detail about ISO 9000.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2021"]}, {"q": "Write a note on ISO 9000 series of quality systems standards.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "What do you mean by ISO? Give a brief note on ISO 9000 series.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Write a note on ISO 9000.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "What is GLP? Discuss its objectives and fundamentals.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Define briefly: GLP and NABL.", "label": "2+2M", "mk": 4.0, "srcs": ["End-Term 2021"]}]}]}, {"unit": "UNIT V — Indian Regulatory Requirements (07 Hours)", "topics": [{"topic": "1. CDSCO & State Licensing Authority: Organization & Responsibilities", "questions": [{"q": "Draw the organisation chart of CDSCO. Explain the functions of CDSCO.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "State the key functions and responsibilities of CDSCO and State Licensing Authority.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Define briefly: CDSCO and NDA.", "label": "2+2M", "mk": 4.0, "srcs": ["End-Term 2021"]}]}, {"topic": "2. Certificate of Pharmaceutical Product (CoPP) & New Drug Approval in India", "questions": [{"q": "Describe the regulatory requirements and approval process for new drug in India, detailing each step of process.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "What is CoPP? What is the process of getting CoPP?", "label": "1+4=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}]}]}];
+const PAPERS = 10;
+const KEY = "bp702t_ip2_pyq_done_v1";
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const F = { unit: "all", src: "all", mk: "all", pending: false, hot: false, q: "" };
+const closed = new Set();
+const isSess = s => !s.startsWith("End-Term");
+const shortSrc = s => s.replace("End-Term ", "").replace("Tezpur Sessional ", "Tezpur S").replace("Ghy Sessional ", "Ghy S");
+const hours = u => (u.unit.match(/\((\d+) Hours?\)/) || [0, ""])[1];
+const uname = u => u.unit.split("(")[0].trim();
+const qid = (a, b, c) => a + "-" + b + "-" + c;
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function toggle(id) { done[id] ? delete done[id] : done[id] = 1; save(); render(); }
+function setOpen(i, open) { open ? closed.delete(i) : closed.add(i); }
+function set(k, v) { F[k] = v; render(); }
+
+function chips(id, key, opts) {
+  document.getElementById(id).innerHTML = opts.map(([v, l]) =>
+    `<button class="chip ${F[key] === v ? "on" : ""}" onclick="set('${key}','${v}')">${l}</button>`).join("");
+}
+function flag(id, key, label) {
+  return `<button class="chip ${F[key] ? "on" : ""}" onclick="set('${key}',${!F[key]})">${label}</button>`;
+}
+function ok(q, topic) {
+  if (F.src === "end" && q.srcs.every(isSess)) return false;
+  if (F.src === "sess" && q.srcs.every(s => !isSess(s))) return false;
+  if (F.mk === "10" && q.mk !== 10) return false;
+  if (F.mk === "5" && q.mk !== 5) return false;
+  if (F.mk === "short" && q.mk >= 5) return false;
+  if (F.q && !(q.q + " " + q.srcs.join(" ") + " " + topic).toLowerCase().includes(F.q)) return false;
+  return true;
+}
+
+function render() {
+  let total = 0, doneN = 0, m10 = 0, m5 = 0;
+  DATA.forEach((u, a) => u.topics.forEach((t, b) => t.questions.forEach((q, c) => {
+    total++; if (done[qid(a, b, c)]) doneN++; if (q.mk === 10) m10++; if (q.mk === 5) m5++;
+  })));
+  const pct = total ? Math.round(doneN / total * 100) : 0;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${total}</b><span>Unique questions</span></div>
+     <div class="stat"><b>${PAPERS}</b><span>Papers covered</span></div>
+     <div class="stat"><b>${m10} / ${m5}</b><span>10-mark / 5-mark</span></div>
+     <div class="stat"><b>${doneN} / ${total}</b><span>Prepared (${pct}%)</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+
+  chips("fUnit", "unit", [["all", "All"], ...DATA.map((_, i) => ["" + i, "Unit " + (i + 1)])]);
+  chips("fSrc", "src", [["all", "All"], ["end", "End-Term"], ["sess", "Sessionals"]]);
+  chips("fMk", "mk", [["all", "All"], ["10", "10 marks"], ["5", "5 marks"], ["short", "Short (&lt;5)"]]);
+  document.getElementById("fView").innerHTML = flag("", "pending", "Not prepared yet") + flag("", "hot", "Most asked topics first");
+
+  let html = "";
+  DATA.forEach((u, a) => {
+    if (F.unit !== "all" && F.unit !== "" + a) return;
+    let shown = 0, marks = 0;
+    let topics = u.topics.map((t, b) => {
+      const qs = t.questions.map((q, c) => ({ q, id: qid(a, b, c) }))
+        .filter(x => ok(x.q, t.topic) && !(F.pending && done[x.id]));
+      const papers = new Set(); t.questions.forEach(q => q.srcs.forEach(s => papers.add(s)));
+      return { t, qs, papers: papers.size };
+    });
+    if (F.hot) topics.sort((x, y) => y.papers - x.papers || y.qs.length - x.qs.length);
+    const body = topics.filter(x => x.qs.length).map(({ t, qs, papers }) => {
+      shown += qs.length; qs.forEach(x => marks += x.q.mk);
+      const rows = qs.map(({ q, id }, i) => `
+        <div class="q ${done[id] ? "done" : ""}">
+          <input type="checkbox" ${done[id] ? "checked" : ""} onchange="toggle('${id}')" aria-label="Mark as prepared">
+          <div class="qt">${i + 1}. ${q.q}
+            <div class="bd">
+              <span class="b m" title="${q.label}">${q.mk}M</span>
+              ${q.srcs.length > 1 ? `<span class="b r">Asked ${q.srcs.length}×</span>` : ""}
+              ${q.srcs.map(s => `<span class="b ${isSess(s) ? "s" : "e"}">${shortSrc(s)}</span>`).join("")}
+            </div>
+          </div>
+        </div>`).join("");
+      return `<section class="topic"><div class="th"><div class="tt">${t.topic}</div>
+        <div class="tm">${qs.length} Q • <span class="${papers >= 6 ? "hot" : ""}">in ${papers} of ${PAPERS} papers</span></div></div>${rows}</section>`;
+    }).join("");
+    if (!body) return;
+    html += `<details class="unit" ${closed.has(a) ? "" : "open"} ontoggle="setOpen(${a},this.open)">
+      <summary><span class="ut">${uname(u)}</span>
+      <span class="um">${hours(u) ? hours(u) + " hrs • " : ""}${shown} Q • ${marks} marks</span></summary>${body}</details>`;
+  });
+  document.getElementById("out").innerHTML = html || `<div class="empty">No questions match these filters.</div>`;
+}
+document.getElementById("q").addEventListener("input", e => { F.q = e.target.value.trim().toLowerCase(); render(); });
+render();
+</script>
+</body>
+</html>

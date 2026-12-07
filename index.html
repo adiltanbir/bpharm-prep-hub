@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>B.Pharm 7th Sem — Exam Prep Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E💊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fafafa;--surface:#fff;--soft:#f4f4f5;--border:#e4e4e7;--text:#18181b;--muted:#71717a;--accent:#18181b;--on-accent:#fff;--ok:#15803d;--ok-bg:#f0fdf4;--soon:#854d0e;--soon-bg:#fefce8;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--surface:#18181b;--soft:#1f1f23;--border:#2e2e33;--text:#f4f4f5;--muted:#a1a1aa;--accent:#e4e4e7;--on-accent:#18181b;--ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--soon:#fcd34d;--soon-bg:rgba(245,158,11,.14);color-scheme:dark}}
+  :root[data-theme="dark"]{--bg:#0f0f11;--surface:#18181b;--soft:#1f1f23;--border:#2e2e33;--text:#f4f4f5;--muted:#a1a1aa;--accent:#e4e4e7;--on-accent:#18181b;--ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--soon:#fcd34d;--soon-bg:rgba(245,158,11,.14);color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{padding:44px 0 26px}
+  .eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:600;letter-spacing:-.02em;margin-top:6px}
+  .lead{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:520px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start;padding-bottom:60px}
+  .col-h{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .col-h i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.65rem}
+  .subjects{display:flex;flex-direction:column;gap:8px}
+  .sub{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px;transition:.15s}
+  .sub:hover{border-color:var(--muted)}
+  .sub[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .sub:focus-visible,.tile:focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+  .sub .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .code{font-size:.7rem;padding:1px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--border);font-weight:500}
+  .sn{font-weight:600;font-size:.96rem;margin-top:6px}
+  .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .tag{font-size:.68rem;padding:1px 8px;border-radius:99px}
+  .tag.on{background:var(--ok-bg);color:var(--ok)}
+  .tag.off{background:var(--soon-bg);color:var(--soon)}
+  .panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+  .tiles{display:flex;flex-direction:column;gap:10px}
+  .tile{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;transition:.15s}
+  a.tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .tile.dis{border-style:dashed;background:transparent;cursor:default}
+  .tile h3{font-size:1.02rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tile p{font-size:.84rem;color:var(--muted);margin-top:4px}
+  .meta{font-size:.74rem;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+  .bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .arrow{font-size:1.1rem}
+  .soon{font-size:.68rem;padding:1px 8px;border-radius:99px;background:var(--soon-bg);color:var(--soon);font-weight:500}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:12px}
+  footer{border-top:1px solid var(--border);padding:16px 0 28px;font-size:.74rem;color:var(--muted)}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}.panel{position:static}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">B.Pharm • 7th Semester</div>
+  <h1>Exam Prep Hub</h1>
+  <p class="lead">Pick a subject, then choose MCQ practice or topic-wise previous-year questions.</p>
+</header>
+
+<main class="wrap grid">
+  <section>
+    <div class="col-h"><i>1</i>Subject</div>
+    <div class="subjects" id="subjects"></div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="col-h"><i>2</i>What do you want to do?</div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">New subjects are added as they get ready. Your progress is saved on this device only.</div></footer>
+
+<script>
+const SUBJECTS = [
+  { id: "ima", code: "BP 701 T", name: "Instrumental Methods of Analysis", short: "IMA",
+    mcq: { url: "https://imamcq.netlify.app/", meta: "150 MCQs • 15 batches" }, pyq: null },
+  { id: "ip2", code: "BP 702 T", name: "Industrial Pharmacy II", short: "IP II",
+    mcq: { url: "ip2-mcq.html", meta: "119 MCQs • 12 batches", key: "bp702t_ip2_mcq_state_v1", total: 119, field: "answers" },
+    pyq: { url: "ip2-pyq.html", meta: "87 questions • 5 units", key: "bp702t_ip2_pyq_done_v1", total: 87, field: null } },
+  { id: "pp", code: "BP 703 T", name: "Pharmacy Practice", short: "PP", mcq: null, pyq: null },
+  { id: "ndds", code: "BP 704 T", name: "Novel Drug Delivery System (NDDS)", short: "NDDS", mcq: null, pyq: null }
+];
+const OPTIONS = [
+  { k: "mcq", title: "MCQ Practice", desc: "Batch-wise PYQ MCQs with reasons, a missed-question review and repeat rounds until you get them right.", verb: "answered" },
+  { k: "pyq", title: "PYQ Topic-wise", desc: "Past questions mapped to syllabus units and topics, with marks, years asked and a prepared checklist.", verb: "prepared" }
+];
+let current = (location.hash || "").slice(1);
+if (!SUBJECTS.some(s => s.id === current)) current = SUBJECTS[1].id;
+
+function progress(o) {
+  if (!o || !o.key) return null;
+  try {
+    const raw = JSON.parse(localStorage.getItem(o.key) || "null"); if (!raw) return 0;
+    return Math.min(o.total, Object.keys(o.field ? (raw[o.field] || {}) : raw).length);
+  } catch (e) { return null; }
+}
+function select(id) { current = id; history.replaceState(null, "", "#" + id); render(); 
+  if (innerWidth <= 720) document.getElementById("panel").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+function render() {
+  document.getElementById("subjects").innerHTML = SUBJECTS.map(s => `
+    <button class="sub" aria-pressed="${s.id === current}" onclick="select('${s.id}')">
+      <div class="top"><span class="code mono">${s.code}</span><span class="mono" style="font-size:.7rem;color:var(--muted)">${s.short}</span></div>
+      <div class="sn">${s.name}</div>
+      <div class="tags">
+        <span class="tag ${s.mcq ? "on" : "off"}">MCQ ${s.mcq ? "ready" : "soon"}</span>
+        <span class="tag ${s.pyq ? "on" : "off"}">PYQ ${s.pyq ? "ready" : "soon"}</span>
+      </div>
+    </button>`).join("");
+  const s = SUBJECTS.find(x => x.id === current);
+  document.getElementById("tiles").innerHTML = OPTIONS.map(o => {
+    const item = s[o.k];
+    if (!item) return `<div class="tile dis"><h3>${o.title}<span class="soon">Coming soon</span></h3><p>${o.desc}</p></div>`;
+    const p = progress(item);
+    const bar = p === null ? "" : `<div class="bar"><i style="width:${item.total ? p / item.total * 100 : 0}%"></i></div>`;
+    const done = p === null ? "" : `<span>${p} / ${item.total} ${o.verb}</span>`;
+    return `<a class="tile" href="${item.url}"><h3>${o.title}<span class="arrow">→</span></h3><p>${o.desc}</p>
+      <div class="meta"><span>${item.meta}</span>${done}</div>${bar}</a>`;
+  }).join("") + `<div class="hint">${s.name} • ${s.code}</div>`;
+}
+render();
+</script>
+</body>
+</html>
