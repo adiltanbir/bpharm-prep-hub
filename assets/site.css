@@ -93,3 +93,5 @@ progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .progress-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+.mode-cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}

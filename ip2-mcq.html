@@ -2453,7 +2453,7 @@
       const idx = "abcd1234".indexOf(k);
       if (idx < 0) return;
       const q = getBatchQuestions(state.currentBatch).find(x => state.answers[x.id] === undefined);
-      if (q) selectOption(q.id, idx % 4);
+      if (q && idx % 4 < q.options.length) selectOption(q.id, idx % 4);
     });
 
     function renderHeaderControls() {

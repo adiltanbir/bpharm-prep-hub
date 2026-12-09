@@ -6,15 +6,19 @@ const subjects = [
     description: 'Scale-up, technology transfer, quality systems, and drug regulation.',
     mcq: { url: 'ip2-mcq.html', count: 119, sets: 12, key: 'bp702t_ip2_mcq_state_v1' },
     pyq: { url: 'ip2-pyq.html', count: 87, sets: 5, topics: 17, key: 'bp702t_ip2_pyq_done_v1' } },
-  { id: 'pp', code: 'BP 703 T', name: 'Pharmacy Practice', icon: 'cross', tone: 'green',
-    description: 'Hospital and clinical pharmacy, patient care, and safe medicine use.' },
+  { id: 'pp', code: 'BP 703 T', name: 'Pharmacy Practice', short: 'PP', icon: 'cross', tone: 'green',
+    description: 'Hospital and clinical pharmacy, patient care, and safe medicine use.',
+    mcq: { url: 'pp-mcq.html', count: 80, sets: 8, key: 'bp703t_pp_mcq_state_v1' },
+    cards: { url: 'pp-cards.html', count: 43, sets: 5, key: 'bp703t_pp_cards_state_v1' },
+    pyq: { url: 'pp-pyq.html', count: 125, sets: 5, topics: 21, key: 'bp703t_pp_pyq_done_v1' } },
   { id: 'ndds', code: 'BP 704 T', name: 'Novel Drug Delivery System', short: 'NDDS', icon: 'pill', tone: 'amber',
     description: 'Controlled release, targeted delivery, and novel dosage forms.' }
 ];
 
 const modes = {
   mcq: { title: 'MCQ practice', icon: 'target', tone: 'blue', unit: 'batches', action: 'Open practice' },
-  pyq: { title: 'Previous-year questions', icon: 'file', tone: 'teal', unit: 'units', action: 'Browse topics' }
+  pyq: { title: 'Previous-year questions', icon: 'file', tone: 'teal', unit: 'units', action: 'Browse topics' },
+  cards: { title: '2-mark flashcards', icon: 'layers', tone: 'amber', unit: 'units', action: 'Start revising', noun: 'cards' }
 };
 const localSubject = subjects.find(subject => subject.id === 'ip2');
 const subjectCards = document.querySelector('#subject-cards');
@@ -25,9 +29,9 @@ const iconBox = (name, tone) => `<span class="icon-box ${tone}">${icon(name)}</s
 
 document.querySelector('#overview-stats').innerHTML = [
   { value: subjects.length, label: 'Subjects', icon: 'book', tone: 'blue', detail: `${subjects.filter(subject => subject.mcq || subject.pyq).length} with study materials` },
-  { value: subjects.reduce((total, subject) => total + (subject.mcq?.count ?? 0), 0), label: 'Practice MCQs', icon: 'target', tone: 'teal', detail: 'Across two subjects' },
-  { value: localSubject.pyq.count, label: 'Previous-year questions', icon: 'file', tone: 'amber', detail: localSubject.name },
-  { value: localSubject.pyq.topics, label: 'PYQ topics', icon: 'layers', tone: 'green', detail: `Across ${localSubject.pyq.sets} syllabus units` }
+  { value: subjects.reduce((total, subject) => total + (subject.mcq?.count ?? 0), 0), label: 'Practice MCQs', icon: 'target', tone: 'teal', detail: `Across ${subjects.filter(subject => subject.mcq).length} subjects` },
+  { value: subjects.reduce((total, subject) => total + (subject.pyq?.count ?? 0), 0), label: 'Previous-year questions', icon: 'file', tone: 'amber', detail: `Across ${subjects.filter(subject => subject.pyq).length} subjects` },
+  { value: subjects.reduce((total, subject) => total + (subject.pyq?.topics ?? 0), 0), label: 'PYQ topics', icon: 'layers', tone: 'green', detail: 'Mapped to syllabus units' }
 ].map(stat => `<div class="metric">${iconBox(stat.icon, stat.tone)}<div><strong>${stat.value}</strong><h3>${stat.label}</h3><p>${stat.detail}</p></div></div>`).join('');
 document.querySelector('#subject-count').textContent = `${subjects.length} SUBJECTS`;
 
@@ -51,10 +55,10 @@ function showSubject(id) {
     button.closest('article').classList.toggle('selected', selected);
   }
   document.querySelector('#mode-title').textContent = subject.name;
-  document.querySelector('#mode-cards').innerHTML = Object.entries(modes).map(([key, mode]) => {
+  document.querySelector('#mode-cards').innerHTML = Object.entries(modes).filter(([key]) => key !== 'cards' || subject.cards).map(([key, mode]) => {
     const resource = subject[key];
     if (!resource) return `<div class="mode-card unavailable">${iconBox(mode.icon, mode.tone)}<div><h4>${mode.title}</h4><p>Coming soon</p></div></div>`;
-    const summary = `${resource.count} questions · ${resource.sets} ${mode.unit}${resource.external ? ' · Separate site' : ''}`;
+    const summary = `${resource.count} ${mode.noun || 'questions'} · ${resource.sets} ${mode.unit}${resource.external ? ' · Separate site' : ''}`;
     return `<a class="mode-card" href="${resource.url}">${iconBox(mode.icon, mode.tone)}<div><h4>${mode.title}</h4><p>${summary}</p></div><span class="mode-action">${mode.action} ${icon(resource.external ? 'external' : 'arrow')}</span></a>`;
   }).join('');
 }
@@ -79,10 +83,13 @@ function renderProgress() {
     let completed = null;
     try {
       const saved = JSON.parse(localStorage.getItem(resource.key) || '{}');
-      const entries = key === 'mcq' ? Object.entries(saved?.answers || {}) : Object.entries(saved || {});
-      completed = Math.min(resource.count, entries.filter(([id, value]) => key === 'mcq' ? /^\d+$/.test(id) && Number(id) >= 1 && Number(id) <= resource.count && Number.isInteger(value) && value >= 0 && value < 4 : /^\d+-\d+-\d+$/.test(id) && value).length);
+      if (key === 'cards') completed = Math.min(resource.count, Object.values(saved?.status || {}).filter(value => value === 'KNOWN').length);
+      else {
+        const entries = key === 'mcq' ? Object.entries(saved?.answers || {}) : Object.entries(saved || {});
+        completed = Math.min(resource.count, entries.filter(([id, value]) => key === 'mcq' ? /^\d+$/.test(id) && Number(id) >= 1 && Number(id) <= resource.count && Number.isInteger(value) && value >= 0 && value < 4 : /^\d+-\d+-\d+$/.test(id) && value).length);
+      }
     } catch {}
-    const verb = key === 'mcq' ? 'attempted' : 'marked prepared';
+    const verb = key === 'mcq' ? 'attempted' : key === 'cards' ? 'mastered' : 'marked prepared';
     const percent = completed === null ? 0 : Math.round(completed / resource.count * 100);
     cards.push(`<article class="progress-card"><div class="progress-top">${iconBox(mode.icon, mode.tone)}<h3>${subject.short || subject.code} · ${mode.title}</h3></div>
       ${completed === null ? '<p>Saved progress is unavailable in this browser.</p>' : `<div class="progress-label"><span><strong>${completed} / ${resource.count}</strong> ${verb}</span><span>${percent}%</span></div><progress value="${completed}" max="${resource.count}" aria-label="${subject.name} ${mode.title}: ${verb}"></progress>`}
