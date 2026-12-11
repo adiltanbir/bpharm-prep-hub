@@ -12,7 +12,9 @@ const subjects = [
     cards: { url: 'pp-cards.html', count: 43, sets: 5, key: 'bp703t_pp_cards_state_v1' },
     pyq: { url: 'pp-pyq.html', count: 125, sets: 5, topics: 21, key: 'bp703t_pp_pyq_done_v1' } },
   { id: 'ndds', code: 'BP 704 T', name: 'Novel Drug Delivery System', short: 'NDDS', icon: 'pill', tone: 'amber',
-    description: 'Controlled release, targeted delivery, and novel dosage forms.' }
+    description: 'Controlled release, targeted delivery, and novel dosage forms.',
+    mcq: { url: 'ndds-mcq.html', count: 170, sets: 17, key: 'bp704t_ndds_mcq_state_v1' },
+    pyq: { url: 'ndds-pyq.html', count: 100, sets: 5, topics: 14, key: 'bp704t_ndds_pyq_done_v1' } }
 ];
 
 const modes = {

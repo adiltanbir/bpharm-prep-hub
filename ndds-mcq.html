@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>BP 704 T — Novel Drug Delivery System MCQ Practice (170 Questions)</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mcq-utilities.css">
+  <link rel="stylesheet" href="assets/mcq.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#study-main">Skip to practice</a>
+
+  <header class="site-header">
+    <div class="study-shell study-heading">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./#subjects">All subjects</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><a href="./#ndds">Novel Drug Delivery System</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span aria-current="page">MCQ practice</span></nav>
+        <p class="eyebrow">BP 704 T / EXAM PRACTICE</p>
+        <h1>MCQ practice</h1>
+        <p class="study-intro">Novel Drug Delivery System · 170 questions from End-Term and Sessional papers</p>
+      </div>
+      <a class="button study-button" href="ndds-pyq.html">Browse previous-year questions <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main class="study-shell quiz-layout flex-1" id="study-main">
+    <aside class="quiz-sidebar" aria-label="Practice settings">
+    <details class="quiz-toolbox" id="sets-panel" open>
+      <summary>Question sets <span id="selected-set"></span></summary>
+      <p class="tool-label">Filter by paper</p>
+      <div class="quiz-chips" id="sourceFilterBar"></div>
+      <p class="tool-label">Choose a batch</p>
+      <div class="quiz-batches" id="batchNav"></div>
+    </details>
+    <details class="quiz-toolbox" id="stats-panel" open>
+      <summary>Progress &amp; settings</summary>
+      <dl class="quiz-stats"><div><dt>Attempted</dt><dd id="overallAttempted">0 / 170</dd></div><div><dt>Graded correct</dt><dd id="overallScore">—</dd></div><div><dt>Graded accuracy</dt><dd id="overallAccuracy">—</dd></div></dl>
+      <button type="button" class="button study-button mode-toggle" id="modeToggleBtn" onclick="toggleFeedbackMode()" aria-label="Show reasons immediately" aria-pressed="false"><span id="modeDot" class="mode-dot"></span><span id="modeLabel">Reasons after batch</span></button>
+      <label class="hotkey-toggle"><input type="checkbox" id="shortcuts" checked> Enable keyboard shortcuts</label>
+    </details>
+    </aside>
+
+    <div class="quiz-content">
+    <div id="practiceView">
+    <div id="roundBanner" class="mb-5"></div>
+
+    <!-- Active Batch Subheader -->
+    <div class="batch-header flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-zinc-200">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="batchTitle" tabindex="-1" class="text-lg font-semibold text-zinc-900">Batch 1</h2>
+          <span id="batchPaperTag" class="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">End-Term 2021 • 10 Qs</span>
+        </div>
+        <p id="batchInstruction" class="text-xs text-zinc-500 mt-1">
+          Click an option for each question. Reasons unlock automatically once all 10 are answered.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Filter Pills (Shown after batch submission) -->
+        <div id="filterGroup" class="hidden items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-xs">
+          <button onclick="setFilter('all')" id="filterAllBtn" class="px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs">All (10)</button>
+          <button onclick="setFilter('wrong')" id="filterWrongBtn" class="px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900">Missed</button>
+        </div>
+
+        <button
+          onclick="resetCurrentBatch()"
+          class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 hover:text-zinc-900 transition"
+        >
+          Reset Batch
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="batch-progress mb-6">
+      <div class="flex justify-between text-xs text-zinc-500 mb-1.5">
+        <span id="progressText" role="status">0 of 10 answered</span>
+        <span id="batchStatusText" class="font-medium text-zinc-700">10 remaining</span>
+      </div>
+      <progress id="progressBar" value="0" max="10" aria-label="Batch questions answered"></progress>
+      <nav class="question-nav" id="questionNav" aria-label="Jump to question"></nav>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Bottom Submit Bar (Before Grading) -->
+    <div id="submitSection" class="mt-8 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="unansweredHint" class="text-xs text-zinc-500">
+        Answer all 10 questions to automatically view your score and explanations.
+      </p>
+      <button
+        id="submitBatchBtn"
+        onclick="submitCurrentBatch()"
+        class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Submit Batch & View Reasons
+      </button>
+    </div>
+
+    <!-- Consolidated End-of-Batch Summary & Explanations -->
+    <section id="batchSummarySection" class="hidden mt-8 fade-in">
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Batch Graded</span>
+            <h3 id="summaryHeadline" tabindex="-1" class="text-xl font-semibold text-zinc-900 mt-0.5"></h3>
+            <p id="summarySubtext" class="text-xs text-zinc-500 mt-1">Review the concise reasoning for every question below.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="resetCurrentBatch()"
+              class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 transition"
+            >
+              Retry Batch
+            </button>
+            <button
+              id="nextBatchBtn"
+              onclick="goToNextBatch()"
+              class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition"
+            >
+              Next Batch →
+            </button>
+          </div>
+        </div>
+
+        <!-- Consolidated Reason List -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Batch Answer Key & Explanations</h4>
+          <div id="consolidatedReasonsList" class="divide-y divide-zinc-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div id="missedView" class="hidden fade-in"></div>
+    <div id="reviseView" class="hidden fade-in"></div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 bg-white mt-12">
+    <div class="study-shell py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <span>BP 704 T • 170 MCQs • Keys: <kbd>A</kbd>–<kbd>D</kbd> answer next question, <kbd>N</kbd> next batch, <kbd>Esc</kbd> close review</span>
+      <button id="resetAllBtn" onclick="confirmResetAll()" class="button study-button">
+        Clear All Saved Progress
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /** BP 704 T Novel Drug Delivery System: 170 MCQs. */
+    const MCQ_DATA = [
+  {
+    "id": 1,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Immediate release drug delivery system lacks this feature:",
+    "options": [
+      "Dose maintenance",
+      "Controlled release rate",
+      "Site targeting",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Immediate release dosage forms dump the drug rapidly upon administration and lack controlled zero-order release rate, prolonged therapeutic maintenance, and site-specific targeting."
+  },
+  {
+    "id": 2,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "The half-life of the drug to be considered for controlled release should ideally be:",
+    "options": [
+      "3–4 hrs (within 2–8 hrs)",
+      "1–2 hrs",
+      "6–7 hrs",
+      "9–10 hrs"
+    ],
+    "answer": 0,
+    "reason": "Drugs with biological half-lives of 2–8 hours (commonly 3–4 hours) are ideal for CRDDS; very short t1/2 (<1–2 h) requires prohibitively large doses, while very long t1/2 (>8–10 h) is inherently sustained."
+  },
+  {
+    "id": 3,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Biodegradable polymers break due to cleavage of:",
+    "options": [
+      "Covalent bonds",
+      "Polar bonds",
+      "Ionic bonds",
+      "Metallic bonds"
+    ],
+    "answer": 0,
+    "reason": "Biodegradable polymers (such as PLGA, PLA, polyanhydrides) degrade in vivo via hydrolytic or enzymatic cleavage of labile covalent bonds (ester, anhydride, amide) in their polymer backbone."
+  },
+  {
+    "id": 4,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Example of natural polymer:",
+    "options": [
+      "Proteins - collagen",
+      "Keratin",
+      "Cellulose",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Collagen, keratin (protein-based), and cellulose (polysaccharide-based) are all naturally occurring biopolymers."
+  },
+  {
+    "id": 5,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Bypass of hepatic portal system increases the _____ of drugs:",
+    "options": [
+      "Solubility",
+      "pH",
+      "Bioavailability",
+      "All of the above"
+    ],
+    "answer": 2,
+    "reason": "Routes that bypass hepatic first-pass metabolism (such as sublingual, buccal, transdermal, and nasal) prevent presystemic liver degradation and significantly increase systemic bioavailability."
+  },
+  {
+    "id": 6,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Following are major components of mucus gel except:",
+    "options": [
+      "Glycoproteins",
+      "Lipids",
+      "Water",
+      "Amino acids (free)"
+    ],
+    "answer": 3,
+    "reason": "Mucus gel consists primarily of water (~95%), high-molecular-weight mucin glycoproteins (~2–5%), lipids, inorganic salts, and proteins—not free amino acids."
+  },
+  {
+    "id": 7,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Implants are administered in body except:",
+    "options": [
+      "Subcutaneously",
+      "Sublingual",
+      "Intramuscular",
+      "Intravenous"
+    ],
+    "answer": 1,
+    "reason": "Implants are sterile solid devices placed parenterally into body tissues (subcutaneously, intramuscularly, or intravascularly/organ-specific), never via the sublingual mucosal route."
+  },
+  {
+    "id": 8,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "It is used to make osmotic pump implant:",
+    "options": [
+      "Titanium alloy",
+      "Zinc dust",
+      "Carbon",
+      "Magnesium"
+    ],
+    "answer": 0,
+    "reason": "Implantable osmotic pumps (such as DUROS) use a biocompatible, non-corrosive titanium alloy outer cylinder housing the osmotic engine and drug reservoir."
+  },
+  {
+    "id": 9,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Skin of an average adult body has _____ surface area:",
+    "options": [
+      "1 m²",
+      "2 m²",
+      "3 m²",
+      "4 m²"
+    ],
+    "answer": 1,
+    "reason": "The skin is the largest organ of the human body, covering an average surface area of approximately 1.7–2.0 m² in adults."
+  },
+  {
+    "id": 10,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Outermost layer of skin is:",
+    "options": [
+      "Dermis",
+      "Epidermis",
+      "Hypodermis",
+      "Hyperdermis"
+    ],
+    "answer": 1,
+    "reason": "The epidermis (with its outermost keratinized stratum corneum) is the exterior layer of human skin."
+  },
+  {
+    "id": 11,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "This is not a chemical permeation enhancer:",
+    "options": [
+      "Fatty acid",
+      "Alcohol",
+      "Zein",
+      "Glycol"
+    ],
+    "answer": 2,
+    "reason": "Fatty acids (oleic acid), alcohols (ethanol), and glycols (propylene glycol) are chemical permeation enhancers, whereas Zein is a hydrophobic maize prolamine protein polymer."
+  },
+  {
+    "id": 12,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Materials used for bioadhesion except:",
+    "options": [
+      "Chitosan",
+      "Sodium bicarbonate",
+      "Tragacanth",
+      "Sodium alginate"
+    ],
+    "answer": 1,
+    "reason": "Chitosan, tragacanth, and sodium alginate are mucoadhesive polymers, whereas sodium bicarbonate is an effervescent gas-generating agent used in floating GRDDS."
+  },
+  {
+    "id": 13,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Humectant used in nasal products:",
+    "options": [
+      "Mannitol",
+      "Starch",
+      "Cellulose",
+      "Tragacanth"
+    ],
+    "answer": 0,
+    "reason": "Polyols like mannitol, sorbitol, and glycerol act as humectants in nasal formulations to prevent mucosal drying and crusting."
+  },
+  {
+    "id": 14,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "The centre of the retina is called:",
+    "options": [
+      "Cannula",
+      "Macula",
+      "Eye retina",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "The macula lutea (containing the fovea centralis at its center) is the central region of the retina responsible for sharp, high-acuity central vision."
+  },
+  {
+    "id": 15,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "The sclera has a larger surface area than:",
+    "options": [
+      "Retina",
+      "Ciliary muscle",
+      "Cornea",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "The tough fibrous sclera forms roughly 80–85% of the outer ocular globe (~16–17 cm²), far larger than the cornea (~1.3 cm²), ciliary body, or retina."
+  },
+  {
+    "id": 16,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Copper-containing IUDs cause:",
+    "options": [
+      "Fertilization",
+      "Lysosomal inactivation",
+      "Lysosomal activation",
+      "None of above"
+    ],
+    "answer": 2,
+    "reason": "Copper ions released in the uterine cavity induce a sterile local inflammatory reaction with lysosomal activation and phagocytosis, impairing sperm motility and viability."
+  },
+  {
+    "id": 17,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Disadvantage of TDDS:",
+    "options": [
+      "Cannot be developed for drugs of large molecular size",
+      "It avoids first pass mechanism",
+      "It delivers drug at predetermined rate",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Drugs with high molecular weight (>500 Da) or ionic charge cannot passively diffuse across the lipophilic stratum corneum barrier."
+  },
+  {
+    "id": 18,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Buffer used in nasal spray:",
+    "options": [
+      "Sorbitol",
+      "EDTA",
+      "Sodium phosphate",
+      "Sodium bisulfite"
+    ],
+    "answer": 2,
+    "reason": "Sodium phosphate (monobasic/dibasic) buffer maintains nasal formulation pH within the physiological nasal range of 5.5–6.5."
+  },
+  {
+    "id": 19,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Pills/tablets should have density of _____ g/mL for floating in GRDDS:",
+    "options": [
+      "> 1",
+      "< 1",
+      "< 2",
+      "No effect"
+    ],
+    "answer": 1,
+    "reason": "Floating drug delivery systems must possess a bulk density lower than gastric fluid (~1.004 g/mL), i.e., < 1 g/mL, to remain buoyant in the stomach."
+  },
+  {
+    "id": 20,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term Apr 2021",
+    "question": "Example of penetration enhancer in TDDS:",
+    "options": [
+      "Dimethylsulfoxide (DMSO)",
+      "Silicon",
+      "PVC",
+      "Polyisobutylene"
+    ],
+    "answer": 0,
+    "reason": "Dimethylsulfoxide (DMSO) is a classic aprotic solvent chemical penetration enhancer that disrupts stratum corneum lipid packing."
+  },
+  {
+    "id": 21,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Cellulose is a _____ polymer:",
+    "options": [
+      "Natural",
+      "Synthetic",
+      "Semisynthetic",
+      "Artificial"
+    ],
+    "answer": 0,
+    "reason": "Cellulose is a naturally occurring linear polysaccharide polymer derived from plant cell walls (whereas HPMC, EC, and CMC are semisynthetic derivatives)."
+  },
+  {
+    "id": 22,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "The drug permeation through oral mucosa is more through _____ region:",
+    "options": [
+      "Keratinized",
+      "Non-Keratinized",
+      "Both (a) and (b)",
+      "None"
+    ],
+    "answer": 1,
+    "reason": "Non-keratinized oral mucosa (sublingual and buccal linings) lacks the dense keratinized lipid barrier of gingival/palatal tissue and exhibits higher drug permeability."
+  },
+  {
+    "id": 23,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "More than 95% of drugs are absorbed by this mechanism:",
+    "options": [
+      "Dissolution",
+      "Diffusion",
+      "Passive diffusion",
+      "Direct diffusion"
+    ],
+    "answer": 2,
+    "reason": "Over 95% of drugs cross biological lipid membranes down a concentration gradient via passive diffusion governed by Fick's first law."
+  },
+  {
+    "id": 24,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Wurster apparatus is used in _____ method of microencapsulation:",
+    "options": [
+      "Coacervation phase separation",
+      "Air suspension",
+      "Multiorifice-centrifugal process",
+      "Polymerization"
+    ],
+    "answer": 1,
+    "reason": "The Wurster fluid-bed coating column is the standard apparatus for the air suspension microencapsulation technique."
+  },
+  {
+    "id": 25,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Microencapsulation by coacervation phase separation process forms:",
+    "options": [
+      "Liquid manufacturing vehicle phase",
+      "Core material phase",
+      "Coating material phase",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Coacervation phase separation requires establishing three immiscible chemical phases: the liquid manufacturing vehicle, the core material, and the liquid coating polymer phase."
+  },
+  {
+    "id": 26,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "_____ on buccal buccoadhesive dosage form is responsible for preventing the drug loss:",
+    "options": [
+      "Penetration enhancer",
+      "Mucous membrane",
+      "Backing membrane",
+      "Tissue membrane"
+    ],
+    "answer": 2,
+    "reason": "An impermeable backing membrane on the outer surface of a buccal patch ensures unidirectional drug flux into the mucosa and prevents drug washout into saliva."
+  },
+  {
+    "id": 27,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Diffusion-mediated drug release is the feature of _____ implants:",
+    "options": [
+      "Passive",
+      "Active",
+      "Electromechanical",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Passive polymeric implants (reservoir or matrix type) rely on spontaneous concentration-driven Fickian diffusion without external mechanical or electronic pumping."
+  },
+  {
+    "id": 28,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "The TDDS is developed for the:",
+    "options": [
+      "Prevention of first pass metabolism",
+      "Prevent gastric irritation",
+      "Improve Patient Compliance",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Transdermal patches bypass GI degradation and hepatic first-pass metabolism, eliminate gastric irritation, and provide painless, once-daily/weekly dosing."
+  },
+  {
+    "id": 29,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Transdermal permeation mechanism involves:",
+    "options": [
+      "Passive diffusion",
+      "Active diffusion",
+      "Both (a) and (b)",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Because the stratum corneum consists of non-viable keratinized corneocytes in a lipid matrix, percutaneous drug transport occurs strictly via passive diffusion."
+  },
+  {
+    "id": 30,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Important factor considered in calculation of dose in transdermal delivery systems includes:",
+    "options": [
+      "Half life",
+      "Volume of distribution",
+      "Total body clearance",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Target steady-state transdermal input rate (Rate = Css × ClT, where ClT = ke × Vd = [0.693/t1/2] × Vd) depends on half-life, Vd, and total body clearance."
+  },
+  {
+    "id": 31,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Gastroretentive drug delivery system (GRDDS) is an approach to prolong _____ residence time:",
+    "options": [
+      "Gastric",
+      "Intestine",
+      "Both (a) and (b)",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "GRDDS retains the dosage form inside the stomach for an extended period to improve absorption of drugs with narrow upper-GI absorption windows or local gastric action."
+  },
+  {
+    "id": 32,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "What is not an approach of GRDDS?",
+    "options": [
+      "Floating",
+      "Inflatable System",
+      "Drug in Adhesive",
+      "Swelling System"
+    ],
+    "answer": 2,
+    "reason": "Drug-in-Adhesive is a transdermal patch design, whereas Floating, Inflatable, Swelling/Expanding, High-density, and Mucoadhesive systems are GRDDS approaches."
+  },
+  {
+    "id": 33,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "The copper IUD can cause:",
+    "options": [
+      "Allergic reaction",
+      "Infection",
+      "Bleeding",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Potential adverse effects of copper IUDs include heavier menstrual bleeding/cramping, pelvic infection risk upon insertion, and rare copper hypersensitivity."
+  },
+  {
+    "id": 34,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "_____ is either chemically or enzymatically metabolized to the active parent compound:",
+    "options": [
+      "Active drug",
+      "Placebo drug",
+      "Concentrated drug",
+      "Prodrug"
+    ],
+    "answer": 3,
+    "reason": "A prodrug is a bioreversible, pharmacologically inactive derivative that undergoes enzymatic or chemical biotransformation in vivo to release the active drug."
+  },
+  {
+    "id": 35,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "The major limitation of nanoparticles is:",
+    "options": [
+      "Particle-particle aggregation",
+      "Handling of nanoparticles is difficult in solid and dry forms",
+      "Limited drug loading",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "High surface free energy causes nanoparticle aggregation, dry powder handling challenges, burst release, and relatively low payload capacity."
+  },
+  {
+    "id": 36,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Ideal characteristics of targeted drug delivery system:",
+    "options": [
+      "Non-toxicity and biodegradability",
+      "Biocompatibility and physicochemical stability",
+      "Predictable and controllable rate of drug release",
+      "All of above"
+    ],
+    "answer": 3,
+    "reason": "An ideal targeted carrier must be non-toxic, biodegradable, biocompatible, stable in circulation, and release drug selectively at the target site at a controlled rate."
+  },
+  {
+    "id": 37,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "The main objective of designing nanoparticles as drug delivery system is:",
+    "options": [
+      "To control size and surface characteristics of nanoparticles",
+      "To achieve site-specific action drug delivery",
+      "Controlled Drug Delivery",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Nanoparticles are engineered to tune particle size and surface ligands for controlled release and site-specific cellular/tissue targeting."
+  },
+  {
+    "id": 38,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Which of the following IUD is available?",
+    "options": [
+      "Copper",
+      "Titanium",
+      "Hormonal",
+      "Both (a) and (c)"
+    ],
+    "answer": 3,
+    "reason": "Medicated intrauterine devices are commercially available as Copper-releasing IUDs (e.g., Copper-T 380A) and Hormonal progestin-releasing IUDs (e.g., Progestasert, Mirena)."
+  },
+  {
+    "id": 39,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Tertiary Level in active targeted Drug Delivery System means:",
+    "options": [
+      "Targeting the particular Organ",
+      "Targeting the particular Cell",
+      "Targeting the particular intracellular organelle",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Targeting orders: First-order (primary) = capillary bed of target organ/tissue; Second-order (secondary) = specific cell type (e.g., tumor cells); Third-order (tertiary) = intracellular organelles (nucleus, mitochondria, lysosomes)."
+  },
+  {
+    "id": 40,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term Feb 2022",
+    "question": "Spatial Control in drug delivery refers to:",
+    "options": [
+      "Controlling the rate of release",
+      "Controlling the site of release",
+      "Controlling the mode of delivery",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Spatial control directs drug delivery to a specific anatomical site/organ/cell, whereas temporal control regulates the rate and duration of drug release over time."
+  },
+  {
+    "id": 41,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Liposomes consist of a bilayer of:",
+    "options": [
+      "Hydrophilic molecules",
+      "Amphiphilic (phospholipid) molecules",
+      "Hydrophobic molecules only",
+      "None"
+    ],
+    "answer": 1,
+    "reason": "Liposomes are spherical vesicles formed by concentric bilayers of amphiphilic phospholipid molecules (containing both hydrophilic polar heads and hydrophobic fatty acid tails)."
+  },
+  {
+    "id": 42,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Polymers formed from two or more different monomers are called:",
+    "options": [
+      "Homopolymers",
+      "Copolymers",
+      "Oligomers",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Copolymers (e.g., PLGA made from lactic acid and glycolic acid) are synthesized from two or more chemically distinct monomer species."
+  },
+  {
+    "id": 43,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Albumin is an example of:",
+    "options": [
+      "Non-biodegradable polymer",
+      "Synthetic Polymer",
+      "Natural Polymer",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Albumin (human serum albumin / bovine serum albumin) is a naturally occurring biodegradable protein polymer used in microspheres and nanoparticles."
+  },
+  {
+    "id": 44,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which step is involved in the preparation of microcapsules by coacervation phase separation?",
+    "options": [
+      "Formation of 3 immiscible chemical phases",
+      "Deposition of liquid polymer coating upon core material",
+      "Rigidizing the coating",
+      "All the above"
+    ],
+    "answer": 3,
+    "reason": "Coacervation phase separation proceeds in three sequential steps: (1) formation of three immiscible phases, (2) deposition of liquid coating around the core, and (3) rigidization/cross-linking of the coat."
+  },
+  {
+    "id": 45,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "What is/are the size of Microspheres?",
+    "options": [
+      "More than 200 micrometre",
+      "Less than 200 micrometre (typically 1–1000 µm, commonly <200 µm)",
+      "Both (a) and (b)",
+      "None of these"
+    ],
+    "answer": 1,
+    "reason": "Pharmaceutical microspheres generally fall in the micrometer range (1–1000 µm), with injectable/controlled-release microspheres typically sized below 200 µm."
+  },
+  {
+    "id": 46,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Nanoscience can be studied with the help of:",
+    "options": [
+      "Quantum mechanics",
+      "Newtonian mechanics",
+      "Macro dynamics",
+      "Geophysics"
+    ],
+    "answer": 0,
+    "reason": "At the nanoscale (1–100 nm), electronic, optical, and surface phenomena depart from classical Newtonian physics and are governed by quantum mechanics."
+  },
+  {
+    "id": 47,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Drug loading capacity of MDDS (Mucoadhesive / Microsphere DDS) is typically:",
+    "options": [
+      "Low",
+      "High",
+      "Very low",
+      "Medium"
+    ],
+    "answer": 0,
+    "reason": "A well-known limitation of particulate/vesicular and thin mucoadhesive film delivery systems is relatively low drug loading capacity compared to conventional oral tablets."
+  },
+  {
+    "id": 48,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Solvent evaporation is which type of microencapsulation technique?",
+    "options": [
+      "Chemical",
+      "Physical",
+      "Physico-chemical",
+      "All of the above"
+    ],
+    "answer": 2,
+    "reason": "Emulsion-solvent evaporation is classified as a physico-chemical microencapsulation technique."
+  },
+  {
+    "id": 49,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Chitosan is _____ type of polymer:",
+    "options": [
+      "Anionic",
+      "Cationic",
+      "Neutral",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Chitosan possesses protonated primary amine (-NH3+) groups at acidic/physiological pH, making it a positively charged (cationic) mucoadhesive polymer that binds negatively charged sialic acid in mucin."
+  },
+  {
+    "id": 50,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Tablets/pellets that are placed under the skin are:",
+    "options": [
+      "Enteric coated tablets",
+      "Film coated tablets",
+      "Implants",
+      "Sublingual tablets"
+    ],
+    "answer": 2,
+    "reason": "Subcutaneous implants are sterile, solid drug-polymer pellets or rods surgically inserted beneath the skin for long-term sustained drug release."
+  },
+  {
+    "id": 51,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Following is/are the physical methods of microencapsulation techniques:",
+    "options": [
+      "Polymerisation",
+      "Air suspension",
+      "Complex coacervation",
+      "Solvent evaporation"
+    ],
+    "answer": 1,
+    "reason": "Air suspension (Wurster coating), spray drying, spray congealing, and pan coating are physical/mechanical microencapsulation methods."
+  },
+  {
+    "id": 52,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Following are the theories of 'mucoadhesion' except:",
+    "options": [
+      "Wetting agent",
+      "Absorption (Adsorption) theory",
+      "Fracture theory",
+      "Diffusion theory"
+    ],
+    "answer": 0,
+    "reason": "The five established theories of mucoadhesion are Electronic, Adsorption, Wetting (not 'Wetting agent'), Diffusion, and Fracture theories."
+  },
+  {
+    "id": 53,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Shellac is a coating material for microcapsules of following category:",
+    "options": [
+      "Water soluble resins",
+      "Water insoluble resins",
+      "Enteric coated resins",
+      "Wax resins"
+    ],
+    "answer": 2,
+    "reason": "Shellac is a natural acidic resin insoluble in gastric acid (pH 1–3) that dissolves at intestinal pH (>7.0), making it an enteric coating material."
+  },
+  {
+    "id": 54,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is a commercially used osmotic agent (osmogen)?",
+    "options": [
+      "Sorbitol / Mannitol / NaCl",
+      "Cellulose acetate",
+      "Magnesium stearate",
+      "Aluminum chloride"
+    ],
+    "answer": 0,
+    "reason": "Water-soluble polyols (sorbitol, mannitol) and inorganic salts (NaCl, KCl) act as osmogens to generate high osmotic pressure across a semipermeable membrane."
+  },
+  {
+    "id": 55,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is an implantable osmotic pump?",
+    "options": [
+      "Single chamber osmotic pump (Elementary)",
+      "Push pull osmotic pump",
+      "Multiple chamber osmotic pump",
+      "Higuchi Leeper pump"
+    ],
+    "answer": 3,
+    "reason": "The Alzet, Rose–Nelson, Higuchi–Leeper, and Higuchi–Theeuwes pumps are implantable osmotic pumps, whereas Elementary (EOP) and Push–Pull (PPOP) are oral osmotic tablets."
+  },
+  {
+    "id": 56,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "The time for which the floating dosage form floats on dissolution medium is called:",
+    "options": [
+      "Floating time (Total Floating Time)",
+      "Buoyancy lag time",
+      "Lead time",
+      "Transit time"
+    ],
+    "answer": 0,
+    "reason": "Total Floating Time (TFT) is the total duration a dosage form remains buoyant on the surface of gastric/dissolution fluid (whereas Buoyancy Lag Time is the time taken to rise to the surface)."
+  },
+  {
+    "id": 57,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is a wrong statement for GRDDS (printed as GERD)?",
+    "options": [
+      "Useful to provide both local and systemic effects of the drug",
+      "Useful to increase gastric retention of the drug",
+      "Useful to reduce the first pass effect of the drugs",
+      "Useful to target site-specific release of drugs in stomach"
+    ],
+    "answer": 2,
+    "reason": "GRDDS prolongs gastric residence time for local gastric action or upper-GI absorption, but oral drugs absorbed from the stomach/duodenum still pass through the hepatic portal vein (so it does not bypass hepatic first-pass metabolism)."
+  },
+  {
+    "id": 58,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following formulations would not be applicable to ocular administration?",
+    "options": [
+      "Solution",
+      "Liniment",
+      "Suspension",
+      "Ointment"
+    ],
+    "answer": 1,
+    "reason": "Liniments are alcoholic or oleaginous counter-irritant liquid preparations intended strictly for external rubbing onto intact skin—never for the eye."
+  },
+  {
+    "id": 59,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following oral liquid formulations would be considered as an oropharyngeal formulation?",
+    "options": [
+      "Syrup",
+      "Mouthwash",
+      "Elixir",
+      "Linctus"
+    ],
+    "answer": 1,
+    "reason": "Mouthwashes (and gargles/throat paints) are aqueous/hydroalcoholic solutions formulated for local cleansing and therapeutic action in the oropharyngeal cavity."
+  },
+  {
+    "id": 60,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following GRDDS is also known as 'Plug type system'?",
+    "options": [
+      "Floating system",
+      "Swelling system",
+      "Bioadhesive system",
+      "Pulsatile system"
+    ],
+    "answer": 1,
+    "reason": "Swelling/expanding systems swell upon contact with gastric fluid to a size larger than the pyloric sphincter diameter, blocking pyloric exit like a 'plug'."
+  },
+  {
+    "id": 61,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Rate-determining step for controlled release delivery system is:",
+    "options": [
+      "Absorption",
+      "Drug release from dosage form",
+      "Both",
+      "None"
+    ],
+    "answer": 1,
+    "reason": "In a controlled-release system, the rate of drug release from the dosage form (kr) is intentionally slower than the rate of absorption (ka), making drug release rate-limiting."
+  },
+  {
+    "id": 62,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "More than 95% of drugs are absorbed by _____ mechanism:",
+    "options": [
+      "Dissolution",
+      "Diffusion",
+      "Passive diffusion",
+      "Direct absorption"
+    ],
+    "answer": 2,
+    "reason": "Passive diffusion across lipophilic cell membranes accounts for the absorption of >95% of pharmaceutical drugs."
+  },
+  {
+    "id": 63,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The biological factor influencing the design and action of controlled release product is:",
+    "options": [
+      "Partition coefficient",
+      "Absorption",
+      "Molecular size",
+      "Solubility"
+    ],
+    "answer": 1,
+    "reason": "Absorption (along with elimination half-life, therapeutic index, and disease state) is a biological property, whereas partition coefficient, molecular size, and aqueous solubility are physicochemical properties."
+  },
+  {
+    "id": 64,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Drug with _____ therapeutic index is unsuitable for incorporation in controlled release formulation:",
+    "options": [
+      "High",
+      "Low (Narrow)",
+      "Moderate",
+      "None of this"
+    ],
+    "answer": 1,
+    "reason": "Drugs with a low/narrow therapeutic index (e.g., digoxin, warfarin, lithium) pose severe toxicity risks if dose dumping occurs in a high-dose CR unit."
+  },
+  {
+    "id": 65,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Zero-order kinetics is attained in:",
+    "options": [
+      "Sustain release",
+      "Controlled release",
+      "Enteric coating",
+      "Immediate coating"
+    ],
+    "answer": 1,
+    "reason": "Controlled-release systems are engineered to deliver drug at a constant, concentration-independent zero-order rate (dM/dt = constant)."
+  },
+  {
+    "id": 66,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Following is a delayed release system:",
+    "options": [
+      "Diffusion controlled release system",
+      "Colon targeted system (Enteric coated)",
+      "Matrix system",
+      "Hydrodynamic controlled release system"
+    ],
+    "answer": 1,
+    "reason": "Enteric-coated and colon-targeted dosage forms withhold drug release in the stomach and release the dose only after reaching a specific pH/time/microflora trigger in the lower GI tract."
+  },
+  {
+    "id": 67,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Drug having molecular weight _____ is a good candidate for controlled release dosage form:",
+    "options": [
+      "More than 2000 dalton",
+      "Less than 600 dalton (typically <1000 Da)",
+      "Over and above 1000 dalton",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Drugs with molecular weight < 600 Da diffuse readily through polymeric matrices and biological membranes; macromolecules (>1000–2000 Da) exhibit poor diffusivity."
+  },
+  {
+    "id": 68,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The absorption of the ophthalmic drug does not depend on which of the following?",
+    "options": [
+      "Physicochemical properties of the permeating molecule",
+      "Drainage of tears",
+      "Output of tears",
+      "Size of the eye"
+    ],
+    "answer": 3,
+    "reason": "Ocular bioavailability is governed by drug lipophilicity/pKa, lacrimal tear turnover/output, and nasolacrimal drainage—not the anatomical size of the eyeball."
+  },
+  {
+    "id": 69,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The drugs that cannot be administered transdermally are:",
+    "options": [
+      "Drugs with very short half life",
+      "Drugs with narrow therapeutic indices",
+      "Drugs requiring very high daily doses (>10–20 mg/day)",
+      "Drugs against peptic ulcer"
+    ],
+    "answer": 1,
+    "reason": "In the 2023 exam options, drugs with narrow therapeutic indices (or skin-irritating/high-dose drugs) are unsuitable for TDDS; drugs with short half-lives are actually ideal candidates for transdermal patches."
+  },
+  {
+    "id": 70,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Mechanism of controlled drug delivery includes:",
+    "options": [
+      "Osmotic controlled",
+      "Bio-responsive controlled release",
+      "Dissolution controlled",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Controlled release formulations utilize diffusion, dissolution, osmotic pressure, ion-exchange, and stimuli/bio-responsive mechanisms."
+  },
+  {
+    "id": 71,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Ideally, the drug should have half-life _____ to be formulated in controlled release dosage:",
+    "options": [
+      "3–4 hrs",
+      "1–2 hrs",
+      "6–7 hrs",
+      "9–10 hrs"
+    ],
+    "answer": 0,
+    "reason": "An elimination half-life of 3–4 hours (within the 2–8 hour window) is optimal for controlled-release formulation design."
+  },
+  {
+    "id": 72,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Floating drug delivery dosage forms are prepared by using following polymer:",
+    "options": [
+      "Gelatin",
+      "HPMC",
+      "EC",
+      "MC"
+    ],
+    "answer": 1,
+    "reason": "Hydroxypropyl methylcellulose (HPMC K4M/K15M/K100M) hydrates rapidly in gastric fluid to form a cohesive, low-density hydrocolloid gel barrier that entraps gas and maintains buoyancy."
+  },
+  {
+    "id": 73,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Glyceryl trinitrate is given through sublingual route because of:",
+    "options": [
+      "Short plasma half life",
+      "Hepatic first pass metabolism avoidance",
+      "Protein binding",
+      "Lower bioavailability by oral route"
+    ],
+    "answer": 1,
+    "reason": "Oral nitroglycerin undergoes >90% first-pass hepatic inactivation by glutathione-organic nitrate reductase; sublingual administration drains directly into the superior vena cava, bypassing the liver."
+  },
+  {
+    "id": 74,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Matrix systems are also known as:",
+    "options": [
+      "Reservoir type",
+      "Monolithic system",
+      "Microcapsule",
+      "All of the above"
+    ],
+    "answer": 1,
+    "reason": "In a matrix (monolithic) system, the drug is uniformly dissolved or dispersed throughout a continuous polymer matrix without a separate rate-controlling outer membrane."
+  },
+  {
+    "id": 75,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "First transdermal patch approved in 1979 was for the following drug:",
+    "options": [
+      "Pain (fentanyl)",
+      "Motion sickness (Scopolamine)",
+      "Smoking cessation (nicotine)",
+      "Lidocaine"
+    ],
+    "answer": 1,
+    "reason": "Transderm-Scop (scopolamine patch for motion sickness) was the first transdermal therapeutic system approved by the US FDA in 1979."
+  },
+  {
+    "id": 76,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Physicochemical factor affecting TDDS:",
+    "options": [
+      "Sunlight",
+      "Partition coefficient",
+      "Air pollution",
+      "Cold season"
+    ],
+    "answer": 1,
+    "reason": "Partition coefficient (ideal log P between 1 and 3) determines the drug's ability to partition from the patch into the lipophilic stratum corneum and then into the aqueous viable epidermis."
+  },
+  {
+    "id": 77,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Which characteristic makes a drug UNSUITABLE for transdermal delivery (exam key)?",
+    "options": [
+      "Low daily dose (<10 mg)",
+      "Low molecular weight (<500 Da)",
+      "Drug with narrow therapeutic index / skin metabolism",
+      "Moderate lipophilicity"
+    ],
+    "answer": 2,
+    "reason": "Drugs that are extensively metabolized by skin enzymes or have narrow therapeutic indices are poor candidates for TDDS."
+  },
+  {
+    "id": 78,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The primary barrier to TDDS is:",
+    "options": [
+      "Dermis",
+      "Epidermis (stratum corneum)",
+      "Hypodermis",
+      "All of the above"
+    ],
+    "answer": 1,
+    "reason": "The stratum corneum (outermost layer of the epidermis) provides the primary rate-limiting barrier to percutaneous absorption."
+  },
+  {
+    "id": 79,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The mechanism of chemical permeation enhancer is:",
+    "options": [
+      "Cause deposition of penetrant in the SC",
+      "Alter physicochemical properties of SC",
+      "Cause reversible disruption/fluidization of SC lipid bilayers",
+      "Both (b) and (c)"
+    ],
+    "answer": 3,
+    "reason": "Chemical enhancers reversibly fluidize intercellular stratum corneum lipids, interact with intracellular keratin, and increase drug partitioning into the skin."
+  },
+  {
+    "id": 80,
+    "batch": 8,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Stratum corneum, the outermost layer of skin, is also called as:",
+    "options": [
+      "Corneocytes",
+      "Horny layer",
+      "Hypodermis",
+      "Dermis"
+    ],
+    "answer": 1,
+    "reason": "The stratum corneum consists of 15–20 layers of flattened, dead, keratin-filled corneocytes and is anatomically known as the horny layer."
+  },
+  {
+    "id": 81,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The polymer used in 'Lacrisert' is:",
+    "options": [
+      "Hydroxy ethyl cellulose",
+      "Hydroxy methyl cellulose",
+      "Methyl cellulose",
+      "Hydroxy propyl cellulose"
+    ],
+    "answer": 3,
+    "reason": "Lacrisert is a sterile, preservative-free rod-shaped soluble ocular insert composed of 5 mg of hydroxypropyl cellulose (HPC) used for dry eye syndrome."
+  },
+  {
+    "id": 82,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "An ocular device that has the shape of a flag:",
+    "options": [
+      "Ocusert",
+      "Lacrisert",
+      "NODS",
+      "SODI"
+    ],
+    "answer": 2,
+    "reason": "NODS (New Ophthalmic Delivery System) consists of a water-soluble polyvinyl alcohol (PVA) medicated flag attached to a paper handle strip."
+  },
+  {
+    "id": 83,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Alzet is an example of _____ type of parenteral system:",
+    "options": [
+      "Osmotic pressure activated",
+      "Vapour pressure activated",
+      "Magnetically activated",
+      "Hydration activated"
+    ],
+    "answer": 0,
+    "reason": "The Alzet osmotic minipump is an implantable osmotic-pressure-activated delivery system used extensively in preclinical animal research."
+  },
+  {
+    "id": 84,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Excipient to increase density of GRDDS is:",
+    "options": [
+      "Zinc oxide",
+      "Talc",
+      "Sodium bicarbonate",
+      "Calcium carbonate"
+    ],
+    "answer": 0,
+    "reason": "High-density (sinking) GRDDS formulations incorporate dense inert excipients such as zinc oxide (density ~5.6 g/cm³), barium sulfate, or titanium dioxide to achieve a pellet density >2.5 g/cm³."
+  },
+  {
+    "id": 85,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "_____ is a dispersed matrix system:",
+    "options": [
+      "Nanospheres",
+      "Nanoparticles",
+      "Nanocapsules",
+      "Nanopolymers"
+    ],
+    "answer": 0,
+    "reason": "Nanospheres are homogeneous polymeric matrix systems in which the drug is uniformly dispersed or dissolved throughout the particle matrix (whereas nanocapsules are vesicular core–shell structures)."
+  },
+  {
+    "id": 86,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Microspheres are prepared by coacervation using:",
+    "options": [
+      "Non-solvent",
+      "Trituration",
+      "pH change",
+      "Pressure"
+    ],
+    "answer": 0,
+    "reason": "Simple coacervation induces phase separation of a dissolved polymer by adding a miscible non-solvent (or salt) that desolvates the polymer around core droplets."
+  },
+  {
+    "id": 87,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "A microcapsule has:",
+    "options": [
+      "Drug dispersed in matrix",
+      "Drug core surrounded by distinct polymeric wall",
+      "Drug absorbed on the surface",
+      "Drug distributed in polymeric matrix"
+    ],
+    "answer": 1,
+    "reason": "A microcapsule is a reservoir-type microparticle consisting of a distinct central core (solid, liquid, or gas) enclosed by a continuous outer polymer coat/shell."
+  },
+  {
+    "id": 88,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "An ion-exchange DDS contains a cationic drug complexed with a resin containing:",
+    "options": [
+      "-SO3- (Sulfonate group)",
+      "Aq. NaOH",
+      "-N(CH3)3+ (Quaternary ammonium)",
+      "Aq. KCl"
+    ],
+    "answer": 0,
+    "reason": "Positively charged (cationic/basic) drugs bind electrostatically to negatively charged cation-exchange resins bearing sulfonate (-SO3-) or carboxylate (-COO-) functional groups."
+  },
+  {
+    "id": 89,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Use of monoclonal antibodies for drug delivery to tumors is:",
+    "options": [
+      "Active targeting",
+      "Passive targeting",
+      "Triggered drug targeting",
+      "Vector targeting"
+    ],
+    "answer": 0,
+    "reason": "Conjugating drugs or carriers to monoclonal antibodies that bind tumor-specific cell-surface antigens exemplifies ligand-mediated active targeting."
+  },
+  {
+    "id": 90,
+    "batch": 9,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Nasal secretions in adults have a normal pH range between:",
+    "options": [
+      "5.5–6.5",
+      "6.8–7.5",
+      "8.0–8.5",
+      "1.5–3.5"
+    ],
+    "answer": 0,
+    "reason": "Normal baseline adult nasal fluid is slightly acidic, with a pH between 5.5 and 6.5 (increasing slightly to ~7.2–8.3 during rhinitis)."
+  },
+  {
+    "id": 91,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Chitosan is a _____ mucoadhesive polymer:",
+    "options": [
+      "Cationic",
+      "Anionic",
+      "Synthetic",
+      "Non-ionic"
+    ],
+    "answer": 0,
+    "reason": "Chitosan is a natural cationic polysaccharide obtained by deacetylation of chitin."
+  },
+  {
+    "id": 92,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Nitro-Dur is an example of:",
+    "options": [
+      "Ocular DDS",
+      "Transdermal DDS",
+      "GRDDS",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Nitro-Dur (nitroglycerin) is a commercial matrix-diffusion-controlled Transdermal Drug Delivery System used for angina prophylaxis."
+  },
+  {
+    "id": 93,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The skin of average adult body covers a surface area of approximately:",
+    "options": [
+      "2 m²",
+      "200 m²",
+      "200 cm²",
+      "2 cm²"
+    ],
+    "answer": 0,
+    "reason": "Human adult skin covers approximately 2 m² of surface area."
+  },
+  {
+    "id": 94,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Subcutaneous implants are a type of:",
+    "options": [
+      "Depot formulations",
+      "Conventional formulations",
+      "Immediate release systems",
+      "Short acting systems"
+    ],
+    "answer": 0,
+    "reason": "Subcutaneous implants act as long-acting parenteral depot systems releasing medication continuously over weeks, months, or years."
+  },
+  {
+    "id": 95,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Transepidermal absorption occurs primarily via:",
+    "options": [
+      "Stratum corneum",
+      "Sweat glands",
+      "Hair follicles",
+      "Sebaceous glands"
+    ],
+    "answer": 0,
+    "reason": "Transepidermal permeation traverses the bulk stratum corneum (via intercellular lipid and transcellular pathways), whereas sweat glands and hair follicles constitute the minor transappendageal (shunt) route."
+  },
+  {
+    "id": 96,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Niosomes are vesicles made up of which kind of surfactant?",
+    "options": [
+      "Non-ionic",
+      "Anionic",
+      "Cationic",
+      "Amphiphilic"
+    ],
+    "answer": 0,
+    "reason": "Niosomes are self-assembled lamellar vesicles composed primarily of non-ionic surfactants (e.g., Span, Tween, Brij) stabilized with cholesterol."
+  },
+  {
+    "id": 97,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Which of the following is a polymer precipitation technique used in the preparation of nanoparticles?",
+    "options": [
+      "Salting out method",
+      "Dispersion polymerization method",
+      "Interfacial complexation method",
+      "Chemical crosslinking method"
+    ],
+    "answer": 0,
+    "reason": "Salting-out (along with nanoprecipitation/solvent displacement) induces precipitation of preformed hydrophobic polymers into nanospheres upon adding an electrolyte/non-solvent."
+  },
+  {
+    "id": 98,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The theory used to measure the strength/force of mucoadhesion is:",
+    "options": [
+      "Fracture theory",
+      "Electronic theory",
+      "Diffusion theory",
+      "Adsorption theory"
+    ],
+    "answer": 0,
+    "reason": "Fracture theory analyzes the mechanical detachment force required to separate two adhered surfaces at the mucoadhesive interface."
+  },
+  {
+    "id": 99,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Which of the following is a bile salt-based penetration enhancer?",
+    "options": [
+      "Sodium taurocholate",
+      "Dioctyl sulphosuccinate",
+      "Dimethyl formamide",
+      "Azone"
+    ],
+    "answer": 0,
+    "reason": "Sodium taurocholate, sodium glycocholate, and sodium deoxycholate are endogenous bile salt surfactants used to enhance nasal and mucosal permeability."
+  },
+  {
+    "id": 100,
+    "batch": 10,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Coating individual particles or granules of drug with a slow-dissolving material and compressing as tablets is known as:",
+    "options": [
+      "Spacetabs",
+      "C-tab",
+      "Spansule",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Spacetabs are sustained-release compressed tablets containing slow-dissolving coated drug granules (whereas Spansules are hard gelatin capsules filled with coated pellets)."
+  },
+  {
+    "id": 101,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Matrix dissolution system is also known as:",
+    "options": [
+      "Matrix erosion devices",
+      "Laminated matrix device",
+      "Monolithic dissolution controlled system",
+      "Both (a) and (c)"
+    ],
+    "answer": 0,
+    "reason": "In matrix dissolution systems, the drug is dispersed in a slowly soluble polymer matrix whose gradual surface dissolution/erosion controls drug release."
+  },
+  {
+    "id": 102,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Zero-order release kinetics is attained in:",
+    "options": [
+      "Sustain release",
+      "Controlled release",
+      "Enteric coating",
+      "Immediate coating"
+    ],
+    "answer": 1,
+    "reason": "Controlled-release systems achieve constant, time-independent zero-order drug release."
+  },
+  {
+    "id": 103,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Nanosized particles of superparamagnetic iron oxides are used in:",
+    "options": [
+      "Bioadhesive microsphere",
+      "Magnetic microsphere",
+      "Radioactive microsphere",
+      "Floating microsphere"
+    ],
+    "answer": 1,
+    "reason": "Magnetic microspheres incorporate superparamagnetic iron oxide nanoparticles (SPIONs/magnetite) so they can be localized to target tissues using an external magnetic field."
+  },
+  {
+    "id": 104,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Mucosal drug delivery systems associated with the gum are termed as:",
+    "options": [
+      "Sublingual delivery",
+      "Buccal delivery",
+      "Gingival delivery",
+      "Nasal delivery"
+    ],
+    "answer": 2,
+    "reason": "Gingival delivery targets drug administration directly to the gingiva (gums)."
+  },
+  {
+    "id": 105,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Solvent evaporation is which type of microencapsulation technique?",
+    "options": [
+      "Chemical",
+      "Physical",
+      "Physicochemical",
+      "All of the above"
+    ],
+    "answer": 2,
+    "reason": "Emulsion-solvent evaporation is a physicochemical microencapsulation process."
+  },
+  {
+    "id": 106,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Bypass of hepatic portal system increases the _____ of drugs:",
+    "options": [
+      "Solubility",
+      "pH",
+      "Bioavailability",
+      "All of the above"
+    ],
+    "answer": 2,
+    "reason": "Avoiding first-pass hepatic extraction increases systemic drug bioavailability."
+  },
+  {
+    "id": 107,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Tablets that are placed under the tongue are:",
+    "options": [
+      "Enteric-coated tablets",
+      "Film-coated tablets",
+      "Implants",
+      "Sublingual tablets"
+    ],
+    "answer": 3,
+    "reason": "Sublingual tablets are placed beneath the tongue for rapid absorption through the thin, highly vascularized sublingual mucosa."
+  },
+  {
+    "id": 108,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Following is a complex coacervation method:",
+    "options": [
+      "Change in temperature",
+      "Incomplete polymer addition",
+      "Non-solvent addition",
+      "Polymer–polymer interactions"
+    ],
+    "answer": 3,
+    "reason": "Complex coacervation involves electrostatic interaction between two oppositely charged polyelectrolytes in aqueous solution (e.g., positively charged gelatin and negatively charged acacia)."
+  },
+  {
+    "id": 109,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Physical energy-assisted approach used in transdermal drug delivery systems:",
+    "options": [
+      "Sonophoresis",
+      "Iontophoresis / Electroporation",
+      "Both Sonophoresis and Iontophoresis/Electroporation",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Sonophoresis (ultrasound) and iontophoresis/electroporation (electric current/pulses) are active physical enhancement techniques used to drive drugs across skin."
+  },
+  {
+    "id": 110,
+    "batch": 11,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Components of transdermal drug delivery system include:",
+    "options": [
+      "Drug substance",
+      "Polymer matrix",
+      "Backing membrane",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "A complete TDDS patch consists of the drug reservoir/matrix, rate-controlling polymer, pressure-sensitive adhesive, backing laminate, and removable release liner."
+  },
+  {
+    "id": 111,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Bile salts like sodium deoxycholate and sodium glycocholate are used in a nasal drug delivery system as:",
+    "options": [
+      "Absorption enhancer",
+      "Bioadhesive",
+      "Propellant",
+      "Antiallergics"
+    ],
+    "answer": 0,
+    "reason": "Bile salts open tight junctions and solubilize nasal membrane lipids to act as mucosal absorption enhancers for polar drugs and peptides."
+  },
+  {
+    "id": 112,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The mechanism by which hydrophilic peptides are absorbed in the nasal cavity is primarily:",
+    "options": [
+      "Transcytotic",
+      "Paracellular (intercellular)",
+      "Transcellular",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Hydrophilic peptides and polar macromolecules traverse the aqueous channels between nasal epithelial cells via the paracellular pathway."
+  },
+  {
+    "id": 113,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Major components of niosome preparation:",
+    "options": [
+      "Cholesterol",
+      "Non-ionic surfactant",
+      "Cholesterol and non-ionic surfactant",
+      "Ionic surfactant"
+    ],
+    "answer": 2,
+    "reason": "Niosomes are prepared by hydrating a mixture of a non-ionic surfactant and cholesterol (which stabilizes the bilayer and reduces leakiness)."
+  },
+  {
+    "id": 114,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Morphology of liposome and nanoparticle is characterized by:",
+    "options": [
+      "Scanning electron microscopy (SEM)",
+      "Transmission electron microscopy (TEM)",
+      "Atomic force microscopy (AFM)",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "SEM, TEM (and cryo-TEM), and AFM are all standard microscopy techniques used to image vesicle/nanoparticle shape, lamellarity, and surface morphology."
+  },
+  {
+    "id": 115,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Artificial microscopic bilayer vesicle of phospholipid is known as:",
+    "options": [
+      "Nanoparticles",
+      "Niosomes",
+      "Liposomes",
+      "Monoclonal antibodies"
+    ],
+    "answer": 2,
+    "reason": "Liposomes are synthetic microscopic spherical vesicles composed of one or more concentric phospholipid bilayers enclosing an aqueous core."
+  },
+  {
+    "id": 116,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "A suitable preservative for eye drops is:",
+    "options": [
+      "Phenyl mercuric acetate",
+      "Methyl paraben",
+      "Thimerosal and benzalkonium chloride",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Benzalkonium chloride (0.01%), phenylmercuric acetate/nitrate, thimerosal, and parabens are pharmacopoeial antimicrobial preservatives for multi-dose ophthalmic drops."
+  },
+  {
+    "id": 117,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Ocular inserts are placed into:",
+    "options": [
+      "Cul-de-sac or sac of conjunctiva",
+      "Placed onto cornea directly",
+      "Injected into vitreous humor",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Ocular inserts (such as Ocusert and Lacrisert) are sterile polymeric devices placed into the lower (or upper) conjunctival cul-de-sac."
+  },
+  {
+    "id": 118,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "A small object that is inserted through the cervix into the uterus to prevent pregnancy is known as:",
+    "options": [
+      "Durasert",
+      "Intrauterine device (IUD)",
+      "Ocusert",
+      "Lacrisert"
+    ],
+    "answer": 1,
+    "reason": "An Intrauterine Device (IUD) is a small contraceptive device placed inside the uterine cavity via the cervical canal."
+  },
+  {
+    "id": 119,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Plastic-made T-shaped intrauterine devices that steadily release small amounts of progesterone are known as:",
+    "options": [
+      "Progestasert",
+      "Lacrisert",
+      "Minidisc",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Progestasert is an ethylene-vinyl acetate (EVA) T-shaped IUD that releases progesterone at a controlled rate of 65 µg/day for 1 year."
+  },
+  {
+    "id": 120,
+    "batch": 12,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Floating microspheres are gastroretentive drug delivery systems based on the _____ approach:",
+    "options": [
+      "Effervescent",
+      "Non-effervescent",
+      "Effervescent and non-effervescent both",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Hollow floating microspheres (microballoons) rely on internal air/solvent-evaporation cavities for intrinsic low density—a non-effervescent floating mechanism."
+  },
+  {
+    "id": 121,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "According to Noyes–Whitney equation, rate of dissolution is inversely proportional to which of the following?",
+    "options": [
+      "Surface area",
+      "Diffusion coefficient",
+      "Thickness of the diffusion layer",
+      "Both a and c"
+    ],
+    "answer": 2,
+    "reason": "In dC/dt = (D·A / h)·(Cs − C), dissolution rate is directly proportional to D and surface area (A), and inversely proportional to the stagnant diffusion layer thickness (h)."
+  },
+  {
+    "id": 122,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Ideal CRDDS properties include:",
+    "options": [
+      "Site-specific delivery",
+      "Pre-determined rate of drug release",
+      "Both a and b",
+      "First-order release kinetics"
+    ],
+    "answer": 2,
+    "reason": "An ideal controlled-release DDS delivers the drug at a predetermined zero-order rate directly to the target site of action."
+  },
+  {
+    "id": 123,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The specific region of the gastrointestinal tract where a drug is most efficiently taken up into the bloodstream is known as:",
+    "options": [
+      "Therapeutic window",
+      "Receptor",
+      "Absorption window",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "An absorption window refers to a restricted anatomical segment of the GI tract (typically stomach or upper small intestine) where optimal drug absorption occurs."
+  },
+  {
+    "id": 124,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Protein binding leads to:",
+    "options": [
+      "Increased biological half-life",
+      "Decreased renal glomerular filtration",
+      "Reduced free pharmacologically active fraction",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Extensive plasma protein binding acts as a circulating drug depot, slowing renal filtration and hepatic clearance and thereby prolonging elimination half-life."
+  },
+  {
+    "id": 125,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which of the following will be an ideal candidate for CRDDS?",
+    "options": [
+      "Short half-life (2–8 hrs)",
+      "High Molecular weight (>1000 Da)",
+      "High stability in GI fluids",
+      "Both a and c"
+    ],
+    "answer": 3,
+    "reason": "Ideal CRDDS candidates have moderately short elimination half-lives (2–8 h) and good physicochemical/enzymatic stability throughout the GI tract."
+  },
+  {
+    "id": 126,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The accidental, rapid release of a large amount of a controlled-release or extended-release medication all at once is termed as:",
+    "options": [
+      "Dose loading",
+      "Dose dumping",
+      "Dose release",
+      "Both b and c"
+    ],
+    "answer": 1,
+    "reason": "Dose dumping is the unintended, premature, and rapid release of the entire drug payload from a controlled-release dosage form, risking acute toxicity."
+  },
+  {
+    "id": 127,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which of the following generally aims to follow zero-order release kinetics?",
+    "options": [
+      "Controlled DDS",
+      "Sustained DDS",
+      "Repeat action dosage form",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Controlled DDS is specifically designed to achieve constant zero-order release kinetics (unlike sustained/repeat-action forms, which typically follow first-order kinetics)."
+  },
+  {
+    "id": 128,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Zero-order drug release means that the drug is released:",
+    "options": [
+      "At an increasing rate with time",
+      "At a constant rate with time",
+      "At a decreasing rate with time",
+      "Only during the first hour"
+    ],
+    "answer": 1,
+    "reason": "Zero-order release means the amount of drug released per unit time remains constant and independent of the remaining drug concentration."
+  },
+  {
+    "id": 129,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The absorption of _____ drugs occurs easily via biological membranes:",
+    "options": [
+      "Ionized",
+      "Unionized",
+      "Both a and b",
+      "None"
+    ],
+    "answer": 1,
+    "reason": "Per the pH-partition hypothesis, unionized (lipophilic) drug molecules readily partition across lipid bilayer cell membranes."
+  },
+  {
+    "id": 130,
+    "batch": 13,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which of the following types of polymer exhibits the highest mechanical strength?",
+    "options": [
+      "Linear polymers",
+      "Cross-linked polymers",
+      "Branched chain polymers",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Cross-linked polymers possess a rigid three-dimensional covalent network that imparts superior mechanical strength, dimensional stability, and solvent resistance."
+  },
+  {
+    "id": 131,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "The earliest point of entry of drugs into the systemic circulation within the skin is:",
+    "options": [
+      "Stratum granulosum",
+      "Stratum corneum",
+      "Papillary plexus (upper dermis)",
+      "Hypodermis"
+    ],
+    "answer": 2,
+    "reason": "The epidermis is avascular; drugs permeating through the stratum corneum and viable epidermis first enter systemic capillaries at the papillary dermal plexus."
+  },
+  {
+    "id": 132,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "'The skin appendages (sebaceous and eccrine glands) are considered as shunts for bypassing the stratum corneum' applies to which of the following?",
+    "options": [
+      "Trans-epidermal absorption",
+      "Trans-appendageal (shunt) absorption",
+      "Both a and b",
+      "Local clearance"
+    ],
+    "answer": 1,
+    "reason": "Trans-appendageal absorption utilizes hair follicles, sebaceous glands, and sweat ducts as low-resistance diffusional shunts across the stratum corneum."
+  },
+  {
+    "id": 133,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "In gastroretentive drug delivery systems (GRDDS), the dosage form should be able to withstand the housekeeping wave action of which phase of MMC?",
+    "options": [
+      "Phase I",
+      "Phase II",
+      "Phase III",
+      "Phase IV"
+    ],
+    "answer": 2,
+    "reason": "Phase III of the interdigestive Migrating Myoelectric Complex (MMC) generates powerful peristaltic 'housekeeper waves' every 90–120 minutes that sweep undigested solids out of the stomach."
+  },
+  {
+    "id": 134,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which polymer out of the following is both pH- and temperature-sensitive (or widely used smart hydrogel polymer)?",
+    "options": [
+      "PLGA",
+      "Chitosan (and PNIPAAm-chitosan copolymers)",
+      "HPMC-K4",
+      "Ethyl cellulose"
+    ],
+    "answer": 1,
+    "reason": "Chitosan exhibits pH-dependent solubility/swelling (via amine protonation) and forms thermo-responsive in situ gelling systems (e.g., chitosan–β-glycerophosphate)."
+  },
+  {
+    "id": 135,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which of the following will be an ideal candidate for GRDDS?",
+    "options": [
+      "Less acid solubility (alkaline-soluble drugs)",
+      "Extensive first-pass metabolism",
+      "Unstable in gastric conditions",
+      "Acting locally in stomach (e.g., antacids, anti-H. pylori drugs)"
+    ],
+    "answer": 3,
+    "reason": "Drugs that act locally in the stomach (e.g., misoprostol, amoxicillin/clarithromycin for H. pylori) or are absorbed primarily in the stomach/upper duodenum are ideal GRDDS candidates."
+  },
+  {
+    "id": 136,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "'They are flexible and provide a good bond to the drug reservoir, prevent the drug from leaving the dosage form through top' applies to which TDDS component?",
+    "options": [
+      "Polymer",
+      "Adhesive",
+      "Permeation enhancer",
+      "Backing membrane"
+    ],
+    "answer": 3,
+    "reason": "The occlusive backing membrane protects the patch from the external environment, bonds to the reservoir, and prevents upward drug loss."
+  },
+  {
+    "id": 137,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which of the following is a non-invasive technique of drug delivery?",
+    "options": [
+      "Implants",
+      "Injections",
+      "Transdermal patch / Buccal film",
+      "Intravenous infusion"
+    ],
+    "answer": 2,
+    "reason": "Transdermal and mucosal delivery systems administer drugs painlessly across intact skin or mucosa without needles or surgical implantation."
+  },
+  {
+    "id": 138,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Alginate beads are formed by which process?",
+    "options": [
+      "Solvent evaporation",
+      "Spray drying",
+      "Ionotropic gelation",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Sodium alginate cross-links instantaneously with divalent cations (such as Ca2+ from CaCl2) via ionotropic gelation ('egg-box' model) to form hydrogel beads."
+  },
+  {
+    "id": 139,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "_____ drugs are highly soluble in the acidic gastric media:",
+    "options": [
+      "Weakly basic drugs (ionized in gastric acid)",
+      "Weakly acidic drugs (unionized in gastric acid)",
+      "Neutral lipids",
+      "None"
+    ],
+    "answer": 0,
+    "reason": "Weakly basic drugs (e.g., diazepam, propranolol, verapamil) become protonated (ionized) at low gastric pH (1–3), making them highly soluble in gastric fluid."
+  },
+  {
+    "id": 140,
+    "batch": 14,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Nitro-Dur / Nitrodisc is which type of Transdermal DDS?",
+    "options": [
+      "Microreservoir type",
+      "Matrix diffusion type",
+      "Adhesive dispersion type",
+      "Membrane-moderated reservoir type"
+    ],
+    "answer": 0,
+    "reason": "Nitrodisc is a classic microreservoir dissolution-controlled TDDS (whereas Nitro-Dur is a matrix diffusion system)."
+  },
+  {
+    "id": 141,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Liposomes are vesicular drug delivery systems primarily composed of:",
+    "options": [
+      "Cholesterol crystals only",
+      "Phospholipid bilayers",
+      "Synthetic polymers",
+      "Proteins and carbohydrates"
+    ],
+    "answer": 1,
+    "reason": "Liposomes consist of concentric phospholipid bilayers enclosing an internal aqueous compartment."
+  },
+  {
+    "id": 142,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Niosomes differ from liposomes mainly because niosomes are composed of:",
+    "options": [
+      "Phospholipids",
+      "Monoclonal antibodies",
+      "Non-ionic surfactants",
+      "Natural proteins"
+    ],
+    "answer": 2,
+    "reason": "Niosomes replace chemically labile phospholipids with synthetic non-ionic surfactants (such as alkyl ethers or esters) plus cholesterol."
+  },
+  {
+    "id": 143,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Monoclonal antibodies are used in targeted therapy because they:",
+    "options": [
+      "Bind non-specifically to all body cells",
+      "Destroy all microorganisms directly",
+      "Prevent the absorption of all drugs",
+      "Recognize and bind to specific antigens or cellular targets"
+    ],
+    "answer": 3,
+    "reason": "Monoclonal antibodies exhibit monovalent specificity toward a single epitope on a target receptor or tumor-associated antigen."
+  },
+  {
+    "id": 144,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "What is the primary objective of a targeted drug delivery system?",
+    "options": [
+      "To increase drug toxicity",
+      "To deliver the drug selectively to a specific site of action",
+      "To increase the frequency of drug administration",
+      "To decrease drug absorption"
+    ],
+    "answer": 1,
+    "reason": "Targeted delivery concentrates the therapeutic agent at the diseased organ, cell, or organelle while sparing healthy tissues."
+  },
+  {
+    "id": 145,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which of the following is a major advantage of the nasal route of drug administration?",
+    "options": [
+      "Extensive first-pass metabolism",
+      "Rapid drug absorption due to highly vascularized nasal mucosa",
+      "Slow onset of action in all cases",
+      "Complete avoidance of drug degradation"
+    ],
+    "answer": 1,
+    "reason": "The rich subepithelial capillary network and large absorptive surface area of nasal turbinates enable rapid systemic absorption and avoidance of hepatic first-pass metabolism."
+  },
+  {
+    "id": 146,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which type of inhaler requires the patient to generate sufficient inspiratory force to disperse the powder formulation?",
+    "options": [
+      "Metered Dose Inhaler (MDI)",
+      "Nasal spray",
+      "Jet nebulizer",
+      "Dry Powder Inhaler (DPI)"
+    ],
+    "answer": 3,
+    "reason": "Dry Powder Inhalers (DPIs) are breath-actuated; the patient's own inspiratory airflow de-aggregates and carries micronized drug powder into the airways."
+  },
+  {
+    "id": 147,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which anatomical structure is responsible for maintaining the transparency of the eye and acts as an important barrier to drug penetration?",
+    "options": [
+      "Retina",
+      "Optic nerve",
+      "Cornea",
+      "Iris"
+    ],
+    "answer": 2,
+    "reason": "The avascular, transparent cornea features a lipophilic epithelium, hydrophilic stroma, and lipophilic endothelium—creating a formidable 'sandwich' barrier to topical drugs."
+  },
+  {
+    "id": 148,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which of the following is a major limitation of conventional eye drops?",
+    "options": [
+      "Excessively prolonged retention time",
+      "Complete drug absorption",
+      "Rapid elimination through tear drainage",
+      "Absence of ocular barriers"
+    ],
+    "answer": 2,
+    "reason": "Blinking and nasolacrimal drainage wash out >90% of instilled eye drops within 1–2 minutes, resulting in <5% intraocular bioavailability."
+  },
+  {
+    "id": 149,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "The primary mechanism of action of copper-containing IUDs is:",
+    "options": [
+      "Stimulation of ovulation",
+      "Release of copper ions that impair sperm function and fertilization",
+      "Stimulation of implantation",
+      "Increase in progesterone secretion"
+    ],
+    "answer": 1,
+    "reason": "Continuous release of cupric ions (Cu2+) creates a spermicidal endometrial environment that inhibits sperm motility, capacitation, and fertilization."
+  },
+  {
+    "id": 150,
+    "batch": 15,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which part of the respiratory tract is primarily responsible for the systemic absorption of inhaled drugs?",
+    "options": [
+      "Nasopharynx",
+      "Larynx",
+      "Alveoli",
+      "Trachea"
+    ],
+    "answer": 2,
+    "reason": "The alveoli provide an enormous surface area (~70–100 m²) with an ultrathin (~0.1–0.5 µm) air–blood barrier and dense pulmonary capillary perfusion for rapid systemic absorption."
+  },
+  {
+    "id": 151,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "A drug having a biological half-life of less than 1 hour is an ideal candidate for controlled release formulation (True/False):",
+    "options": [
+      "False (Ideal t1/2 is 2–8 hours)",
+      "True (All drugs with t1/2 < 1 hr are ideal)",
+      "True (Only if molecular weight > 5000 Da)",
+      "True (Requires zero polymer)"
+    ],
+    "answer": 0,
+    "reason": "False. Drugs with t1/2 < 1 hour require excessively large maintenance doses in a single CR unit, making them poor candidates for CRDDS."
+  },
+  {
+    "id": 152,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Ion exchange resins release the drug by exchanging ions with the ions present in the gastrointestinal fluid (True/False):",
+    "options": [
+      "True",
+      "False (They dissolve completely in stomach acid)",
+      "False (They release drug only via magnetic fields)",
+      "False (They do not contain ionic functional groups)"
+    ],
+    "answer": 0,
+    "reason": "True. In the GI tract, endogenous counter-ions (H+, Na+, K+, Cl-) diffuse into the resin matrix and exchange stoichiometrically with bound drug ions."
+  },
+  {
+    "id": 153,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "The ideal elimination half-life of a drug candidate for CRDDS is:",
+    "options": [
+      "Less than 1 hr",
+      "2–8 hr",
+      "12–18 hr",
+      "More than 24 hr"
+    ],
+    "answer": 1,
+    "reason": "Drugs with elimination half-lives between 2 and 8 hours benefit most from controlled-release formulation."
+  },
+  {
+    "id": 154,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Drug release from a diffusion-controlled reservoir device is governed by _____ law:",
+    "options": [
+      "Fick's first law of diffusion",
+      "Noyes–Whitney law",
+      "Stokes' law",
+      "Beer–Lambert law"
+    ],
+    "answer": 0,
+    "reason": "Steady-state drug flux across a rate-controlling polymeric membrane in a reservoir device is governed by Fick's First Law of Diffusion: J = -D (dC/dx)."
+  },
+  {
+    "id": 155,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Which of the following is a natural mucoadhesive polymer?",
+    "options": [
+      "Carbopol",
+      "Chitosan",
+      "HPMC",
+      "Polyvinyl pyrrolidone"
+    ],
+    "answer": 1,
+    "reason": "Chitosan is a natural mucoadhesive polysaccharide, whereas Carbopol and PVP are synthetic and HPMC is semisynthetic."
+  },
+  {
+    "id": 156,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "An example of a non-biodegradable polymer used in implants is:",
+    "options": [
+      "PLGA",
+      "Polycaprolactone",
+      "Silicone (Polydimethylsiloxane)",
+      "Polyanhydride"
+    ],
+    "answer": 2,
+    "reason": "Silicone elastomers (and EVA) are non-biodegradable polymers used in long-term implants (such as Norplant), whereas PLGA, PCL, and polyanhydrides are biodegradable."
+  },
+  {
+    "id": 157,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "The driving force for drug release from the Rose–Nelson pump is:",
+    "options": [
+      "Hydrostatic pressure",
+      "Osmotic pressure",
+      "Electrical energy",
+      "Gas pressure"
+    ],
+    "answer": 1,
+    "reason": "In the Rose–Nelson pump, water imbibition across a semipermeable membrane into a salt chamber generates osmotic pressure that pushes a movable diaphragm to expel drug."
+  },
+  {
+    "id": 158,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Which region of the oral cavity shows the highest permeability?",
+    "options": [
+      "Buccal",
+      "Sublingual",
+      "Palatal",
+      "Gingival"
+    ],
+    "answer": 1,
+    "reason": "Sublingual mucosa is the thinnest (~100–200 µm), non-keratinized, and most richly vascularized oral region, giving it the highest permeability."
+  },
+  {
+    "id": 159,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Which of the following is NOT an advantage of controlled release drug delivery systems?",
+    "options": [
+      "Reduced dosing frequency",
+      "Better patient compliance",
+      "Chance of dose dumping",
+      "Uniform plasma drug level"
+    ],
+    "answer": 2,
+    "reason": "Risk of dose dumping upon membrane rupture or alcohol co-ingestion is a major disadvantage/hazard of CRDDS, not an advantage."
+  },
+  {
+    "id": 160,
+    "batch": 16,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Unlike the Rose–Nelson pump, the Higuchi–Leeper pump does not contain a:",
+    "options": [
+      "Water chamber (separate internal water compartment)",
+      "Semipermeable membrane",
+      "Salt chamber",
+      "Drug reservoir"
+    ],
+    "answer": 0,
+    "reason": "The Higuchi–Leeper osmotic pump eliminates the internal water chamber of the Rose–Nelson pump and instead absorbs water directly from the surrounding aqueous body environment."
+  },
+  {
+    "id": 161,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Bulk density of a floating GRDDS must be less than that of gastric fluid, which is about:",
+    "options": [
+      "0.5 g/cm³",
+      "1.004 g/cm³",
+      "2.5 g/cm³",
+      "3.5 g/cm³"
+    ],
+    "answer": 1,
+    "reason": "Gastric fluid has a density of ~1.004 g/cm³; floating dosage forms must have a bulk density <1.004 g/cm³ to remain buoyant."
+  },
+  {
+    "id": 162,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Gas-generating agent used in effervescent floating tablets is:",
+    "options": [
+      "Sodium bicarbonate",
+      "Mg stearate",
+      "HPMC",
+      "Barium sulphate"
+    ],
+    "answer": 0,
+    "reason": "Sodium bicarbonate (often paired with citric or tartaric acid) reacts with gastric HCl to generate CO2 bubbles that get entrapped in the hydrocolloid matrix."
+  },
+  {
+    "id": 163,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "A drug best suited to GRDDS is one with:",
+    "options": [
+      "Acid lability",
+      "Gastric irritancy",
+      "Narrow absorption window in upper GI tract",
+      "Colonic uptake"
+    ],
+    "answer": 2,
+    "reason": "Drugs with a narrow absorption window in the stomach or proximal small intestine (e.g., riboflavin, levodopa, furosemide) benefit most from prolonged gastric retention."
+  },
+  {
+    "id": 164,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Aerodynamic particle size for alveolar deposition is:",
+    "options": [
+      "1–5 µm",
+      "10–20 µm",
+      "30–50 µm",
+      "50–100 µm"
+    ],
+    "answer": 0,
+    "reason": "Particles with a Mass Median Aerodynamic Diameter (MMAD) of 1–5 µm reach the deep bronchioles and alveoli via sedimentation and diffusion (particles >10 µm impact in the oropharynx)."
+  },
+  {
+    "id": 165,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Propellant that replaced CFCs in modern MDIs is:",
+    "options": [
+      "Nitrogen",
+      "Carbon dioxide",
+      "HFA-134a (Hydrofluoroalkane)",
+      "CFC-12"
+    ],
+    "answer": 2,
+    "reason": "Ozone-safe hydrofluoroalkanes (HFA-134a and HFA-227) replaced chlorofluorocarbon (CFC) propellants in pressurized Metered Dose Inhalers."
+  },
+  {
+    "id": 166,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Main factor limiting residence time of nasal sprays is:",
+    "options": [
+      "Gastric emptying",
+      "Mucociliary clearance",
+      "Metabolism",
+      "Excretion"
+    ],
+    "answer": 1,
+    "reason": "Nasal mucociliary clearance sweeps deposited formulations toward the nasopharynx with a half-life of ~15–20 minutes, limiting nasal residence time."
+  },
+  {
+    "id": 167,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Principal rate-limiting barrier to skin permeation is the:",
+    "options": [
+      "Dermis",
+      "Hypodermis",
+      "Stratum corneum",
+      "Sweat glands"
+    ],
+    "answer": 2,
+    "reason": "The keratinized, lipid-rich stratum corneum is the main diffusional barrier to transdermal drug delivery."
+  },
+  {
+    "id": 168,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Which property suits a drug for transdermal delivery?",
+    "options": [
+      "MW < 500 Da",
+      "Dose > 1 g/day",
+      "Log P > 6",
+      "Fully ionised"
+    ],
+    "answer": 0,
+    "reason": "Ideal TDDS candidates have molecular weight < 500 Da, low daily dose (<10–20 mg/day), balanced lipophilicity (log P 1–3), and a predominantly unionized state."
+  },
+  {
+    "id": 169,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Osmotic pump implants release drug by _____ kinetics:",
+    "options": [
+      "First-order",
+      "Zero-order",
+      "Higuchi",
+      "Pulsatile"
+    ],
+    "answer": 1,
+    "reason": "Because water influx across the semipermeable membrane is constant as long as excess solid osmogen remains, osmotic pumps deliver drug via constant zero-order kinetics."
+  },
+  {
+    "id": 170,
+    "batch": 17,
+    "source": "ghy",
+    "paper": "Ghy 2nd Sessional",
+    "question": "Major disadvantage of non-biodegradable implants is:",
+    "options": [
+      "Daily dosing",
+      "First-pass effect",
+      "Surgical removal after drug depletion",
+      "Poor compliance"
+    ],
+    "answer": 2,
+    "reason": "Once the drug payload is exhausted, non-biodegradable polymeric implants remain intact in the tissue and require minor surgical retrieval."
+  }
+];
+
+    const SOURCE_FILTERS = [
+  {
+    "id": "all",
+    "label": "All 170",
+    "count": 170
+  },
+  {
+    "id": "endterm",
+    "label": "End-Term (120)",
+    "count": 120
+  },
+  {
+    "id": "tezpur",
+    "label": "Tezpur Sessional 1–3 (30)",
+    "count": 30
+  },
+  {
+    "id": "ghy",
+    "label": "Ghy Sessionals 1–2 (20)",
+    "count": 20
+  }
+];
+
+    const BATCH_META = [
+  {
+    "batch": 1,
+    "source": "endterm",
+    "shortName": "Batch 1",
+    "title": "Batch 1",
+    "tag": "End-Term Apr 2021 • 10 Qs"
+  },
+  {
+    "batch": 2,
+    "source": "endterm",
+    "shortName": "Batch 2",
+    "title": "Batch 2",
+    "tag": "End-Term Apr 2021 • 10 Qs"
+  },
+  {
+    "batch": 3,
+    "source": "endterm",
+    "shortName": "Batch 3",
+    "title": "Batch 3",
+    "tag": "End-Term Feb 2022 • 10 Qs"
+  },
+  {
+    "batch": 4,
+    "source": "endterm",
+    "shortName": "Batch 4",
+    "title": "Batch 4",
+    "tag": "End-Term Feb 2022 • 10 Qs"
+  },
+  {
+    "batch": 5,
+    "source": "endterm",
+    "shortName": "Batch 5",
+    "title": "Batch 5",
+    "tag": "End-Term 2022 • 10 Qs"
+  },
+  {
+    "batch": 6,
+    "source": "endterm",
+    "shortName": "Batch 6",
+    "title": "Batch 6",
+    "tag": "End-Term 2022 • 10 Qs"
+  },
+  {
+    "batch": 7,
+    "source": "endterm",
+    "shortName": "Batch 7",
+    "title": "Batch 7",
+    "tag": "End-Term 2023 • 10 Qs"
+  },
+  {
+    "batch": 8,
+    "source": "endterm",
+    "shortName": "Batch 8",
+    "title": "Batch 8",
+    "tag": "End-Term 2023 • 10 Qs"
+  },
+  {
+    "batch": 9,
+    "source": "endterm",
+    "shortName": "Batch 9",
+    "title": "Batch 9",
+    "tag": "End-Term 2024 • 10 Qs"
+  },
+  {
+    "batch": 10,
+    "source": "endterm",
+    "shortName": "Batch 10",
+    "title": "Batch 10",
+    "tag": "End-Term 2024 • 10 Qs"
+  },
+  {
+    "batch": 11,
+    "source": "endterm",
+    "shortName": "Batch 11",
+    "title": "Batch 11",
+    "tag": "End-Term 2025 • 10 Qs"
+  },
+  {
+    "batch": 12,
+    "source": "endterm",
+    "shortName": "Batch 12",
+    "title": "Batch 12",
+    "tag": "End-Term 2025 • 10 Qs"
+  },
+  {
+    "batch": 13,
+    "source": "tezpur",
+    "shortName": "Tezpur 1",
+    "title": "Batch 13",
+    "tag": "Tezpur Sessional 1 • 10 Qs"
+  },
+  {
+    "batch": 14,
+    "source": "tezpur",
+    "shortName": "Tezpur 2",
+    "title": "Batch 14",
+    "tag": "Tezpur Sessional 2 • 10 Qs"
+  },
+  {
+    "batch": 15,
+    "source": "tezpur",
+    "shortName": "Tezpur 3",
+    "title": "Batch 15",
+    "tag": "Tezpur Sessional 3 • 10 Qs"
+  },
+  {
+    "batch": 16,
+    "source": "ghy",
+    "shortName": "Ghy 1",
+    "title": "Batch 16",
+    "tag": "Ghy 1st Sessional • 10 Qs"
+  },
+  {
+    "batch": 17,
+    "source": "ghy",
+    "shortName": "Ghy 2",
+    "title": "Batch 17",
+    "tag": "Ghy 2nd Sessional • 10 Qs"
+  }
+];
+
+    const STORAGE_KEY = "bp704t_ndds_mcq_state_v1";
+
+    // Application State
+    let state = {
+      currentBatch: 1,
+      sourceFilter: "all",   // 'all' | 'endterm' | 'tezpur' | 'ghy'
+      answers: {},           // { [questionId]: selectedOptionIndex }
+      submittedBatches: {},  // { [batchNum]: true }
+      instantMode: false,    // false = Reveal reasons at end of batch; true = Reveal immediately on click
+      filter: "all",         // 'all' | 'wrong'
+      view: "practice",      // 'practice' | 'missed' | 'revise'
+      cleared: {},           // { [questionId]: true } once answered right in a revision round
+      revision: null         // active revision round
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, filter: "all", view: "practice" };
+          if (state.currentBatch < 1 || state.currentBatch > 15) {
+            state.currentBatch = 1;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load saved progress:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save progress:", e);
+      }
+    }
+
+    // Helpers
+    function getBatchQuestions(batchNum) {
+      return MCQ_DATA.filter(q => q.batch === batchNum);
+    }
+
+    function getBatchScore(batchNum) {
+      const qs = getBatchQuestions(batchNum);
+      let correct = 0;
+      qs.forEach(q => {
+        if (state.answers[q.id] === q.answer) correct++;
+      });
+      return correct;
+    }
+
+    function getVisibleBatches() {
+      if (state.sourceFilter === "all") return BATCH_META;
+      return BATCH_META.filter(m => m.source === state.sourceFilter);
+    }
+
+    // Actions
+    function setSourceFilter(sourceId) {
+      state.view = "practice";
+      state.sourceFilter = sourceId;
+      state.filter = "all";
+      const visible = getVisibleBatches();
+      if (!visible.some(m => m.batch === state.currentBatch) && visible.length > 0) {
+        state.currentBatch = visible[0].batch;
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function selectBatch(batchNum) {
+      state.view = "practice";
+      state.currentBatch = batchNum;
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function toggleFeedbackMode() {
+      state.instantMode = !state.instantMode;
+      saveState();
+      render();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      const q = MCQ_DATA.find(item => item.id === questionId);
+      if (!q) return;
+
+      const isBatchSubmitted = !!state.submittedBatches[q.batch];
+      if (isBatchSubmitted) return;
+      if (state.instantMode && state.answers[questionId] !== undefined) return;
+
+      state.answers[questionId] = optionIndex;
+
+      // Check if all 10 questions in this batch have now been answered
+      const batchQs = getBatchQuestions(q.batch);
+      const allAnswered = batchQs.every(item => state.answers[item.id] !== undefined);
+
+      if (allAnswered) {
+        state.submittedBatches[q.batch] = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          const summaryEl = document.getElementById("batchSummarySection");
+          if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+        }, 120);
+        return;
+      }
+
+      saveState();
+      render();
+    }
+
+    function submitCurrentBatch() {
+      state.submittedBatches[state.currentBatch] = true;
+      saveState();
+      render();
+      setTimeout(() => {
+        const summaryEl = document.getElementById("batchSummarySection");
+        if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+      }, 100);
+    }
+
+    function resetCurrentBatch() {
+      const batchQs = getBatchQuestions(state.currentBatch);
+      batchQs.forEach(q => {
+        delete state.answers[q.id];
+      });
+      delete state.submittedBatches[state.currentBatch];
+      batchQs.forEach(q => { delete state.cleared[q.id]; });
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.submittedBatches = {};
+      state.cleared = {};
+      state.revision = null;
+      state.filter = "all";
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function goToNextBatch() {
+      const visible = getVisibleBatches();
+      const idx = visible.findIndex(m => m.batch === state.currentBatch);
+      if (idx !== -1 && idx + 1 < visible.length) {
+        selectBatch(visible[idx + 1].batch);
+      } else if (visible.length > 0) {
+        selectBatch(visible[0].batch);
+      }
+    }
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      render();
+    }
+
+    // Rendering
+    function render() {
+      const activeElement = document.activeElement;
+      const activeAction = activeElement.getAttribute("onclick");
+      const questionHeading = activeElement.closest(".quiz-question")?.querySelector("h3").id;
+      renderHeaderControls();
+      renderSourceFilterBar();
+      renderBatchNav();
+      const missedMode = state.view === "missed";
+      const reviseMode = state.view === "revise";
+      document.getElementById("practiceView").classList.toggle("hidden", missedMode || reviseMode);
+      document.getElementById("missedView").classList.toggle("hidden", !missedMode);
+      document.getElementById("reviseView").classList.toggle("hidden", !reviseMode);
+      if (reviseMode) renderRevise();
+      else if (missedMode) renderMissedView();
+      else { renderBatchBody(); renderRoundBanner(); }
+      if (activeAction && (!activeElement.isConnected || !activeElement.getClientRects().length)) {
+        const replacement = [...document.querySelectorAll("button[onclick]")].find(button => button.getAttribute("onclick") === activeAction && !button.disabled && button.getClientRects().length);
+        if (replacement) replacement.focus({ preventScroll: true });
+        else if (questionHeading) document.getElementById(questionHeading)?.focus({ preventScroll: true });
+      }
+    }
+
+    // ---- Missed-question review (across all graded batches) ----
+    function getMissed() {
+      return MCQ_DATA.filter(q => state.submittedBatches[q.batch] && state.answers[q.id] !== q.answer && !state.cleared[q.id]);
+    }
+    function openMissed() {
+      state.view = "missed";
+      render();
+      const heading = document.querySelector("#missedView h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    function closeMissed() {
+      state.view = "practice";
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+    let resetArmed = false, resetTimer = null;
+    function confirmResetAll() {
+      const btn = document.getElementById("resetAllBtn");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Click again to confirm: this erases all progress";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "Clear All Saved Progress"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "Clear All Saved Progress";
+      resetAllProgress();
+    }
+    function renderMissedView() {
+      const missed = getMissed();
+      const L = ["a", "b", "c", "d"];
+      const groups = [["endterm", "End-Term"], ["tezpur", "Tezpur Sessionals"], ["ghy", "Ghy Sessionals"]];
+      const stats = groups.map(([id, label]) => {
+        const qs = MCQ_DATA.filter(q => q.source === id && state.submittedBatches[q.batch]);
+        const ok = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = qs.length ? Math.round(ok / qs.length * 100) + "%" : "–";
+        return `<div class="bg-white border border-zinc-200 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-mono">${label}</div>
+          <div class="text-lg font-semibold text-zinc-900 mt-0.5">${pct}</div>
+          <div class="text-xs text-zinc-500">${ok}/${qs.length} correct in graded batches</div></div>`;
+      }).join("");
+      const list = missed.length === 0
+        ? `<div class="bg-white border border-zinc-200 rounded-xl p-8 text-center text-sm text-zinc-600">Nothing missed yet. Finish a batch and any wrong answers will collect here for revision.</div>`
+        : missed.map(q => {
+            const mine = state.answers[q.id];
+            return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[10px] text-zinc-400">${q.paper} • Batch ${q.batch}</span>
+                <button onclick="selectBatch(${q.batch})" class="text-xs text-zinc-500 hover:text-zinc-900 underline underline-offset-2">Retry this batch</button>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+              <p class="text-xs text-emerald-700 font-medium mt-2.5">✓ (${L[q.answer]}) ${q.options[q.answer]}</p>
+              ${mine !== undefined ? `<p class="text-xs text-rose-600 mt-1">✕ You chose (${L[mine]}) ${q.options[mine]}</p>` : ""}
+              <div class="mt-3 bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div>
+            </article>`;
+          }).join("");
+      document.getElementById("missedView").innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div>
+            <h2 class="text-lg font-semibold text-zinc-900">Review missed (${missed.length})</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Every wrong answer from your graded batches, in one place.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${missed.length ? `<button onclick="startRevision('all')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 text-white transition">Revise these (${missed.length})</button>` : ""}
+            <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">← Back</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">${stats}</div>
+        <div class="space-y-4">${list}</div>`;
+    }
+
+    // ---- Revision rounds: missed questions come back until answered correctly ----
+    function scopeBatches(scope) {
+      return BATCH_META.filter(m => scope === "all" || m.source === scope).map(m => m.batch);
+    }
+    function scopeMissed(scope) {
+      const b = scopeBatches(scope);
+      return getMissed().filter(q => b.includes(q.batch));
+    }
+    function sectionDone(scope) {
+      return scopeBatches(scope).every(b => state.submittedBatches[b]);
+    }
+    function scopeLabel(scope) {
+      const f = SOURCE_FILTERS.find(s => s.id === scope);
+      return f ? f.label : "All";
+    }
+    function shuffleArr(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function startRevision(scope) {
+      const qs = scopeMissed(scope);
+      if (!qs.length) return;
+      const prev = state.revision;
+      state.revision = {
+        scope, round: prev && prev.scope === scope ? prev.round + 1 : 1,
+        queue: shuffleArr(qs.map(q => q.id)), answers: {}, page: 0, done: false
+      };
+      state.view = "revise";
+      saveState(); render();
+      focusRevision();
+    }
+    function resumeRevision() {
+      state.view = "revise";
+      render();
+      focusRevision();
+    }
+    function answerRevision(id, idx) {
+      const r = state.revision;
+      if (!r || r.answers[id] !== undefined) return;
+      const q = MCQ_DATA.find(x => x.id === id);
+      r.answers[id] = idx;
+      if (idx === q.answer) state.cleared[id] = true;
+      saveState(); render();
+    }
+    function nextRevPage() {
+      state.revision.page++;
+      saveState(); render();
+      focusRevision();
+    }
+    function finishRound() {
+      state.revision.done = true;
+      saveState(); render();
+      focusRevision();
+    }
+    function focusRevision() {
+      const heading = document.querySelector("#reviseView h2");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+    function renderRoundBanner() {
+      const el = document.getElementById("roundBanner");
+      const scope = state.sourceFilter;
+      const box = "bg-white border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      const btn = "shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium transition";
+      if (state.revision && !state.revision.done) {
+        el.innerHTML = `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Revision round ${state.revision.round} in progress</p><p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(state.revision.scope)} • pick up where you left off.</p></div><button onclick="resumeRevision()" class="${btn}">Resume round</button></div>`;
+      } else if (sectionDone(scope)) {
+        const n = scopeMissed(scope).length;
+        el.innerHTML = n
+          ? `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}</p><p class="text-xs text-zinc-500 mt-0.5">${n} question${n === 1 ? "" : "s"} to revise. They reappear in rounds until you get each one right.</p></div><button onclick="startRevision('${scope}')" class="${btn}">Start revision round (${n})</button></div>`
+          : `<div class="${box}"><p class="text-sm text-zinc-700"><span class="font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}.</span> Nothing left to revise.</p></div>`;
+      } else {
+        el.innerHTML = "";
+      }
+    }
+    function renderRevise() {
+      const r = state.revision;
+      const el = document.getElementById("reviseView");
+      if (!r) { state.view = "practice"; render(); return; }
+      const L = ["a", "b", "c", "d"], PAGE = 10;
+      const total = r.queue.length;
+      const answered = r.queue.filter(id => r.answers[id] !== undefined).length;
+      const head = `<div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div><h2 class="text-lg font-semibold text-zinc-900">Revision round ${r.round}</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(r.scope)} • ${answered} of ${total} answered</p></div>
+          <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">Leave round</button></div>
+        <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden mb-5"><div class="h-full bg-slate-800 transition-all" style="width:${total ? answered / total * 100 : 0}%"></div></div>`;
+      if (r.done) {
+        const ok = r.queue.filter(id => r.answers[id] === MCQ_DATA.find(q => q.id === id).answer).length;
+        const left = scopeMissed(r.scope).length;
+        el.innerHTML = head + `<div class="bg-white border border-zinc-200 rounded-xl p-6 text-center">
+          <h3 class="text-xl font-semibold text-zinc-900">${ok} / ${total} cleared this round</h3>
+          <p class="text-sm text-zinc-600 mt-1.5">${left ? `${left} still to master. Those come back in the next round.` : "Everything in this section is now cleared. Well done."}</p>
+          <div class="flex items-center justify-center gap-2 mt-5">
+            ${left ? `<button onclick="startRevision('${r.scope}')" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium">Another round (${left})</button>` : ""}
+            <button onclick="closeMissed()" class="px-4 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700">Back to practice</button>
+          </div></div>`;
+        return;
+      }
+      const ids = r.queue.slice(r.page * PAGE, r.page * PAGE + PAGE);
+      const cards = ids.map((id, i) => {
+        const q = MCQ_DATA.find(x => x.id === id);
+        const mine = r.answers[id];
+        const shown = mine !== undefined;
+        const opts = q.options.map((t, oi) => {
+          let cls = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800", lcls = "bg-zinc-100 text-zinc-600 border-zinc-200", tag = "";
+          if (shown) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium"; lcls = "bg-emerald-600 text-white border-emerald-600"; tag = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`; }
+            else if (oi === mine) { cls = "border-rose-400 bg-rose-50/70 text-rose-950"; lcls = "bg-rose-600 text-white border-rose-600"; tag = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`; }
+            else { cls = "border-zinc-100 bg-zinc-50/40 text-zinc-400"; lcls = "bg-zinc-100 text-zinc-400 border-zinc-200"; }
+          }
+          return `<button type="button" ${shown ? "disabled" : ""} onclick="answerRevision(${id}, ${oi})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${cls} disabled:cursor-default"><span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${lcls}">${L[oi]}</span><span class="leading-snug">${t}</span>${tag}</button>`;
+        }).join("");
+        const why = shown ? `<div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in"><div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div></div>` : "";
+        return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5"><div class="flex items-baseline gap-2 mb-3"><span class="font-mono text-xs font-medium text-zinc-400">Q${r.page * PAGE + i + 1}.</span><h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3></div><div class="space-y-2">${opts}</div>${why}</article>`;
+      }).join("");
+      const pageDone = ids.every(id => r.answers[id] !== undefined);
+      const lastPage = (r.page + 1) * PAGE >= total;
+      const nav = pageDone
+        ? `<div class="flex justify-end mt-6"><button onclick="${lastPage ? "finishRound()" : "nextRevPage()"}" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium">${lastPage ? "See round result" : "Next 10 →"}</button></div>`
+        : "";
+      el.innerHTML = head + `<div class="space-y-4">${cards}</div>` + nav;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (state.view === "missed" || state.view === "revise") { if (k === "escape") closeMissed(); return; }
+      if (!document.getElementById("shortcuts").checked) return;
+      if (state.submittedBatches[state.currentBatch]) { if (k === "n") goToNextBatch(); return; }
+      if (k.length !== 1) return;
+      const idx = "abcd1234".indexOf(k);
+      if (idx < 0) return;
+      const q = getBatchQuestions(state.currentBatch).find(x => state.answers[x.id] === undefined);
+      if (q && idx % 4 < q.options.length) selectOption(q.id, idx % 4);
+    });
+
+    function renderHeaderControls() {
+      const attempted = MCQ_DATA.filter(question => state.answers[question.id] !== undefined).length;
+      const evaluated = MCQ_DATA.filter(question => state.answers[question.id] !== undefined && (state.instantMode || state.submittedBatches[question.batch]));
+      const evaluatedCorrect = evaluated.filter(question => state.answers[question.id] === question.answer).length;
+      document.getElementById("overallAttempted").textContent = `${attempted} / ${MCQ_DATA.length}`;
+      document.getElementById("overallScore").textContent = evaluated.length ? `${evaluatedCorrect} / ${evaluated.length}` : "—";
+      document.getElementById("overallAccuracy").textContent = evaluated.length ? `${Math.round(evaluatedCorrect / evaluated.length * 100)}%` : "—";
+      document.getElementById("modeToggleBtn").setAttribute("aria-pressed", state.instantMode);
+      document.getElementById("modeLabel").textContent = state.instantMode ? "Reasons immediately" : "Reasons after batch";
+    }
+
+    function renderSourceFilterBar() {
+      const bar = document.getElementById("sourceFilterBar");
+      bar.innerHTML = SOURCE_FILTERS.map(sf => {
+        const isActive = state.sourceFilter === sf.id;
+        const cls = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium"
+          : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100 hover:text-zinc-900";
+        return `
+          <button
+            onclick="setSourceFilter('${sf.id}')"
+            aria-pressed="${isActive}"
+            class="shrink-0 px-2.5 py-1 rounded-md border text-xs transition ${cls}"
+          >
+            ${sf.label}
+          </button>
+        `;
+      }).join("") + `
+          <button onclick="openMissed()" class="shrink-0 ml-auto px-2.5 py-1 rounded-md border text-xs transition ${state.view === 'missed' ? 'bg-rose-50 text-rose-700 border-rose-300 font-medium' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'}">
+            Review missed (${getMissed().length})
+          </button>`;
+    }
+
+    function renderBatchNav() {
+      const nav = document.getElementById("batchNav");
+      const visibleBatches = getVisibleBatches();
+      document.getElementById("selected-set").textContent = BATCH_META.find(meta => meta.batch === state.currentBatch)?.shortName || "";
+
+      nav.innerHTML = visibleBatches.map(meta => {
+        const isActive = state.currentBatch === meta.batch;
+        const isSubmitted = !!state.submittedBatches[meta.batch];
+        const batchQs = getBatchQuestions(meta.batch);
+        const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+        const score = getBatchScore(meta.batch);
+
+        let badgeHtml = "";
+        if (isSubmitted) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${score}/${batchQs.length}</span>`;
+        } else if (answeredCount > 0) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-200' : 'bg-zinc-200/80 text-zinc-600'}">${answeredCount}/${batchQs.length}</span>`;
+        }
+
+        const btnClass = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium shadow-xs"
+          : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900";
+
+        return `
+          <button
+            onclick="selectBatch(${meta.batch})"
+            aria-pressed="${isActive && state.view === 'practice'}"
+            class="shrink-0 px-3 py-1.5 rounded-lg border text-xs transition flex items-center ${btnClass}"
+          >
+            <span>${meta.shortName}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBatchBody() {
+      const meta = BATCH_META.find(m => m.batch === state.currentBatch) || BATCH_META[0];
+      const batchQs = getBatchQuestions(state.currentBatch);
+      const totalQuestions = batchQs.length;
+      const isSubmitted = !!state.submittedBatches[state.currentBatch];
+      const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+      const score = getBatchScore(state.currentBatch);
+
+      // Update Subheader
+      document.getElementById("batchTitle").textContent = meta.title;
+      document.getElementById("batchPaperTag").textContent = meta.tag;
+
+      const instructionEl = document.getElementById("batchInstruction");
+      if (isSubmitted) {
+        instructionEl.textContent = "Batch completed. Review the correct answers and explanations below.";
+      } else if (state.instantMode) {
+        instructionEl.textContent = "Instant mode active: Click any option to immediately see the answer and reason.";
+      } else {
+        instructionEl.textContent = "Choose an answer for each question. Explanations appear after you finish or submit the batch.";
+      }
+
+      // Filter buttons visibility
+      const filterGroup = document.getElementById("filterGroup");
+      if (isSubmitted) {
+        filterGroup.classList.remove("hidden");
+        filterGroup.classList.add("flex");
+        const missedCount = totalQuestions - score;
+        document.getElementById("filterAllBtn").textContent = `All (${totalQuestions})`;
+        document.getElementById("filterWrongBtn").textContent = `Missed (${missedCount})`;
+        document.getElementById("filterAllBtn").setAttribute("aria-pressed", state.filter === "all");
+        document.getElementById("filterWrongBtn").setAttribute("aria-pressed", state.filter === "wrong");
+
+        document.getElementById("filterAllBtn").className = state.filter === "all"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+
+        document.getElementById("filterWrongBtn").className = state.filter === "wrong"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+      } else {
+        filterGroup.classList.add("hidden");
+        filterGroup.classList.remove("flex");
+      }
+
+      // Progress Bar
+      document.getElementById("progressText").textContent = `${answeredCount} of ${totalQuestions} answered`;
+      const progressBar = document.getElementById("progressBar");
+      progressBar.max = totalQuestions;
+      progressBar.value = answeredCount;
+      document.getElementById("batchStatusText").textContent = isSubmitted
+        ? `Scored ${score}/${totalQuestions}`
+        : `${totalQuestions - answeredCount} remaining`;
+
+      // Render Questions
+      const container = document.getElementById("questionsContainer");
+      const visibleQs = batchQs.filter(q => {
+        if (!isSubmitted || state.filter === "all") return true;
+        return state.answers[q.id] !== q.answer;
+      });
+      document.getElementById("questionNav").innerHTML = visibleQs.map(q => {
+        const number = batchQs.indexOf(q) + 1;
+        const answered = state.answers[q.id] !== undefined;
+        return `<button type="button" class="question-jump button" data-answered="${answered}" aria-label="Question ${number}, ${answered ? 'answered' : 'unanswered'}" onclick="document.getElementById('question-title-${q.id}').focus()">${number}${answered ? '<span aria-hidden="true"> ✓</span>' : ''}</button>`;
+      }).join("");
+
+      if (visibleQs.length === 0 && isSubmitted && state.filter === "wrong") {
+        container.innerHTML = `
+          <div class="bg-white border border-zinc-200 rounded-xl p-8 text-center">
+            <p class="text-sm font-medium text-zinc-900">Perfect score! No missed questions in this batch.</p>
+            <button onclick="setFilter('all')" class="mt-2 text-xs text-zinc-500 underline">Show all ${totalQuestions} questions</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = visibleQs.map((q) => {
+          const userChoice = state.answers[q.id];
+          const isAnswered = userChoice !== undefined;
+          const revealThisQuestion = isSubmitted || (state.instantMode && isAnswered);
+          const isCorrect = userChoice === q.answer;
+
+          const batchIndex = batchQs.findIndex(item => item.id === q.id) + 1;
+
+          let statusBadge = "";
+          if (revealThisQuestion) {
+            if (!isAnswered) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">Unanswered</span>`;
+            } else if (isCorrect) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Correct</span>`;
+            } else {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Incorrect</span>`;
+            }
+          } else if (isAnswered) {
+            statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700">Selected</span>`;
+          }
+
+          const optionLetters = ["a", "b", "c", "d"];
+          const optionsHtml = q.options.map((optText, optIdx) => {
+            const isSelected = userChoice === optIdx;
+            const isRightOption = q.answer === optIdx;
+
+            let wrapperClass = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800";
+            let letterClass = "bg-zinc-100 text-zinc-600 border-zinc-200";
+            let rightIcon = "";
+
+            if (!revealThisQuestion) {
+              if (isSelected) {
+                wrapperClass = "border-slate-800 bg-slate-100/80 text-slate-950 font-medium";
+                letterClass = "bg-slate-800 text-white border-slate-800";
+              }
+            } else {
+              if (isRightOption) {
+                wrapperClass = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium";
+                letterClass = "bg-emerald-600 text-white border-emerald-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`;
+              } else if (isSelected && !isRightOption) {
+                wrapperClass = "border-rose-400 bg-rose-50/70 text-rose-950";
+                letterClass = "bg-rose-600 text-white border-rose-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`;
+              } else {
+                wrapperClass = "border-zinc-100 bg-zinc-50/40 text-zinc-400";
+                letterClass = "bg-zinc-100 text-zinc-400 border-zinc-200";
+              }
+            }
+
+            const disabledAttr = (isSubmitted || (state.instantMode && isAnswered)) ? "disabled" : "";
+
+            return `
+              <button
+                type="button"
+                aria-pressed="${isSelected}"
+                ${disabledAttr}
+                onclick="selectOption(${q.id}, ${optIdx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${wrapperClass} disabled:cursor-default"
+              >
+                <span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${letterClass}">
+                  ${optionLetters[optIdx]}
+                </span>
+                <span class="leading-snug">${optText}</span>
+                ${rightIcon}
+              </button>
+            `;
+          }).join("");
+
+          const reasonHtml = revealThisQuestion ? `
+            <div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in">
+              <div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700">
+                <span class="font-semibold text-zinc-900">Reason: </span>${q.reason}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <article class="quiz-question bg-white border border-zinc-200 rounded-xl p-4 sm:p-5 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-medium text-zinc-400">Q${batchIndex}.</span>
+                  <h3 id="question-title-${q.id}" tabindex="-1" class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+                </div>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  <span class="hidden sm:inline font-mono text-[10px] text-zinc-400">${q.paper}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+
+              ${reasonHtml}
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bottom Submit Bar vs End-of-Batch Summary Section
+      const submitSection = document.getElementById("submitSection");
+      const summarySection = document.getElementById("batchSummarySection");
+
+      if (!isSubmitted) {
+        submitSection.classList.remove("hidden");
+        summarySection.classList.add("hidden");
+
+        const submitBtn = document.getElementById("submitBatchBtn");
+        const hintEl = document.getElementById("unansweredHint");
+
+        if (answeredCount === 0) {
+          submitBtn.disabled = true;
+          hintEl.textContent = "Choose at least one answer to submit, or answer every question to finish automatically.";
+        } else {
+          submitBtn.disabled = false;
+          hintEl.textContent = `${answeredCount}/${totalQuestions} answered. You can submit now or keep going.`;
+        }
+      } else {
+        submitSection.classList.add("hidden");
+        summarySection.classList.remove("hidden");
+
+        const pct = Math.round((score / totalQuestions) * 100);
+        document.getElementById("summaryHeadline").textContent = `${meta.shortName} score: ${score} / ${totalQuestions} (${pct}%)`;
+        document.getElementById("summarySubtext").textContent =
+          score === totalQuestions
+            ? "Excellent work! You answered every question in this batch accurately."
+            : `You got ${score} right and missed ${totalQuestions - score}. Review the explanations below.`;
+
+        const visible = getVisibleBatches();
+        const currIdx = visible.findIndex(m => m.batch === state.currentBatch);
+        const nextMeta = (currIdx !== -1 && currIdx + 1 < visible.length) ? visible[currIdx + 1] : visible[0];
+        document.getElementById("nextBatchBtn").textContent = nextMeta ? `Start ${nextMeta.shortName} →` : `Next Batch →`;
+
+        const optionLetters = ["a", "b", "c", "d"];
+        const listEl = document.getElementById("consolidatedReasonsList");
+        listEl.innerHTML = batchQs.map((q, i) => {
+          const userChoice = state.answers[q.id];
+          const isCorrect = userChoice === q.answer;
+          const correctLetter = optionLetters[q.answer];
+          const correctText = q.options[q.answer];
+
+          const statusIndicator = isCorrect
+            ? `<span class="text-emerald-600 font-semibold">✓</span>`
+            : `<span class="text-rose-600 font-semibold">✕</span>`;
+
+          return `
+            <div class="py-3.5 first:pt-1 last:pb-1">
+              <div class="flex items-start gap-2 text-xs sm:text-sm">
+                <span class="font-mono text-zinc-400 shrink-0">Q${i + 1}.</span>
+                <div class="flex-1">
+                  <p class="font-medium text-zinc-900">${statusIndicator} ${q.question}</p>
+                  <p class="text-xs text-emerald-700 font-medium mt-1">
+                    Correct: (${correctLetter}) ${correctText}
+                    ${!isCorrect && userChoice !== undefined ? `<span class="text-rose-600 font-normal ml-2">(You selected: (${optionLetters[userChoice]}))</span>` : ""}
+                  </p>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${q.reason}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // Initialize
+    if (matchMedia("(max-width: 570px)").matches) {
+      document.getElementById("sets-panel").open = false;
+      document.getElementById("stats-panel").open = false;
+    }
+    loadState();
+    render();
+  </script>
+</body>
+</html>
