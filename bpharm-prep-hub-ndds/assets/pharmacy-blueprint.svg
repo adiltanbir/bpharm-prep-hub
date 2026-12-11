@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 344" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#6487bb" stroke-opacity=".22"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v6" stroke="#89bcfa" stroke-opacity=".38" stroke-width="2"/></pattern>
+  </defs>
+  <path d="M18 18h448v308H18z" fill="url(#grid)"/>
+  <g stroke="#597aa7" stroke-width="1"><path d="M37 44V28h16m377 0h16v16M37 300v16h16m377 0h16v-16M54 267h369M102 54v232m243-232v232" stroke-dasharray="4 5"/><circle cx="246" cy="164" r="112" stroke-dasharray="3 6"/><circle cx="246" cy="164" r="91" opacity=".36"/></g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 244h143m-115 12h85" stroke="#6289bb"/>
+    <path d="M211 85h58M218 86v53l-49 76c-5 8-1 19 10 19h123c10 0 15-11 10-19l-49-76V86" fill="#1a3c66" stroke="#a7d2ff" stroke-width="2"/>
+    <path d="M197 174c14-8 30-5 45 0 15 5 28 6 41-1l27 43c5 8 0 15-8 15H179c-8 0-12-8-7-15Z" fill="#33659a" stroke="#83c2fa" stroke-width="1.5"/>
+    <path d="M197 174c14-8 30-5 45 0 15 5 28 6 41-1l27 43c5 8 0 15-8 15H179c-8 0-12-8-7-15Z" fill="url(#hatch)"/>
+    <path d="M209 77h62v9h-62z" fill="#254a75" stroke="#a7d2ff" stroke-width="2"/><path d="M226 96v43l-16 25m-16 32-13 20m86-9h15m-21-12h15" stroke="#b3d7fa" stroke-opacity=".65"/>
+    <circle cx="226" cy="198" r="5" stroke="#b4deff"/><circle cx="244" cy="213" r="3" fill="#b4deff"/><circle cx="252" cy="190" r="3" stroke="#b4deff"/><circle cx="244" cy="155" r="4" stroke="#b4deff"/>
+    <path d="m331 106 19-11 19 11v22l-19 11-19-11Zm38 0 19-11m-19 33 19 11m-57-33-18-10m37 43v22m-12-48v12m16 6 9-5m-18-25 9 5" stroke="#8cb9e9" stroke-width="1.6"/>
+    <circle cx="391" cy="93" r="4" fill="#a8d8fc"/><circle cx="391" cy="141" r="4" fill="#a8d8fc"/><circle cx="312" cy="95" r="3" fill="#a8d8fc"/><circle cx="350" cy="164" r="4" fill="#a8d8fc"/>
+    <g transform="rotate(-36 135 182)"><rect x="103" y="169" width="64" height="26" rx="13" fill="#244977" stroke="#a7d2ff" stroke-width="1.7"/><path d="M135 169h19a13 13 0 0 1 0 26h-19z" fill="#5f9bda" fill-opacity=".56" stroke="#a7d2ff" stroke-width="1.2"/><path d="M112 179c1-3 4-5 8-5h9" stroke="#a7d2ff"/></g>
+    <path d="M84 113h12m-6-6v12m301 100h12m-6-6v12m-249 59h10m-5-5v10m152-236h10m-5-5v10M112 137h28l12 14m159 86 16 16h53" stroke="#7faddd" stroke-opacity=".75"/>
+  </g>
+  <g fill="#9abbdf" font-family="monospace" font-size="9" letter-spacing="1.1"><text x="54" y="51">FIG. 01</text><text x="306" y="294">PHARMACY / 07</text></g>
+</svg>

@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>BP 703 T — Pharmacy Practice MCQ Practice (80 Questions)</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mcq-utilities.css">
+  <link rel="stylesheet" href="assets/mcq.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#study-main">Skip to practice</a>
+
+  <header class="site-header">
+    <div class="study-shell study-heading">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./#subjects">All subjects</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><a href="./#pp">Pharmacy Practice</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span aria-current="page">MCQ practice</span></nav>
+        <p class="eyebrow">BP 703 T / EXAM PRACTICE</p>
+        <h1>MCQ practice</h1>
+        <p class="study-intro">Pharmacy Practice · 80 questions from End-Term and Sessional papers</p>
+      </div>
+      <a class="button study-button" href="pp-pyq.html">Browse previous-year questions <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main class="study-shell quiz-layout flex-1" id="study-main">
+    <aside class="quiz-sidebar" aria-label="Practice settings">
+    <details class="quiz-toolbox" id="sets-panel" open>
+      <summary>Question sets <span id="selected-set"></span></summary>
+      <p class="tool-label">Filter by paper</p>
+      <div class="quiz-chips" id="sourceFilterBar"></div>
+      <p class="tool-label">Choose a batch</p>
+      <div class="quiz-batches" id="batchNav"></div>
+    </details>
+    <details class="quiz-toolbox" id="stats-panel" open>
+      <summary>Progress &amp; settings</summary>
+      <dl class="quiz-stats"><div><dt>Attempted</dt><dd id="overallAttempted">0 / 80</dd></div><div><dt>Graded correct</dt><dd id="overallScore">—</dd></div><div><dt>Graded accuracy</dt><dd id="overallAccuracy">—</dd></div></dl>
+      <button type="button" class="button study-button mode-toggle" id="modeToggleBtn" onclick="toggleFeedbackMode()" aria-label="Show reasons immediately" aria-pressed="false"><span id="modeDot" class="mode-dot"></span><span id="modeLabel">Reasons after batch</span></button>
+      <label class="hotkey-toggle"><input type="checkbox" id="shortcuts" checked> Enable keyboard shortcuts</label>
+    </details>
+    </aside>
+
+    <div class="quiz-content">
+    <div id="practiceView">
+    <div id="roundBanner" class="mb-5"></div>
+
+    <!-- Active Batch Subheader -->
+    <div class="batch-header flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-zinc-200">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="batchTitle" tabindex="-1" class="text-lg font-semibold text-zinc-900">Batch 1</h2>
+          <span id="batchPaperTag" class="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">End-Term 2021 • 10 Qs</span>
+        </div>
+        <p id="batchInstruction" class="text-xs text-zinc-500 mt-1">
+          Click an option for each question. Reasons unlock automatically once all 10 are answered.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Filter Pills (Shown after batch submission) -->
+        <div id="filterGroup" class="hidden items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-xs">
+          <button onclick="setFilter('all')" id="filterAllBtn" class="px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs">All (10)</button>
+          <button onclick="setFilter('wrong')" id="filterWrongBtn" class="px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900">Missed</button>
+        </div>
+
+        <button
+          onclick="resetCurrentBatch()"
+          class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 hover:text-zinc-900 transition"
+        >
+          Reset Batch
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="batch-progress mb-6">
+      <div class="flex justify-between text-xs text-zinc-500 mb-1.5">
+        <span id="progressText" role="status">0 of 10 answered</span>
+        <span id="batchStatusText" class="font-medium text-zinc-700">10 remaining</span>
+      </div>
+      <progress id="progressBar" value="0" max="10" aria-label="Batch questions answered"></progress>
+      <nav class="question-nav" id="questionNav" aria-label="Jump to question"></nav>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Bottom Submit Bar (Before Grading) -->
+    <div id="submitSection" class="mt-8 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="unansweredHint" class="text-xs text-zinc-500">
+        Answer all 10 questions to automatically view your score and explanations.
+      </p>
+      <button
+        id="submitBatchBtn"
+        onclick="submitCurrentBatch()"
+        class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Submit Batch & View Reasons
+      </button>
+    </div>
+
+    <!-- Consolidated End-of-Batch Summary & Explanations -->
+    <section id="batchSummarySection" class="hidden mt-8 fade-in">
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Batch Graded</span>
+            <h3 id="summaryHeadline" tabindex="-1" class="text-xl font-semibold text-zinc-900 mt-0.5"></h3>
+            <p id="summarySubtext" class="text-xs text-zinc-500 mt-1">Review the concise reasoning for every question below.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="resetCurrentBatch()"
+              class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 transition"
+            >
+              Retry Batch
+            </button>
+            <button
+              id="nextBatchBtn"
+              onclick="goToNextBatch()"
+              class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition"
+            >
+              Next Batch →
+            </button>
+          </div>
+        </div>
+
+        <!-- Consolidated Reason List -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Batch Answer Key & Explanations</h4>
+          <div id="consolidatedReasonsList" class="divide-y divide-zinc-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div id="missedView" class="hidden fade-in"></div>
+    <div id="reviseView" class="hidden fade-in"></div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 bg-white mt-12">
+    <div class="study-shell py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <span>BP 703 T • 80 MCQs • Keys: <kbd>A</kbd>–<kbd>D</kbd> answer next question, <kbd>N</kbd> next batch, <kbd>Esc</kbd> close review</span>
+      <button id="resetAllBtn" onclick="confirmResetAll()" class="button study-button">
+        Clear All Saved Progress
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /** BP 703 T Pharmacy Practice: 80 MCQs. */
+    const MCQ_DATA = [
+  {
+    "id": 1,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "On the basis of beds, service hospitals are classified as following except:",
+    "options": [
+      "Quaternary hospital",
+      "Tertiary hospital",
+      "Primary hospital",
+      "Secondary hospital"
+    ],
+    "answer": 0,
+    "reason": "Hospitals based on bed strength/level of care are classified into Primary (<100 beds), Secondary (100–500 beds), and Tertiary (>500 beds) hospitals—not Quaternary."
+  },
+  {
+    "id": 2,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The process of quickly obtaining an out-of-stock medication in an urgent situation is called:",
+    "options": [
+      "Code cart",
+      "Bulk compounding log",
+      "Final filter",
+      "Emergency drug procurement"
+    ],
+    "answer": 3,
+    "reason": "Emergency drug procurement is the rapid purchasing/borrowing procedure used to acquire urgently needed non-stock or out-of-stock medications for critical patient care."
+  },
+  {
+    "id": 3,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "What is the area designed for the preparation of sterile products called?",
+    "options": [
+      "Out-patient pharmacy",
+      "In-patient pharmacy",
+      "Formulary",
+      "Clean room"
+    ],
+    "answer": 3,
+    "reason": "A Clean Room is an environmentally controlled aseptic area (HEPA-filtered, positive pressure) specifically designed for compounding sterile parenterals and ophthalmic preparations."
+  },
+  {
+    "id": 4,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Advance preparation of large quantities of unit-dose oral solutions/suspensions or small volume parenterals for future use is called:",
+    "options": [
+      "Batching",
+      "Bulk compounding log",
+      "Formulating",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Batching (bulk pre-packaging/compounding) is the advance preparation of large quantities of standardized unit-dose oral liquids or small-volume parenterals for anticipated hospital demand."
+  },
+  {
+    "id": 5,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "A record of medications compounded in the pharmacy is called:",
+    "options": [
+      "Bulk compounding log",
+      "Compounding log",
+      "Yule time log",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "A Compounding Log records patient-specific extemporaneous compounding details (ingredients, lot numbers, quantities, beyond-use date, pharmacist signature)."
+  },
+  {
+    "id": 6,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Primary hospital is a hospital that contains:",
+    "options": [
+      "Less than 100 beds",
+      "More than 500 beds",
+      "Less than 50 beds",
+      "More than 100 beds"
+    ],
+    "answer": 0,
+    "reason": "Primary care/district hospitals generally contain fewer than 100 beds and provide basic inpatient and outpatient medical services."
+  },
+  {
+    "id": 7,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Drug which is contraindicated in pregnancy:",
+    "options": [
+      "Erythromycin",
+      "Tetracycline",
+      "Chloroquine",
+      "Ampicillin"
+    ],
+    "answer": 1,
+    "reason": "Tetracyclines cross the placenta, chelate calcium in fetal bones and teeth, cause permanent yellow-brown tooth discoloration, and inhibit skeletal growth."
+  },
+  {
+    "id": 8,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Satellite pharmacy is located at:",
+    "options": [
+      "Depends on hospital type",
+      "Only one in a hospital",
+      "For two floor one pharmacy",
+      "Each floor"
+    ],
+    "answer": 3,
+    "reason": "In decentralized hospital pharmacy systems, satellite pharmacies are positioned on individual patient-care floors/wards (e.g., ICU, pediatrics, oncology) for rapid dispensing."
+  },
+  {
+    "id": 9,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "TDM is very essential for those drugs with:",
+    "options": [
+      "Wide Therapeutic index",
+      "Large Therapeutic index",
+      "Narrow Therapeutic index",
+      "Small Therapeutic index"
+    ],
+    "answer": 2,
+    "reason": "Therapeutic Drug Monitoring (TDM) is essential for Narrow Therapeutic Index (NTI) drugs (e.g., digoxin, phenytoin, lithium, aminoglycosides) where small dose changes cause toxicity or subtherapeutic failure."
+  },
+  {
+    "id": 10,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Presence of ketone bodies in urine indicates:",
+    "options": [
+      "Mushroom poisoning",
+      "Nephrosis",
+      "Hypoglycaemia / Uncontrolled Diabetes",
+      "Kidney dysfunction"
+    ],
+    "answer": 2,
+    "reason": "Ketonuria occurs when the body breaks down fatty acids due to carbohydrate deprivation, starvation, severe hypoglycemia, or uncontrolled diabetic ketoacidosis."
+  },
+  {
+    "id": 11,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Mean cell volume (MCV) is a:",
+    "options": [
+      "Ratio of hematocrit to RBC count",
+      "Ratio of Hb to RBC",
+      "Both",
+      "None"
+    ],
+    "answer": 0,
+    "reason": "MCV = (Hematocrit [%] × 10) / RBC count (millions/µL), expressed in femtoliters (fL), measuring average red blood cell size."
+  },
+  {
+    "id": 12,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Pharmaceutical equivalents that produce the same therapeutic effects in patients are called:",
+    "options": [
+      "Minimum effective concentration (MEC)",
+      "Therapeutic equivalent",
+      "Minimum toxic concentration (MTC)",
+      "Therapeutic window"
+    ],
+    "answer": 1,
+    "reason": "Therapeutic equivalents are pharmaceutical equivalents that demonstrate bioequivalence and are expected to have the same clinical efficacy and safety profile."
+  },
+  {
+    "id": 13,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The following are the principles of inventory control except:",
+    "options": [
+      "Accuracy",
+      "Warehouse flow",
+      "Demand Forecasting",
+      "Overstocking"
+    ],
+    "answer": 3,
+    "reason": "Inventory control aims to prevent both stock-outs and overstocking (which ties up capital and increases drug expiry losses)."
+  },
+  {
+    "id": 14,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Ambulatory patients are:",
+    "options": [
+      "Required to admit in ward for treatment",
+      "Required to go home after taking treatment in O.P.D.",
+      "Require emergency treatment",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Ambulatory (outpatient) patients walk into the hospital OPD/clinic for consultation and medication dispensing without overnight admission."
+  },
+  {
+    "id": 15,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Activities of clinical pharmacist does not include:",
+    "options": [
+      "Attending rounds",
+      "Studying of kinetics of drugs",
+      "Participating in clinical trials",
+      "None (All are included)"
+    ],
+    "answer": 3,
+    "reason": "Clinical pharmacists participate in ward rounds, pharmacokinetic/TDM dosing, and clinical trial drug management, so 'None' is correct."
+  },
+  {
+    "id": 16,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "_____ plays a vital role in drug safety in Hospitals:",
+    "options": [
+      "ADR",
+      "GMP",
+      "PTC",
+      "SOP"
+    ],
+    "answer": 2,
+    "reason": "The Pharmacy and Therapeutics Committee (PTC) oversees formulary selection, ADR surveillance, medication error review, and rational drug use policies in hospitals."
+  },
+  {
+    "id": 17,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Which of the following reaction is called augmented adverse drug reactions (Type A)?",
+    "options": [
+      "Rebound effect on discontinuation",
+      "Allergic reactions and anaphylaxis",
+      "Idiosyncrasy",
+      "Genetically determined effects"
+    ],
+    "answer": 3,
+    "reason": "Type A (Augmented) ADRs are dose-dependent, predictable extensions of pharmacology, including side effects, secondary effects, and genetically determined pharmacokinetic variations (e.g., slow acetylators)."
+  },
+  {
+    "id": 18,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "DIS stands for:",
+    "options": [
+      "Drug information services",
+      "Drug implementation services",
+      "Drug including syndromes",
+      "Drug incorporation services"
+    ],
+    "answer": 0,
+    "reason": "DIS stands for Drug Information Services—providing unbiased, evidence-based drug therapy information to healthcare professionals and patients."
+  },
+  {
+    "id": 19,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Pharmacy and Therapeutic Committee (PTC) typically includes:",
+    "options": [
+      "2 doctors, 2 pharmacist, 1 nursing staff and hospital administrator",
+      "3 doctors, 1 pharmacist, 1 nursing staff and hospital administrator",
+      "2 doctors, 1 pharmacist, 2 nursing staff and hospital administrator",
+      "3 doctors, 2 pharmacist, 2 nursing staff and hospital administrator"
+    ],
+    "answer": 1,
+    "reason": "Standard PTC composition includes at least 3 physicians, 1 pharmacist (serving as Secretary), 1 nursing representative, and 1 hospital administrator."
+  },
+  {
+    "id": 20,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "For a 200-bed hospital, the number of pharmacists required is:",
+    "options": [
+      "10",
+      "5",
+      "8",
+      "15"
+    ],
+    "answer": 2,
+    "reason": "Standard hospital pharmacy staffing norms recommend 3 pharmacists for up to 50 beds, 5 for 100 beds, 8 for 200 beds, 10 for 300 beds, and 15 for 500 beds."
+  },
+  {
+    "id": 21,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The main objective of hospital pharmacy is to:",
+    "options": [
+      "Manage accounts",
+      "Ensure safe and effective medication use",
+      "Conduct medical research",
+      "Dispense drugs only"
+    ],
+    "answer": 1,
+    "reason": "Hospital pharmacy ensures safe, rational, timely, and cost-effective medication procurement, compounding, distribution, and clinical monitoring."
+  },
+  {
+    "id": 22,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "ADR stands for:",
+    "options": [
+      "Adverse Drug Reaction",
+      "Average Drug Rate",
+      "After Dose Reaction",
+      "Acute Drug Response"
+    ],
+    "answer": 0,
+    "reason": "ADR stands for Adverse Drug Reaction—any noxious and unintended response to a drug occurring at doses normally used in humans."
+  },
+  {
+    "id": 23,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Community pharmacist plays a key role in:",
+    "options": [
+      "Legal documentation",
+      "Drug manufacturing",
+      "Hospital budgeting",
+      "Promoting rational drug use"
+    ],
+    "answer": 3,
+    "reason": "Community pharmacists serve as the primary healthcare access point, counseling patients, guiding OTC selection, and promoting rational drug use."
+  },
+  {
+    "id": 24,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The main aim of medication adherence programs is:",
+    "options": [
+      "To increase sales",
+      "To improve patient compliance",
+      "To avoid prescription errors",
+      "To reduce counseling"
+    ],
+    "answer": 1,
+    "reason": "Medication adherence programs address barriers to therapy so patients take prescribed medications accurately on schedule, improving clinical outcomes."
+  },
+  {
+    "id": 25,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "TDM is primarily used for:",
+    "options": [
+      "Vitamins",
+      "OTC drugs",
+      "Narrow therapeutic index drugs",
+      "All drugs"
+    ],
+    "answer": 2,
+    "reason": "TDM measures plasma drug concentrations for narrow therapeutic index drugs with high inter-individual pharmacokinetic variability."
+  },
+  {
+    "id": 26,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Who is the chairman of the PTC?",
+    "options": [
+      "Chief pharmacist",
+      "Medical superintendent / Senior Physician",
+      "Nursing superintendent",
+      "Accounts officer"
+    ],
+    "answer": 1,
+    "reason": "A senior physician or Medical Superintendent chairs the PTC, while the Chief Pharmacist serves as its Member-Secretary."
+  },
+  {
+    "id": 27,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Drug Information Center (DIC) is mainly managed by:",
+    "options": [
+      "Accountant",
+      "Nurse",
+      "Physician",
+      "Pharmacist"
+    ],
+    "answer": 3,
+    "reason": "A qualified Drug Information Pharmacist manages the DIC, evaluating primary, secondary, and tertiary literature to answer clinical queries."
+  },
+  {
+    "id": 28,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The pharmacist should use _____ questions to start counseling:",
+    "options": [
+      "Closed-ended",
+      "Personal",
+      "Open-ended",
+      "Random"
+    ],
+    "answer": 2,
+    "reason": "Open-ended questions (e.g., 'What did your doctor tell you this medication is for?') encourage detailed patient dialogue and reveal knowledge gaps."
+  },
+  {
+    "id": 29,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The role of a clinical pharmacist is to:",
+    "options": [
+      "Maintain records only",
+      "Optimize drug therapy",
+      "Conduct surgeries",
+      "Sell medicines"
+    ],
+    "answer": 1,
+    "reason": "Clinical pharmacists collaborate with prescribers to optimize drug selection, dosing, safety, and therapeutic outcomes."
+  },
+  {
+    "id": 30,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Pharmacoeconomics involves:",
+    "options": [
+      "Clinical trials",
+      "Marketing",
+      "Drug quality testing",
+      "Cost-benefit analysis"
+    ],
+    "answer": 3,
+    "reason": "Pharmacoeconomics evaluates the cost and clinical outcomes of pharmaceutical therapies using CMA, CEA, CUA, and Cost-Benefit Analysis (CBA)."
+  },
+  {
+    "id": 31,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The main objective of drug store management is:",
+    "options": [
+      "Ensuring uninterrupted drug supply",
+      "Increasing profit",
+      "Reducing staff",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Hospital drug store management ensures continuous availability of quality-assured medicines without stock-outs or expiry losses."
+  },
+  {
+    "id": 32,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Phase IV trial is conducted:",
+    "options": [
+      "Before animal studies",
+      "During formulation",
+      "After drug marketing",
+      "After Phase I"
+    ],
+    "answer": 2,
+    "reason": "Phase IV (post-marketing surveillance) occurs after regulatory approval and commercial launch to monitor long-term safety and rare ADRs."
+  },
+  {
+    "id": 33,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "EOQ stands for:",
+    "options": [
+      "Economic Order Quantity",
+      "Effective Order Quota",
+      "Essential Order Queue",
+      "None of these"
+    ],
+    "answer": 0,
+    "reason": "Economic Order Quantity (EOQ = √[2AB/CS]) is the optimal order size that minimizes total ordering and inventory carrying costs."
+  },
+  {
+    "id": 34,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Serum creatinine test indicates:",
+    "options": [
+      "Lung function",
+      "Liver function",
+      "Thyroid activity",
+      "Kidney function"
+    ],
+    "answer": 3,
+    "reason": "Serum creatinine is cleared almost exclusively via glomerular filtration, making it a primary clinical marker of renal (kidney) function."
+  },
+  {
+    "id": 35,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The main advantage of proper inventory control is:",
+    "options": [
+      "Reduced wastage",
+      "Drug shortage",
+      "Overstocking",
+      "None of these"
+    ],
+    "answer": 0,
+    "reason": "Effective inventory control balances stock levels to minimize expiry, pilferage, and holding costs while preventing shortages."
+  },
+  {
+    "id": 36,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The organization responsible for hospital drug procurement is:",
+    "options": [
+      "Purchase Committee (with Pharmacy/Store)",
+      "Store Department alone",
+      "Medical Record Department",
+      "Outpatient Department"
+    ],
+    "answer": 0,
+    "reason": "In hospitals, formal tender evaluation, vendor selection, and drug procurement are governed by the Hospital Purchase Committee alongside the Chief Pharmacist."
+  },
+  {
+    "id": 37,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The community pharmacy concept focuses on:",
+    "options": [
+      "Patient-centered care",
+      "Drug-centered approach",
+      "Physician-centered care",
+      "Administrative duties"
+    ],
+    "answer": 0,
+    "reason": "Modern community pharmacy practice emphasizes pharmaceutical care—a patient-centered approach focused on improving quality of life."
+  },
+  {
+    "id": 38,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Rational use of OTC drugs requires:",
+    "options": [
+      "Pharmacist advice",
+      "Patient self-diagnosis alone",
+      "Peer recommendation",
+      "None of these"
+    ],
+    "answer": 0,
+    "reason": "Safe and rational OTC self-medication relies on pharmacist triage, symptom assessment, contraindication screening, and dosing guidance."
+  },
+  {
+    "id": 39,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Pharmacoeconomic studies help in:",
+    "options": [
+      "Policy making & formulary decisions",
+      "Promotions",
+      "Packaging design",
+      "Manufacturing drugs"
+    ],
+    "answer": 0,
+    "reason": "Pharmacoeconomic evaluations guide hospital formulary inclusion, reimbursement policies, and healthcare resource allocation."
+  },
+  {
+    "id": 40,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Which inventory analysis classifies drugs based on annual consumption value?",
+    "options": [
+      "FSN analysis",
+      "ABC analysis",
+      "SDE analysis",
+      "VED analysis"
+    ],
+    "answer": 1,
+    "reason": "ABC (Always, Better, Control) analysis categorizes inventory items by annual monetary usage value (A = ~70% value, B = ~20%, C = ~10%)."
+  },
+  {
+    "id": 41,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Patient care services in a hospital are also called as:",
+    "options": [
+      "Administrative Services",
+      "Nursing Services",
+      "Allied Health Services",
+      "Public Health Services"
+    ],
+    "answer": 2,
+    "reason": "Supportive diagnostic, therapeutic, and clinical support functions (pharmacy, laboratory, radiology, physiotherapy) are categorized as Allied Health Services."
+  },
+  {
+    "id": 42,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The Christian Medical College (CMC) and Hospital was started at:",
+    "options": [
+      "Gwalior",
+      "Vellore",
+      "Meghalaya",
+      "Assam"
+    ],
+    "answer": 1,
+    "reason": "Christian Medical College & Hospital was founded by Dr. Ida Sophia Scudder in Vellore, Tamil Nadu (1900), pioneering hospital pharmacy services in India."
+  },
+  {
+    "id": 43,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "In a drug store, drugs are stored in taxonomical order (True/False):",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "reason": "False. Medicines in a pharmacy/drug store are arranged alphabetically by generic/brand name, pharmacologically, or by dosage form and storage temperature—never taxonomically."
+  },
+  {
+    "id": 44,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "What kind of ADR is teratogenicity?",
+    "options": [
+      "Type B",
+      "Type A",
+      "Type D",
+      "Type E"
+    ],
+    "answer": 2,
+    "reason": "Type D (Delayed) ADRs occur long after drug exposure and include teratogenicity (fetal malformations) and carcinogenicity."
+  },
+  {
+    "id": 45,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The Naranjo algorithm categorizes causality into 'Definite, Probable, Possible, Doubtful' groups (True/False):",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "reason": "True. Based on total score (≥9 Definite, 5–8 Probable, 1–4 Possible, ≤0 Doubtful), the Naranjo ADR Probability Scale assigns causality."
+  },
+  {
+    "id": 46,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Why are animal models limited for predicting human idiosyncratic drug reactions?",
+    "options": [
+      "Animals have identical HLA alleles to humans",
+      "Idiosyncrasy often depends on human-specific genetics and immune responses",
+      "Animals eliminate drugs faster, preventing any reactions",
+      "Animal studies are always more sensitive than human trials"
+    ],
+    "answer": 1,
+    "reason": "Type B idiosyncratic reactions arise from rare, host-specific pharmacogenomic polymorphisms and human-specific HLA/immune responses not replicated in standard animal models."
+  },
+  {
+    "id": 47,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which of the following is a common clinically significant drug-drug interaction?",
+    "options": [
+      "Paracetamol and water",
+      "Vitamin C and calcium",
+      "Loratadine and ibuprofen",
+      "Warfarin and aspirin"
+    ],
+    "answer": 3,
+    "reason": "Co-administration of Warfarin (anticoagulant) and Aspirin (antiplatelet + gastric mucosal irritant) markedly increases the risk of severe gastrointestinal and systemic bleeding."
+  },
+  {
+    "id": 48,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which causality assessment methods are commonly used in pharmacovigilance?",
+    "options": [
+      "Framingham risk score",
+      "WHO-UMC scale and Naranjo algorithm",
+      "APACHE II and SOFA scores",
+      "Kaplan-Meier analysis and Cox regression"
+    ],
+    "answer": 1,
+    "reason": "The WHO-UMC system and the Naranjo Probability Scale are the two most widely used standardized tools for ADR causality assessment."
+  },
+  {
+    "id": 49,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The primary role of a community pharmacist is to:",
+    "options": [
+      "Prescribe medications and dispense",
+      "Perform surgeries",
+      "Patient counselling and dispense medications",
+      "Diagnose diseases"
+    ],
+    "answer": 2,
+    "reason": "Community pharmacists verify prescriptions, accurately dispense medicines, and counsel patients on proper administration, adherence, and side effects."
+  },
+  {
+    "id": 50,
+    "batch": 5,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The word 'Hospital' is derived from the Latin word _____ which means 'guest':",
+    "options": [
+      "Hospes",
+      "Hostis",
+      "Hospitium",
+      "Hospitale"
+    ],
+    "answer": 0,
+    "reason": "'Hospital' originates from the Latin word 'Hospes' meaning guest or host (via 'hospitium' / 'hospitale', a place welcoming guests/travelers)."
+  },
+  {
+    "id": 51,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which pharmacokinetic parameter is most directly estimated by trough concentration used in TDM?",
+    "options": [
+      "Clearance (Cl)",
+      "Absorption Rate Constant (Ka)",
+      "Bioavailability (F)",
+      "Volume of Distribution (Vd)"
+    ],
+    "answer": 0,
+    "reason": "Steady-state trough concentration (Css,min) reflects drug elimination over the dosing interval and is directly governed by systemic Clearance (Cl = Dose Rate / Css)."
+  },
+  {
+    "id": 52,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "What is 'white-coat adherence'?",
+    "options": [
+      "Overdosing on prescribed medicines",
+      "Adherence only while admitted in hospital wards",
+      "Refusal to take medicines prescribed by doctors",
+      "Improved medication adherence just before and after a scheduled clinic visit"
+    ],
+    "answer": 3,
+    "reason": "White-coat adherence refers to the phenomenon where patients improve their medication-taking behavior in the days immediately preceding and following a physician/clinic appointment."
+  },
+  {
+    "id": 53,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which of the following scales is the most widely used self-report adherence scale in clinical pharmacy practice?",
+    "options": [
+      "Morisky Medication Adherence Scale (MMAS)",
+      "Hamilton Anxiety Rating Scale",
+      "Minitab Adherence Index",
+      "Beck Depression Inventory"
+    ],
+    "answer": 0,
+    "reason": "The Morisky Medication Adherence Scale (MMAS-4 / MMAS-8) is the standard validated self-report questionnaire used to assess patient medication adherence."
+  },
+  {
+    "id": 54,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which committee is mainly responsible for developing, managing, and updating the hospital formulary?",
+    "options": [
+      "PIM",
+      "IAEC",
+      "ICC",
+      "PTC"
+    ],
+    "answer": 3,
+    "reason": "The Pharmacy and Therapeutics Committee (PTC) evaluates drugs for inclusion/deletion and compiles and updates the Hospital Formulary."
+  },
+  {
+    "id": 55,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "The difference between a formulary and a drug list is that a formulary contains additional information such as dosage, toxicology, and posology (True/False):",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "reason": "True. A drug list merely enumerates available medications, whereas a hospital formulary includes detailed pharmacological, dosing, ADR, contraindication, and toxicology monographs."
+  },
+  {
+    "id": 56,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "What is a Satellite Pharmacy?",
+    "options": [
+      "A pharmacy operating exclusively via satellite internet",
+      "A small decentralized pharmacy branch located on specific hospital patient-care floors/units",
+      "A veterinary medicine outlet",
+      "An external wholesale warehouse outside city limits"
+    ],
+    "answer": 1,
+    "reason": "A satellite pharmacy is a decentralized sub-pharmacy located on specific clinical floors (e.g., surgery, pediatrics, ICU) to provide rapid, specialized unit-dose dispensing and clinical services."
+  },
+  {
+    "id": 57,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "One function of TDM service is drug marketing (True/False):",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "reason": "False. TDM is a clinical pharmacokinetic service aimed at individualizing dosage regimens to maximize efficacy and prevent toxicity—never commercial marketing."
+  },
+  {
+    "id": 58,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "The minimum qualification required to start a community pharmacy (retail drug store) in India is:",
+    "options": [
+      "Diploma in Pharmacy (D.Pharm) and registration as a Registered Pharmacist",
+      "10+2 Science pass only",
+      "MBA in Healthcare",
+      "B.Sc. Chemistry"
+    ],
+    "answer": 0,
+    "reason": "Under the Pharmacy Act, 1948 and Drugs & Cosmetics Rules, a minimum of D.Pharm (or B.Pharm) with registration in the State Pharmacy Council is required to supervise a retail pharmacy."
+  },
+  {
+    "id": 59,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "TDM is mainly useful for drugs with:",
+    "options": [
+      "Low Potency",
+      "High Absorption",
+      "Narrow Therapeutic Index",
+      "Wide Therapeutic Index"
+    ],
+    "answer": 2,
+    "reason": "Drugs with a Narrow Therapeutic Index (NTI) require plasma level monitoring to stay within the narrow therapeutic window."
+  },
+  {
+    "id": 60,
+    "batch": 6,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Community pharmacy directly deals with people/public (True/False):",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "reason": "True. Community pharmacies operate at the retail/community interface, directly serving outpatients and the general public."
+  },
+  {
+    "id": 61,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "How many members of the Pharmacy Council of India (PCI) are elected from the teaching profession?",
+    "options": [
+      "7",
+      "6",
+      "5",
+      "8"
+    ],
+    "answer": 1,
+    "reason": "Under Section 3(a) of the Pharmacy Act, 1948, 6 members (including at least one teacher each of Pharmacy, Pharmaceutical Chemistry, Pharmacognosy, and Pharmacology) are elected by UGC-recognized teaching institutions."
+  },
+  {
+    "id": 62,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Which anti-rheumatoid drug is contraindicated in patients with renal and hepatic impairment?",
+    "options": [
+      "Corticosteroid",
+      "Sulfasalazine",
+      "Azathioprine",
+      "Methotrexate"
+    ],
+    "answer": 3,
+    "reason": "Methotrexate is eliminated primarily by the kidneys and carries high risk of hepatotoxicity and bone marrow suppression in renal/hepatic impairment."
+  },
+  {
+    "id": 63,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "The WHO-UMC system is associated with:",
+    "options": [
+      "Causality assessment of suspected ADRs",
+      "Hospital budgeting",
+      "Drug pricing",
+      "Tablet coating"
+    ],
+    "answer": 0,
+    "reason": "The WHO-Uppsala Monitoring Centre (UMC) system is a standardized international tool for causality assessment of suspected Adverse Drug Reactions."
+  },
+  {
+    "id": 64,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "NAPLEX stands for:",
+    "options": [
+      "National Pharmaceutical Licensing Executive Exam",
+      "North American Pharmacist Licensure Examination",
+      "North Asian Pharmacy Licensure Evaluation",
+      "National Association of Pharmacy Law & Ethics"
+    ],
+    "answer": 1,
+    "reason": "NAPLEX stands for North American Pharmacist Licensure Examination, administered by NABP to assess competence to practice pharmacy."
+  },
+  {
+    "id": 65,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Which drug is classically associated with INR monitoring?",
+    "options": [
+      "Amoxicillin",
+      "Metformin",
+      "Warfarin",
+      "Omeprazole"
+    ],
+    "answer": 2,
+    "reason": "Warfarin therapy is routinely monitored using Prothrombin Time / International Normalized Ratio (PT/INR, typically target 2.0–3.0) due to its narrow therapeutic index and dietary/drug interactions."
+  },
+  {
+    "id": 66,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Neomycin causes:",
+    "options": [
+      "GI toxicity",
+      "Cardiotoxicity",
+      "Ototoxicity and nephrotoxicity",
+      "Liver toxicity"
+    ],
+    "answer": 2,
+    "reason": "Neomycin is the most ototoxic (irreversible cochlear/vestibular damage) and nephrotoxic aminoglycoside, restricting it mostly to topical/oral non-absorbed use."
+  },
+  {
+    "id": 67,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "In September 1928, St. Mary's Hospital, London became famous for:",
+    "options": [
+      "Establishment of WHO",
+      "Discovery of Penicillin by Alexander Fleming",
+      "Discovery of Insulin",
+      "First heart transplant"
+    ],
+    "answer": 1,
+    "reason": "In September 1928, Sir Alexander Fleming discovered penicillin (from Penicillium notatum) in his laboratory at St. Mary's Hospital, London."
+  },
+  {
+    "id": 68,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Schedule M, M1, M2, M3 under the Drugs and Cosmetics Rules prescribe:",
+    "options": [
+      "List of narcotic and psychotropic drugs",
+      "Retail pharmacy license forms",
+      "GMP & requirements of factory premises for Drugs, Homoeopathic medicines, Cosmetics, and Medical Devices",
+      "Standards for biological products"
+    ],
+    "answer": 2,
+    "reason": "Schedule M covers GMP for pharmaceuticals; M1 covers Homoeopathic preparations; M2 covers Cosmetics; M3 covers Medical Devices."
+  },
+  {
+    "id": 69,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Match the Schedules: P (Schedule H), Q (Schedule G), R (Schedule P), S (Schedule F2) with I (Surgical dressings), II (Shelf life), III (Strict supervision of RMP), IV (Prescription-only drugs):",
+    "options": [
+      "P–I, Q–II, R–III, S–IV",
+      "P–IV, Q–III, R–II, S–I",
+      "P–II, Q–I, R–IV, S–III",
+      "P–III, Q–IV, R–I, S–II"
+    ],
+    "answer": 1,
+    "reason": "Schedule H = Prescription-only drugs (IV); Schedule G = Drugs taken under strict medical supervision of RMP (III); Schedule P = Life period/shelf life of drugs (II); Schedule F2 = Standards for surgical dressings (I)."
+  },
+  {
+    "id": 70,
+    "batch": 7,
+    "source": "ghy",
+    "paper": "Ghy 1st Sessional",
+    "question": "Match: A (Medication adherence), B (Polypharmacy), C (Therapeutic duplication), D (Medication reconciliation) with I (Patient follows agreed regimen), II (Use of multiple medicines), III (More than one medicine with overlapping effect), IV (Comparison/verification of medication lists):",
+    "options": [
+      "A-IV, B-III, C-II, D-I",
+      "A-II, B-I, C-IV, D-III",
+      "A-III, B-IV, C-I, D-II",
+      "A-I, B-II, C-III, D-IV"
+    ],
+    "answer": 3,
+    "reason": "Adherence = following agreed regimen (I); Polypharmacy = concurrent use of multiple medicines (II); Therapeutic duplication = overlapping therapeutic classes (III); Medication reconciliation = verifying medication lists across care transitions (IV)."
+  },
+  {
+    "id": 71,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "The international centre for drug monitoring (WHO Collaborating Centre) is located at:",
+    "options": [
+      "Washington, USA",
+      "Uppsala, Sweden",
+      "London, UK",
+      "Geneva, Switzerland"
+    ],
+    "answer": 1,
+    "reason": "The Uppsala Monitoring Centre (UMC) in Uppsala, Sweden serves as the WHO Collaborating Centre for International Drug Monitoring (managing VigiBase)."
+  },
+  {
+    "id": 72,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "Which drug distribution system is most suitable for critical care units?",
+    "options": [
+      "Wholesale distribution system",
+      "Complete floor stock system",
+      "Individual prescription order system",
+      "Unit dose drug distribution system"
+    ],
+    "answer": 3,
+    "reason": "The Unit Dose Drug Distribution System (UDDS) minimizes medication errors, provides double-checking by pharmacists, and ensures rapid, accurate dosing in critical care."
+  },
+  {
+    "id": 73,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "The primary goal of Therapeutic Drug Monitoring (TDM) is:",
+    "options": [
+      "Maintaining drug concentration within the therapeutic range",
+      "Avoiding laboratory tests",
+      "Increasing drug toxicity",
+      "Reducing drug costs"
+    ],
+    "answer": 0,
+    "reason": "TDM optimizes individual dosage regimens to maintain plasma drug levels between the Minimum Effective Concentration (MEC) and Minimum Toxic Concentration (MTC)."
+  },
+  {
+    "id": 74,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "Schedule H drugs are classified as:",
+    "options": [
+      "OTC drugs",
+      "Prescription drugs",
+      "Biological products",
+      "Surgical dressings"
+    ],
+    "answer": 1,
+    "reason": "Schedule H lists prescription drugs that cannot be sold at retail without a valid prescription from a Registered Medical Practitioner."
+  },
+  {
+    "id": 75,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "VED analysis stands for:",
+    "options": [
+      "Volume Economic Dosage",
+      "Vendor Evaluation Data",
+      "Vital, Essential, Desirable",
+      "Very Expensive Drugs"
+    ],
+    "answer": 2,
+    "reason": "VED analysis categorizes hospital drugs based on clinical criticality to patient survival: Vital, Essential, and Desirable."
+  },
+  {
+    "id": 76,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "Cold storage temperature according to pharmacopoeial standards (IP) is:",
+    "options": [
+      "Below 0°C",
+      "2°C–8°C",
+      "25°C–30°C",
+      "8°C–15°C"
+    ],
+    "answer": 1,
+    "reason": "According to the Indian Pharmacopoeia (IP), 'Cold' storage is defined as a temperature between 2°C and 8°C (whereas 'Cool' is 8°C–25°C)."
+  },
+  {
+    "id": 77,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "An elevated WBC count (Leukocytosis) may indicate:",
+    "options": [
+      "Anaemia",
+      "Dehydration only",
+      "Infection or inflammation",
+      "Hypoglycaemia"
+    ],
+    "answer": 2,
+    "reason": "Leukocytosis (elevated total white blood cell count >11,000/µL) is a hallmark laboratory indicator of acute bacterial infection, inflammation, or tissue necrosis."
+  },
+  {
+    "id": 78,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "EHR stands for:",
+    "options": [
+      "Electronic Health Record",
+      "Electronic Hospital Reception",
+      "Essential Health Register",
+      "Emergency Hospital Report"
+    ],
+    "answer": 0,
+    "reason": "EHR stands for Electronic Health Record—a longitudinal digital record of a patient's medical history, diagnoses, medications, and lab results."
+  },
+  {
+    "id": 79,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "Which of the following drugs may cause hemorrhagic cystitis?",
+    "options": [
+      "Vincristine",
+      "Cyclophosphamide",
+      "Methotrexate",
+      "Doxorubicin"
+    ],
+    "answer": 1,
+    "reason": "Cyclophosphamide (and ifosfamide) is metabolized to acrolein, which irritates the bladder urothelium causing hemorrhagic cystitis (prevented by Mesna and hydration)."
+  },
+  {
+    "id": 80,
+    "batch": 8,
+    "source": "ghy",
+    "paper": "Ghy Improvement Sessional",
+    "question": "The primary function of a Drug Information Centre (DIC) is:",
+    "options": [
+      "Providing unbiased drug information",
+      "Selling medicines",
+      "Managing patient admission",
+      "Managing hospital accounts"
+    ],
+    "answer": 0,
+    "reason": "A DIC provides accurate, current, and unbiased drug information to support rational prescribing, ADR management, and poison control."
+  }
+];
+
+    const SOURCE_FILTERS = [
+  {
+    "id": "all",
+    "label": "All 80",
+    "count": 80
+  },
+  {
+    "id": "endterm",
+    "label": "End-Term (40)",
+    "count": 40
+  },
+  {
+    "id": "tezpur",
+    "label": "Tezpur Sessional 1–2 (20)",
+    "count": 20
+  },
+  {
+    "id": "ghy",
+    "label": "Ghy Sessionals (20)",
+    "count": 20
+  }
+];
+
+    const BATCH_META = [
+  {
+    "batch": 1,
+    "source": "endterm",
+    "shortName": "Batch 1",
+    "title": "Batch 1",
+    "tag": "End-Term 2023 • 10 Qs"
+  },
+  {
+    "batch": 2,
+    "source": "endterm",
+    "shortName": "Batch 2",
+    "title": "Batch 2",
+    "tag": "End-Term 2023 • 10 Qs"
+  },
+  {
+    "batch": 3,
+    "source": "endterm",
+    "shortName": "Batch 3",
+    "title": "Batch 3",
+    "tag": "End-Term 2025 • 10 Qs"
+  },
+  {
+    "batch": 4,
+    "source": "endterm",
+    "shortName": "Batch 4",
+    "title": "Batch 4",
+    "tag": "End-Term 2025 • 10 Qs"
+  },
+  {
+    "batch": 5,
+    "source": "tezpur",
+    "shortName": "Tezpur 1",
+    "title": "Batch 5",
+    "tag": "Tezpur Sessional 1 • 10 Qs"
+  },
+  {
+    "batch": 6,
+    "source": "tezpur",
+    "shortName": "Tezpur 2",
+    "title": "Batch 6",
+    "tag": "Tezpur Sessional 2 • 10 Qs"
+  },
+  {
+    "batch": 7,
+    "source": "ghy",
+    "shortName": "Ghy 1",
+    "title": "Batch 7",
+    "tag": "Ghy 1st Sessional • 10 Qs"
+  },
+  {
+    "batch": 8,
+    "source": "ghy",
+    "shortName": "Ghy 2",
+    "title": "Batch 8",
+    "tag": "Ghy Improvement Sessional • 10 Qs"
+  }
+];
+
+    const STORAGE_KEY = "bp703t_pp_mcq_state_v1";
+
+    // Application State
+    let state = {
+      currentBatch: 1,
+      sourceFilter: "all",   // 'all' | 'endterm' | 'tezpur' | 'ghy'
+      answers: {},           // { [questionId]: selectedOptionIndex }
+      submittedBatches: {},  // { [batchNum]: true }
+      instantMode: false,    // false = Reveal reasons at end of batch; true = Reveal immediately on click
+      filter: "all",         // 'all' | 'wrong'
+      view: "practice",      // 'practice' | 'missed' | 'revise'
+      cleared: {},           // { [questionId]: true } once answered right in a revision round
+      revision: null         // active revision round
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, filter: "all", view: "practice" };
+          if (state.currentBatch < 1 || state.currentBatch > 15) {
+            state.currentBatch = 1;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load saved progress:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save progress:", e);
+      }
+    }
+
+    // Helpers
+    function getBatchQuestions(batchNum) {
+      return MCQ_DATA.filter(q => q.batch === batchNum);
+    }
+
+    function getBatchScore(batchNum) {
+      const qs = getBatchQuestions(batchNum);
+      let correct = 0;
+      qs.forEach(q => {
+        if (state.answers[q.id] === q.answer) correct++;
+      });
+      return correct;
+    }
+
+    function getVisibleBatches() {
+      if (state.sourceFilter === "all") return BATCH_META;
+      return BATCH_META.filter(m => m.source === state.sourceFilter);
+    }
+
+    // Actions
+    function setSourceFilter(sourceId) {
+      state.view = "practice";
+      state.sourceFilter = sourceId;
+      state.filter = "all";
+      const visible = getVisibleBatches();
+      if (!visible.some(m => m.batch === state.currentBatch) && visible.length > 0) {
+        state.currentBatch = visible[0].batch;
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function selectBatch(batchNum) {
+      state.view = "practice";
+      state.currentBatch = batchNum;
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function toggleFeedbackMode() {
+      state.instantMode = !state.instantMode;
+      saveState();
+      render();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      const q = MCQ_DATA.find(item => item.id === questionId);
+      if (!q) return;
+
+      const isBatchSubmitted = !!state.submittedBatches[q.batch];
+      if (isBatchSubmitted) return;
+      if (state.instantMode && state.answers[questionId] !== undefined) return;
+
+      state.answers[questionId] = optionIndex;
+
+      // Check if all 10 questions in this batch have now been answered
+      const batchQs = getBatchQuestions(q.batch);
+      const allAnswered = batchQs.every(item => state.answers[item.id] !== undefined);
+
+      if (allAnswered) {
+        state.submittedBatches[q.batch] = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          const summaryEl = document.getElementById("batchSummarySection");
+          if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+        }, 120);
+        return;
+      }
+
+      saveState();
+      render();
+    }
+
+    function submitCurrentBatch() {
+      state.submittedBatches[state.currentBatch] = true;
+      saveState();
+      render();
+      setTimeout(() => {
+        const summaryEl = document.getElementById("batchSummarySection");
+        if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+      }, 100);
+    }
+
+    function resetCurrentBatch() {
+      const batchQs = getBatchQuestions(state.currentBatch);
+      batchQs.forEach(q => {
+        delete state.answers[q.id];
+      });
+      delete state.submittedBatches[state.currentBatch];
+      batchQs.forEach(q => { delete state.cleared[q.id]; });
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.submittedBatches = {};
+      state.cleared = {};
+      state.revision = null;
+      state.filter = "all";
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function goToNextBatch() {
+      const visible = getVisibleBatches();
+      const idx = visible.findIndex(m => m.batch === state.currentBatch);
+      if (idx !== -1 && idx + 1 < visible.length) {
+        selectBatch(visible[idx + 1].batch);
+      } else if (visible.length > 0) {
+        selectBatch(visible[0].batch);
+      }
+    }
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      render();
+    }
+
+    // Rendering
+    function render() {
+      const activeElement = document.activeElement;
+      const activeAction = activeElement.getAttribute("onclick");
+      const questionHeading = activeElement.closest(".quiz-question")?.querySelector("h3").id;
+      renderHeaderControls();
+      renderSourceFilterBar();
+      renderBatchNav();
+      const missedMode = state.view === "missed";
+      const reviseMode = state.view === "revise";
+      document.getElementById("practiceView").classList.toggle("hidden", missedMode || reviseMode);
+      document.getElementById("missedView").classList.toggle("hidden", !missedMode);
+      document.getElementById("reviseView").classList.toggle("hidden", !reviseMode);
+      if (reviseMode) renderRevise();
+      else if (missedMode) renderMissedView();
+      else { renderBatchBody(); renderRoundBanner(); }
+      if (activeAction && (!activeElement.isConnected || !activeElement.getClientRects().length)) {
+        const replacement = [...document.querySelectorAll("button[onclick]")].find(button => button.getAttribute("onclick") === activeAction && !button.disabled && button.getClientRects().length);
+        if (replacement) replacement.focus({ preventScroll: true });
+        else if (questionHeading) document.getElementById(questionHeading)?.focus({ preventScroll: true });
+      }
+    }
+
+    // ---- Missed-question review (across all graded batches) ----
+    function getMissed() {
+      return MCQ_DATA.filter(q => state.submittedBatches[q.batch] && state.answers[q.id] !== q.answer && !state.cleared[q.id]);
+    }
+    function openMissed() {
+      state.view = "missed";
+      render();
+      const heading = document.querySelector("#missedView h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    function closeMissed() {
+      state.view = "practice";
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+    let resetArmed = false, resetTimer = null;
+    function confirmResetAll() {
+      const btn = document.getElementById("resetAllBtn");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Click again to confirm: this erases all progress";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "Clear All Saved Progress"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "Clear All Saved Progress";
+      resetAllProgress();
+    }
+    function renderMissedView() {
+      const missed = getMissed();
+      const L = ["a", "b", "c", "d"];
+      const groups = [["endterm", "End-Term"], ["tezpur", "Tezpur Sessionals"], ["ghy", "Ghy Sessionals"]];
+      const stats = groups.map(([id, label]) => {
+        const qs = MCQ_DATA.filter(q => q.source === id && state.submittedBatches[q.batch]);
+        const ok = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = qs.length ? Math.round(ok / qs.length * 100) + "%" : "–";
+        return `<div class="bg-white border border-zinc-200 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-mono">${label}</div>
+          <div class="text-lg font-semibold text-zinc-900 mt-0.5">${pct}</div>
+          <div class="text-xs text-zinc-500">${ok}/${qs.length} correct in graded batches</div></div>`;
+      }).join("");
+      const list = missed.length === 0
+        ? `<div class="bg-white border border-zinc-200 rounded-xl p-8 text-center text-sm text-zinc-600">Nothing missed yet. Finish a batch and any wrong answers will collect here for revision.</div>`
+        : missed.map(q => {
+            const mine = state.answers[q.id];
+            return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[10px] text-zinc-400">${q.paper} • Batch ${q.batch}</span>
+                <button onclick="selectBatch(${q.batch})" class="text-xs text-zinc-500 hover:text-zinc-900 underline underline-offset-2">Retry this batch</button>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+              <p class="text-xs text-emerald-700 font-medium mt-2.5">✓ (${L[q.answer]}) ${q.options[q.answer]}</p>
+              ${mine !== undefined ? `<p class="text-xs text-rose-600 mt-1">✕ You chose (${L[mine]}) ${q.options[mine]}</p>` : ""}
+              <div class="mt-3 bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div>
+            </article>`;
+          }).join("");
+      document.getElementById("missedView").innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div>
+            <h2 class="text-lg font-semibold text-zinc-900">Review missed (${missed.length})</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Every wrong answer from your graded batches, in one place.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${missed.length ? `<button onclick="startRevision('all')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 text-white transition">Revise these (${missed.length})</button>` : ""}
+            <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">← Back</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">${stats}</div>
+        <div class="space-y-4">${list}</div>`;
+    }
+
+    // ---- Revision rounds: missed questions come back until answered correctly ----
+    function scopeBatches(scope) {
+      return BATCH_META.filter(m => scope === "all" || m.source === scope).map(m => m.batch);
+    }
+    function scopeMissed(scope) {
+      const b = scopeBatches(scope);
+      return getMissed().filter(q => b.includes(q.batch));
+    }
+    function sectionDone(scope) {
+      return scopeBatches(scope).every(b => state.submittedBatches[b]);
+    }
+    function scopeLabel(scope) {
+      const f = SOURCE_FILTERS.find(s => s.id === scope);
+      return f ? f.label : "All";
+    }
+    function shuffleArr(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function startRevision(scope) {
+      const qs = scopeMissed(scope);
+      if (!qs.length) return;
+      const prev = state.revision;
+      state.revision = {
+        scope, round: prev && prev.scope === scope ? prev.round + 1 : 1,
+        queue: shuffleArr(qs.map(q => q.id)), answers: {}, page: 0, done: false
+      };
+      state.view = "revise";
+      saveState(); render();
+      focusRevision();
+    }
+    function resumeRevision() {
+      state.view = "revise";
+      render();
+      focusRevision();
+    }
+    function answerRevision(id, idx) {
+      const r = state.revision;
+      if (!r || r.answers[id] !== undefined) return;
+      const q = MCQ_DATA.find(x => x.id === id);
+      r.answers[id] = idx;
+      if (idx === q.answer) state.cleared[id] = true;
+      saveState(); render();
+    }
+    function nextRevPage() {
+      state.revision.page++;
+      saveState(); render();
+      focusRevision();
+    }
+    function finishRound() {
+      state.revision.done = true;
+      saveState(); render();
+      focusRevision();
+    }
+    function focusRevision() {
+      const heading = document.querySelector("#reviseView h2");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+    function renderRoundBanner() {
+      const el = document.getElementById("roundBanner");
+      const scope = state.sourceFilter;
+      const box = "bg-white border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      const btn = "shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium transition";
+      if (state.revision && !state.revision.done) {
+        el.innerHTML = `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Revision round ${state.revision.round} in progress</p><p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(state.revision.scope)} • pick up where you left off.</p></div><button onclick="resumeRevision()" class="${btn}">Resume round</button></div>`;
+      } else if (sectionDone(scope)) {
+        const n = scopeMissed(scope).length;
+        el.innerHTML = n
+          ? `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}</p><p class="text-xs text-zinc-500 mt-0.5">${n} question${n === 1 ? "" : "s"} to revise. They reappear in rounds until you get each one right.</p></div><button onclick="startRevision('${scope}')" class="${btn}">Start revision round (${n})</button></div>`
+          : `<div class="${box}"><p class="text-sm text-zinc-700"><span class="font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}.</span> Nothing left to revise.</p></div>`;
+      } else {
+        el.innerHTML = "";
+      }
+    }
+    function renderRevise() {
+      const r = state.revision;
+      const el = document.getElementById("reviseView");
+      if (!r) { state.view = "practice"; render(); return; }
+      const L = ["a", "b", "c", "d"], PAGE = 10;
+      const total = r.queue.length;
+      const answered = r.queue.filter(id => r.answers[id] !== undefined).length;
+      const head = `<div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div><h2 class="text-lg font-semibold text-zinc-900">Revision round ${r.round}</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(r.scope)} • ${answered} of ${total} answered</p></div>
+          <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">Leave round</button></div>
+        <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden mb-5"><div class="h-full bg-slate-800 transition-all" style="width:${total ? answered / total * 100 : 0}%"></div></div>`;
+      if (r.done) {
+        const ok = r.queue.filter(id => r.answers[id] === MCQ_DATA.find(q => q.id === id).answer).length;
+        const left = scopeMissed(r.scope).length;
+        el.innerHTML = head + `<div class="bg-white border border-zinc-200 rounded-xl p-6 text-center">
+          <h3 class="text-xl font-semibold text-zinc-900">${ok} / ${total} cleared this round</h3>
+          <p class="text-sm text-zinc-600 mt-1.5">${left ? `${left} still to master. Those come back in the next round.` : "Everything in this section is now cleared. Well done."}</p>
+          <div class="flex items-center justify-center gap-2 mt-5">
+            ${left ? `<button onclick="startRevision('${r.scope}')" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium">Another round (${left})</button>` : ""}
+            <button onclick="closeMissed()" class="px-4 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700">Back to practice</button>
+          </div></div>`;
+        return;
+      }
+      const ids = r.queue.slice(r.page * PAGE, r.page * PAGE + PAGE);
+      const cards = ids.map((id, i) => {
+        const q = MCQ_DATA.find(x => x.id === id);
+        const mine = r.answers[id];
+        const shown = mine !== undefined;
+        const opts = q.options.map((t, oi) => {
+          let cls = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800", lcls = "bg-zinc-100 text-zinc-600 border-zinc-200", tag = "";
+          if (shown) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium"; lcls = "bg-emerald-600 text-white border-emerald-600"; tag = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`; }
+            else if (oi === mine) { cls = "border-rose-400 bg-rose-50/70 text-rose-950"; lcls = "bg-rose-600 text-white border-rose-600"; tag = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`; }
+            else { cls = "border-zinc-100 bg-zinc-50/40 text-zinc-400"; lcls = "bg-zinc-100 text-zinc-400 border-zinc-200"; }
+          }
+          return `<button type="button" ${shown ? "disabled" : ""} onclick="answerRevision(${id}, ${oi})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${cls} disabled:cursor-default"><span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${lcls}">${L[oi]}</span><span class="leading-snug">${t}</span>${tag}</button>`;
+        }).join("");
+        const why = shown ? `<div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in"><div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div></div>` : "";
+        return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5"><div class="flex items-baseline gap-2 mb-3"><span class="font-mono text-xs font-medium text-zinc-400">Q${r.page * PAGE + i + 1}.</span><h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3></div><div class="space-y-2">${opts}</div>${why}</article>`;
+      }).join("");
+      const pageDone = ids.every(id => r.answers[id] !== undefined);
+      const lastPage = (r.page + 1) * PAGE >= total;
+      const nav = pageDone
+        ? `<div class="flex justify-end mt-6"><button onclick="${lastPage ? "finishRound()" : "nextRevPage()"}" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium">${lastPage ? "See round result" : "Next 10 →"}</button></div>`
+        : "";
+      el.innerHTML = head + `<div class="space-y-4">${cards}</div>` + nav;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (state.view === "missed" || state.view === "revise") { if (k === "escape") closeMissed(); return; }
+      if (!document.getElementById("shortcuts").checked) return;
+      if (state.submittedBatches[state.currentBatch]) { if (k === "n") goToNextBatch(); return; }
+      if (k.length !== 1) return;
+      const idx = "abcd1234".indexOf(k);
+      if (idx < 0) return;
+      const q = getBatchQuestions(state.currentBatch).find(x => state.answers[x.id] === undefined);
+      if (q && idx % 4 < q.options.length) selectOption(q.id, idx % 4);
+    });
+
+    function renderHeaderControls() {
+      const attempted = MCQ_DATA.filter(question => state.answers[question.id] !== undefined).length;
+      const evaluated = MCQ_DATA.filter(question => state.answers[question.id] !== undefined && (state.instantMode || state.submittedBatches[question.batch]));
+      const evaluatedCorrect = evaluated.filter(question => state.answers[question.id] === question.answer).length;
+      document.getElementById("overallAttempted").textContent = `${attempted} / ${MCQ_DATA.length}`;
+      document.getElementById("overallScore").textContent = evaluated.length ? `${evaluatedCorrect} / ${evaluated.length}` : "—";
+      document.getElementById("overallAccuracy").textContent = evaluated.length ? `${Math.round(evaluatedCorrect / evaluated.length * 100)}%` : "—";
+      document.getElementById("modeToggleBtn").setAttribute("aria-pressed", state.instantMode);
+      document.getElementById("modeLabel").textContent = state.instantMode ? "Reasons immediately" : "Reasons after batch";
+    }
+
+    function renderSourceFilterBar() {
+      const bar = document.getElementById("sourceFilterBar");
+      bar.innerHTML = SOURCE_FILTERS.map(sf => {
+        const isActive = state.sourceFilter === sf.id;
+        const cls = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium"
+          : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100 hover:text-zinc-900";
+        return `
+          <button
+            onclick="setSourceFilter('${sf.id}')"
+            aria-pressed="${isActive}"
+            class="shrink-0 px-2.5 py-1 rounded-md border text-xs transition ${cls}"
+          >
+            ${sf.label}
+          </button>
+        `;
+      }).join("") + `
+          <button onclick="openMissed()" class="shrink-0 ml-auto px-2.5 py-1 rounded-md border text-xs transition ${state.view === 'missed' ? 'bg-rose-50 text-rose-700 border-rose-300 font-medium' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'}">
+            Review missed (${getMissed().length})
+          </button>`;
+    }
+
+    function renderBatchNav() {
+      const nav = document.getElementById("batchNav");
+      const visibleBatches = getVisibleBatches();
+      document.getElementById("selected-set").textContent = BATCH_META.find(meta => meta.batch === state.currentBatch)?.shortName || "";
+
+      nav.innerHTML = visibleBatches.map(meta => {
+        const isActive = state.currentBatch === meta.batch;
+        const isSubmitted = !!state.submittedBatches[meta.batch];
+        const batchQs = getBatchQuestions(meta.batch);
+        const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+        const score = getBatchScore(meta.batch);
+
+        let badgeHtml = "";
+        if (isSubmitted) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${score}/${batchQs.length}</span>`;
+        } else if (answeredCount > 0) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-200' : 'bg-zinc-200/80 text-zinc-600'}">${answeredCount}/${batchQs.length}</span>`;
+        }
+
+        const btnClass = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium shadow-xs"
+          : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900";
+
+        return `
+          <button
+            onclick="selectBatch(${meta.batch})"
+            aria-pressed="${isActive && state.view === 'practice'}"
+            class="shrink-0 px-3 py-1.5 rounded-lg border text-xs transition flex items-center ${btnClass}"
+          >
+            <span>${meta.shortName}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBatchBody() {
+      const meta = BATCH_META.find(m => m.batch === state.currentBatch) || BATCH_META[0];
+      const batchQs = getBatchQuestions(state.currentBatch);
+      const totalQuestions = batchQs.length;
+      const isSubmitted = !!state.submittedBatches[state.currentBatch];
+      const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+      const score = getBatchScore(state.currentBatch);
+
+      // Update Subheader
+      document.getElementById("batchTitle").textContent = meta.title;
+      document.getElementById("batchPaperTag").textContent = meta.tag;
+
+      const instructionEl = document.getElementById("batchInstruction");
+      if (isSubmitted) {
+        instructionEl.textContent = "Batch completed. Review the correct answers and explanations below.";
+      } else if (state.instantMode) {
+        instructionEl.textContent = "Instant mode active: Click any option to immediately see the answer and reason.";
+      } else {
+        instructionEl.textContent = "Choose an answer for each question. Explanations appear after you finish or submit the batch.";
+      }
+
+      // Filter buttons visibility
+      const filterGroup = document.getElementById("filterGroup");
+      if (isSubmitted) {
+        filterGroup.classList.remove("hidden");
+        filterGroup.classList.add("flex");
+        const missedCount = totalQuestions - score;
+        document.getElementById("filterAllBtn").textContent = `All (${totalQuestions})`;
+        document.getElementById("filterWrongBtn").textContent = `Missed (${missedCount})`;
+        document.getElementById("filterAllBtn").setAttribute("aria-pressed", state.filter === "all");
+        document.getElementById("filterWrongBtn").setAttribute("aria-pressed", state.filter === "wrong");
+
+        document.getElementById("filterAllBtn").className = state.filter === "all"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+
+        document.getElementById("filterWrongBtn").className = state.filter === "wrong"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+      } else {
+        filterGroup.classList.add("hidden");
+        filterGroup.classList.remove("flex");
+      }
+
+      // Progress Bar
+      document.getElementById("progressText").textContent = `${answeredCount} of ${totalQuestions} answered`;
+      const progressBar = document.getElementById("progressBar");
+      progressBar.max = totalQuestions;
+      progressBar.value = answeredCount;
+      document.getElementById("batchStatusText").textContent = isSubmitted
+        ? `Scored ${score}/${totalQuestions}`
+        : `${totalQuestions - answeredCount} remaining`;
+
+      // Render Questions
+      const container = document.getElementById("questionsContainer");
+      const visibleQs = batchQs.filter(q => {
+        if (!isSubmitted || state.filter === "all") return true;
+        return state.answers[q.id] !== q.answer;
+      });
+      document.getElementById("questionNav").innerHTML = visibleQs.map(q => {
+        const number = batchQs.indexOf(q) + 1;
+        const answered = state.answers[q.id] !== undefined;
+        return `<button type="button" class="question-jump button" data-answered="${answered}" aria-label="Question ${number}, ${answered ? 'answered' : 'unanswered'}" onclick="document.getElementById('question-title-${q.id}').focus()">${number}${answered ? '<span aria-hidden="true"> ✓</span>' : ''}</button>`;
+      }).join("");
+
+      if (visibleQs.length === 0 && isSubmitted && state.filter === "wrong") {
+        container.innerHTML = `
+          <div class="bg-white border border-zinc-200 rounded-xl p-8 text-center">
+            <p class="text-sm font-medium text-zinc-900">Perfect score! No missed questions in this batch.</p>
+            <button onclick="setFilter('all')" class="mt-2 text-xs text-zinc-500 underline">Show all ${totalQuestions} questions</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = visibleQs.map((q) => {
+          const userChoice = state.answers[q.id];
+          const isAnswered = userChoice !== undefined;
+          const revealThisQuestion = isSubmitted || (state.instantMode && isAnswered);
+          const isCorrect = userChoice === q.answer;
+
+          const batchIndex = batchQs.findIndex(item => item.id === q.id) + 1;
+
+          let statusBadge = "";
+          if (revealThisQuestion) {
+            if (!isAnswered) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">Unanswered</span>`;
+            } else if (isCorrect) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Correct</span>`;
+            } else {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Incorrect</span>`;
+            }
+          } else if (isAnswered) {
+            statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700">Selected</span>`;
+          }
+
+          const optionLetters = ["a", "b", "c", "d"];
+          const optionsHtml = q.options.map((optText, optIdx) => {
+            const isSelected = userChoice === optIdx;
+            const isRightOption = q.answer === optIdx;
+
+            let wrapperClass = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800";
+            let letterClass = "bg-zinc-100 text-zinc-600 border-zinc-200";
+            let rightIcon = "";
+
+            if (!revealThisQuestion) {
+              if (isSelected) {
+                wrapperClass = "border-slate-800 bg-slate-100/80 text-slate-950 font-medium";
+                letterClass = "bg-slate-800 text-white border-slate-800";
+              }
+            } else {
+              if (isRightOption) {
+                wrapperClass = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium";
+                letterClass = "bg-emerald-600 text-white border-emerald-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`;
+              } else if (isSelected && !isRightOption) {
+                wrapperClass = "border-rose-400 bg-rose-50/70 text-rose-950";
+                letterClass = "bg-rose-600 text-white border-rose-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`;
+              } else {
+                wrapperClass = "border-zinc-100 bg-zinc-50/40 text-zinc-400";
+                letterClass = "bg-zinc-100 text-zinc-400 border-zinc-200";
+              }
+            }
+
+            const disabledAttr = (isSubmitted || (state.instantMode && isAnswered)) ? "disabled" : "";
+
+            return `
+              <button
+                type="button"
+                aria-pressed="${isSelected}"
+                ${disabledAttr}
+                onclick="selectOption(${q.id}, ${optIdx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${wrapperClass} disabled:cursor-default"
+              >
+                <span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${letterClass}">
+                  ${optionLetters[optIdx]}
+                </span>
+                <span class="leading-snug">${optText}</span>
+                ${rightIcon}
+              </button>
+            `;
+          }).join("");
+
+          const reasonHtml = revealThisQuestion ? `
+            <div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in">
+              <div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700">
+                <span class="font-semibold text-zinc-900">Reason: </span>${q.reason}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <article class="quiz-question bg-white border border-zinc-200 rounded-xl p-4 sm:p-5 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-medium text-zinc-400">Q${batchIndex}.</span>
+                  <h3 id="question-title-${q.id}" tabindex="-1" class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+                </div>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  <span class="hidden sm:inline font-mono text-[10px] text-zinc-400">${q.paper}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+
+              ${reasonHtml}
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bottom Submit Bar vs End-of-Batch Summary Section
+      const submitSection = document.getElementById("submitSection");
+      const summarySection = document.getElementById("batchSummarySection");
+
+      if (!isSubmitted) {
+        submitSection.classList.remove("hidden");
+        summarySection.classList.add("hidden");
+
+        const submitBtn = document.getElementById("submitBatchBtn");
+        const hintEl = document.getElementById("unansweredHint");
+
+        if (answeredCount === 0) {
+          submitBtn.disabled = true;
+          hintEl.textContent = "Choose at least one answer to submit, or answer every question to finish automatically.";
+        } else {
+          submitBtn.disabled = false;
+          hintEl.textContent = `${answeredCount}/${totalQuestions} answered. You can submit now or keep going.`;
+        }
+      } else {
+        submitSection.classList.add("hidden");
+        summarySection.classList.remove("hidden");
+
+        const pct = Math.round((score / totalQuestions) * 100);
+        document.getElementById("summaryHeadline").textContent = `${meta.shortName} score: ${score} / ${totalQuestions} (${pct}%)`;
+        document.getElementById("summarySubtext").textContent =
+          score === totalQuestions
+            ? "Excellent work! You answered every question in this batch accurately."
+            : `You got ${score} right and missed ${totalQuestions - score}. Review the explanations below.`;
+
+        const visible = getVisibleBatches();
+        const currIdx = visible.findIndex(m => m.batch === state.currentBatch);
+        const nextMeta = (currIdx !== -1 && currIdx + 1 < visible.length) ? visible[currIdx + 1] : visible[0];
+        document.getElementById("nextBatchBtn").textContent = nextMeta ? `Start ${nextMeta.shortName} →` : `Next Batch →`;
+
+        const optionLetters = ["a", "b", "c", "d"];
+        const listEl = document.getElementById("consolidatedReasonsList");
+        listEl.innerHTML = batchQs.map((q, i) => {
+          const userChoice = state.answers[q.id];
+          const isCorrect = userChoice === q.answer;
+          const correctLetter = optionLetters[q.answer];
+          const correctText = q.options[q.answer];
+
+          const statusIndicator = isCorrect
+            ? `<span class="text-emerald-600 font-semibold">✓</span>`
+            : `<span class="text-rose-600 font-semibold">✕</span>`;
+
+          return `
+            <div class="py-3.5 first:pt-1 last:pb-1">
+              <div class="flex items-start gap-2 text-xs sm:text-sm">
+                <span class="font-mono text-zinc-400 shrink-0">Q${i + 1}.</span>
+                <div class="flex-1">
+                  <p class="font-medium text-zinc-900">${statusIndicator} ${q.question}</p>
+                  <p class="text-xs text-emerald-700 font-medium mt-1">
+                    Correct: (${correctLetter}) ${correctText}
+                    ${!isCorrect && userChoice !== undefined ? `<span class="text-rose-600 font-normal ml-2">(You selected: (${optionLetters[userChoice]}))</span>` : ""}
+                  </p>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${q.reason}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // Initialize
+    if (matchMedia("(max-width: 570px)").matches) {
+      document.getElementById("sets-panel").open = false;
+      document.getElementById("stats-panel").open = false;
+    }
+    loadState();
+    render();
+  </script>
+</body>
+</html>

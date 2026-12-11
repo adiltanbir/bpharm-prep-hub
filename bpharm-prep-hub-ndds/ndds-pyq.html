@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BP 704 T — Novel Drug Delivery System | Topic-wise PYQ</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pyq.css">
+</head>
+<body>
+<a class="skip-link" href="#question-library">Skip to questions</a>
+<header class="site-header"><div class="study-shell study-heading">
+  <div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./#subjects">All subjects</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><a href="./#ndds">Novel Drug Delivery System</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span aria-current="page">Previous-year questions</span></nav>
+    <p class="eyebrow">BP 704 T / TOPIC-WISE REVISION</p>
+    <h1>Previous-year questions</h1>
+    <p class="study-intro">Novel Drug Delivery System · End-Term 2021–25 and Tezpur &amp; Ghy Sessionals</p>
+  </div>
+  <div class="study-actions"><a class="button study-primary" href="ndds-mcq.html">MCQ practice <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a><button class="button study-button" onclick="window.print()">Print / PDF</button></div>
+</div></header>
+
+<main class="study-shell pyq-main" id="question-library">
+  <div class="stats" id="stats"></div>
+  <section class="tools" aria-labelledby="filters-title">
+    <h2 id="filters-title">Find questions</h2>
+    <label class="search-row"><svg aria-hidden="true"><use href="assets/icons.svg#search"/></svg><input id="q" class="search" type="search" placeholder="Search questions, topics, or years" aria-label="Search questions"></label>
+    <div class="row"><span class="lbl">Unit</span><span id="fUnit" class="row"></span></div>
+    <div class="row"><span class="lbl">Source</span><span id="fSrc" class="row"></span></div>
+    <div class="row"><span class="lbl">Marks</span><span id="fMk" class="row"></span></div>
+    <div class="row"><span class="lbl">View</span><span id="fView" class="row"></span></div>
+  </section>
+  <div class="results-head"><h2>Question library</h2><p id="results-count" role="status"></p></div>
+  <div id="out"></div>
+</main>
+
+<script>
+const DATA = [{"unit": "UNIT I — Controlled Drug Delivery Systems & Polymers (10 Hours)", "topics": [{"topic": "1. Controlled Drug Delivery Systems: Introduction, Rationale, Advantages, Disadvantages & Selection of Drug Candidates", "questions": [{"q": "Define Controlled Release Drug Delivery Systems. Mention the various advantages and disadvantages of CRDDS.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Differentiate between Controlled release and Sustained release.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Explain the rationale for designing controlled drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Enumerate the advantages, limitations and applications of Controlled Drug Delivery System.", "label": "4M", "mk": 4.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Explain the selection criteria of a drug candidate for CRDDS.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 1st Sessional"]}, {"q": "Explain the important factors for consideration while designing a Controlled Drug Delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Write a note on factors influencing the formulation of controlled drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Describe the various physicochemical and biological factors affecting CRDDS.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Explain the biological factors affecting controlled release drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}]}, {"topic": "2. Approaches to Design Controlled Release Formulations (Diffusion, Dissolution & Ion Exchange Principles)", "questions": [{"q": "Write the concept of controlled drug delivery systems. Explain the approaches for the Controlled release formulations based on dissolution.", "label": "3+7=10M", "mk": 10.0, "srcs": ["End-Term 2022"]}, {"q": "Define Controlled drug delivery system. Enumerate in detail the approaches for the controlled release formulations based on ion exchange and diffusion-controlled mechanisms.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "Explain the various approaches for Controlled Drug Delivery.", "label": "6M", "mk": 6.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Explain the design approaches for controlled release drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 1st Sessional"]}, {"q": "Explain the principle involved in the design of controlled drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Classify and describe with release mechanisms the various types of rate-programmed DDS.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "What is diffusion controlled system? Describe various types of the same.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Explain briefly the diffusion and dissolution-controlled drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Define controlled drug delivery systems with examples. Explain the approaches for the Controlled release formulations based on ion exchange technique.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Write short notes on: Ion-exchange drug delivery systems.", "label": "2.5M", "mk": 2.5, "srcs": ["End-Term 2024"]}]}, {"topic": "3. Polymers: Introduction, Classification, Properties, Advantages & Applications in CRDDS", "questions": [{"q": "Classify Polymers and enlist some pharmaceutical applications of polymers in CRDDS.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 1"]}, {"q": "Classify polymers and state the applications of polymers in the formulation of CRDDS. Explain in brief the mechanism of polymer degradation.", "label": "6+4=10M", "mk": 10.0, "srcs": ["End-Term 2024"]}, {"q": "What do you mean by polymers? Classify the polymers with examples. Explain the application of polymers in the formulation of controlled-release drugs.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "Classify the polymers used in controlled release drug delivery systems with suitable examples.", "label": "10M", "mk": 10.0, "srcs": ["Ghy 1st Sessional"]}, {"q": "Classify and explain the different polymers used in formulation of Controlled Drug Delivery Systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Classify the polymers used to modify the drug release.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Classify polymers with examples of each class. Name any two polymers used in the matrix type of controlled drug delivery formulations.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "What are the ideal characteristics of a polymer? Discuss the applications of polymers.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "What are hydrogels? Write about their advantages and disadvantages.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}]}]}, {"unit": "UNIT II — Microencapsulation, Mucosal & Implantable Drug Delivery Systems (10 Hours)", "topics": [{"topic": "1. Microencapsulation: Definition, Advantages/Disadvantages, Microspheres/Microcapsules, Methods & Applications", "questions": [{"q": "What do you mean by microencapsulation? Explain the different methods to prepare microspheres.", "label": "10M", "mk": 10.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Describe the different methods of preparation of Microcapsules. Explain how you will perform the evaluation of microcapsules.", "label": "5+5=10M", "mk": 10.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Define microencapsulation. Explain in brief about the transmucosal permeability of the drug. Discuss the ionic-gelation method in detail.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2025"]}, {"q": "What do you mean by microencapsulation? Differentiate between spray drying and spray congealing.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Differentiate between microcapsule and microspheres. Enlist various methods of microencapsulation and explain any one of them.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Define the term 'microencapsulation'. Explain the method of microencapsulation by coacervation-phase separation technique.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Discuss the pharmaceutical applications of microspheres.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}]}, {"topic": "2. Mucosal Drug Delivery System: Principles of Bioadhesion/Mucoadhesion, Transmucosal Permeability & Buccal Delivery", "questions": [{"q": "Write the mechanism of bioadhesion. Write about the formulation of buccal drug delivery system.", "label": "10M", "mk": 10.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Describe various theories of mucoadhesion with their significance in designing mucoadhesive products.", "label": "10M", "mk": 10.0, "srcs": ["End-Term 2022"]}, {"q": "Describe the various theories of bio-adhesion.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Explain the different theories of mucoadhesion.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Discuss in brief about the theories of bioadhesion. State the advantages of mucosal drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Explain the principle of mucoadhesion.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 1st Sessional"]}, {"q": "Discuss the mechanism of mucoadhesion with a suitable diagram.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Define and classify different mucoadhesive formulations.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "What are mucosal DDS? Explain the formulation of buccal drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}]}, {"topic": "3. Implantable Drug Delivery Systems: Concept of Implants & Osmotic Pumps", "questions": [{"q": "Explain the working of the Alzet osmotic pump (include diagram). Mention the advantages and disadvantages of Implants.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Explain the design and working concept of the Alzet, Rose-Nelson and Higuchi-Leeper osmotic pumps with proper diagrams.", "label": "10M", "mk": 10.0, "srcs": ["Ghy 1st Sessional"]}, {"q": "Write the advantages and disadvantages of implantable drug delivery systems. Explain the concept of implants and the working of an osmotic pump with a neat labelled diagram.", "label": "10M", "mk": 10.0, "srcs": ["Ghy 2nd Sessional"]}, {"q": "Write in detail about the implantable drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Explain the types, advantages and disadvantages of IDDS.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Write the advantages and disadvantages of implants.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Explain concept, advantages and disadvantages of implants.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Describe osmotically regulated implants as a new drug delivery approach.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Discuss in brief about the working principle of osmotic pump as implantable drug delivery system citing suitable example.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}]}]}, {"unit": "UNIT III — Transdermal, Gastroretentive (GRDDS) & Nasopulmonary DDS (10 Hours)", "topics": [{"topic": "1. Transdermal Drug Delivery Systems (TDDS): Skin Permeation, Enhancers, Components & Formulation Approaches", "questions": [{"q": "Give the advantages, limitations and applications of Transdermal Drug Delivery System. Explain in details the formulation and different designs of Transdermal Drug Delivery System.", "label": "4+6=10M", "mk": 10.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Discuss permeation of the drug through the skin and explain the factors affecting permeation of drug through skin. Write a note on Matrix Transdermal Patch.", "label": "7+3=10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "Enlist the components of skin. Mention the basic components of Transdermal DDS (include diagram).", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Write down the advantages of TDDS. Explain the components of TDDS.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Describe all the criteria to be considered for the selection of drugs to be formulated into a transdermal DDS with examples.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "A drug has MW 350 Da, log P 2.5 and a daily dose of 5 mg. Based on the factors affecting skin permeation, justify its suitability for a transdermal patch.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 2nd Sessional"]}, {"q": "State the various factors affecting transdermal permeation. Discuss the various formulation approaches in the design of TDDS in short.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Discuss the factors affecting the permeation of a drug through skin.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Write short notes on: Permeation enhancers.", "label": "2.5M", "mk": 2.5, "srcs": ["End-Term 2024"]}]}, {"topic": "2. Gastroretentive Drug Delivery Systems (GRDDS): Floating, High-Density, Inflatable & Gastroadhesive Approaches", "questions": [{"q": "Describe the various approaches for GRDDS.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 2"]}, {"q": "Define GRDDS. Write their advantages and disadvantages, and explain the floating, high-density, inflatable and gastroadhesive approaches with diagrams.", "label": "10M", "mk": 10.0, "srcs": ["Ghy 2nd Sessional"]}, {"q": "Discuss factors affecting gastric retention. Mention different requirements for formulation of floating drug delivery system (FDDS). Discuss in-vitro and in-vivo evaluations of FDDS in brief.", "label": "3+2+5=10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "Explain what do you mean by Gastro Retentive Drug Delivery System? Explain various approaches of GRDDS.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Describe in details about gastroretentive drug delivery system with advantages and disadvantages.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Discuss in brief about the various types of GRDDS. State their advantages.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Enumerate briefly the Gastro-retentive floating drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Compare effervescent and non-effervescent floating drug delivery systems with suitable examples.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 2nd Sessional"]}]}, {"topic": "3. Nasopulmonary Drug Delivery System: Nasal & Pulmonary Routes, Inhalers (DPI/MDI), Nasal Sprays & Nebulizers", "questions": [{"q": "What do you understand by Naso pulmonary DDS? Differentiate between Dry powder and Metered dose inhalers.", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Describe the advantages and disadvantages of Nasal Drug Delivery Systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Write a note on pulmonary route as a promising route of drug administration.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Discuss the formulation of inhalers.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Write briefly about metered dose inhalers.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Describe the formulation of a pressurised metered dose inhaler and differentiate it from a dry powder inhaler.", "label": "5M", "mk": 5.0, "srcs": ["Ghy 2nd Sessional"]}, {"q": "Write short notes on: Formulation of inhalers.", "label": "2.5M", "mk": 2.5, "srcs": ["End-Term 2024"]}]}]}, {"unit": "UNIT IV — Targeted Drug Delivery Systems (08 Hours)", "topics": [{"topic": "1. Targeted Drug Delivery: Concepts, Approaches, Advantages & Disadvantages", "questions": [{"q": "Explain Targeted Drug Delivery Systems. Discuss the strategies and components of targeted Drug Delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Feb 2022"]}, {"q": "Discuss strategies and the components of targeted drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "State the advantages and disadvantages of targeted drug delivery. Explain in brief the role of monoclonal antibodies as targeted drug delivery system.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}]}, {"topic": "2. Liposomes & Niosomes", "questions": [{"q": "Briefly describe liposomes. Explain the thin film hydration method for its production (include diagram).", "label": "10M", "mk": 10.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Distinguish between liposomes and niosomes. Classify the various types of liposomes based on their structure and size.", "label": "2+3=5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Write a note on: (i) Liposomes (ii) Monoclonal antibodies.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}]}, {"topic": "3. Nanoparticles & Monoclonal Antibodies (mAbs)", "questions": [{"q": "Define nanoparticles. State various methods to prepare nanoparticles. What are the advantages of nanoparticles in the drug delivery system?", "label": "2+5+3=10M", "mk": 10.0, "srcs": ["End-Term 2022"]}, {"q": "Define nanoparticle? Write the importance of nanoparticles in target drug delivery systems with suitable examples.", "label": "2+8=10M", "mk": 10.0, "srcs": ["End-Term 2023"]}, {"q": "Classify the various types of nanoparticles.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}, {"q": "Write a note on nanoparticles.", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Describe about Monoclonal antibodies, enlist its applications.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "Describe the monoclonal antibodies with its applications.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Describe the monoclonal antibodies with examples.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}]}]}, {"unit": "UNIT V — Ocular & Intrauterine Drug Delivery Systems (07 Hours)", "topics": [{"topic": "1. Ocular Drug Delivery Systems: Intraocular Barriers, Methods to Overcome, Ocular Formulations & Ocuserts", "questions": [{"q": "Briefly describe about the intra-ocular barriers.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "What are intraocular barriers? What are the methods to overcome these barriers?", "label": "5M", "mk": 5.0, "srcs": ["End-Term Apr 2021"]}, {"q": "What are Ocuserts? Explain the challenges associated with delivering drugs to the eye.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}, {"q": "Classify ophthalmic inserts. Briefly discuss about the formulation components in the design of NODS.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2024"]}]}, {"topic": "2. Intrauterine Drug Delivery Systems (IUDs): Advantages, Disadvantages, Development & Applications", "questions": [{"q": "What are IUDs? Give an account of development of IUDs. Discuss about the applications of IUDs.", "label": "10M", "mk": 10.0, "srcs": ["End-Term Apr 2021"]}, {"q": "Explain in details about the hormonal and non-hormonal IUDs citing examples. Mention their advantages and disadvantages.", "label": "6+4=10M", "mk": 10.0, "srcs": ["End-Term 2024"]}, {"q": "Explain the concept of IUDs, mention its advantages and disadvantages.", "label": "5M", "mk": 5.0, "srcs": ["Tezpur Sessional 3"]}, {"q": "What are the advantages and disadvantages of intrauterine drug delivery system?", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2022"]}, {"q": "Classify and describe the types of IUDs.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2023"]}, {"q": "Define implants and explain the application of intrauterine drug delivery systems.", "label": "5M", "mk": 5.0, "srcs": ["End-Term 2025"]}]}]}];
+const PAPERS = 11;
+const KEY = "bp704t_ndds_pyq_done_v1";
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+const F = { unit: "all", src: "all", mk: "all", pending: false, hot: false, q: "" };
+const closed = new Set();
+const isSess = s => !s.startsWith("End-Term");
+const shortSrc = s => s.replace("End-Term ", "").replace("Tezpur Sessional ", "Tezpur S").replace("Ghy Sessional ", "Ghy S");
+const hours = u => (u.unit.match(/\((\d+) Hours?\)/) || [0, ""])[1];
+const uname = u => u.unit.split("(")[0].trim();
+const qid = (a, b, c) => a + "-" + b + "-" + c;
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function toggle(id) { done[id] ? delete done[id] : done[id] = 1; save(); render(); }
+function setOpen(i, open) { open ? closed.delete(i) : closed.add(i); }
+function set(k, v) { F[k] = v; if (k === "unit") closed.delete(Number(v)); render(); }
+
+function clearFilters() {
+  Object.assign(F, { unit: "all", src: "all", mk: "all", pending: false, hot: false, q: "" });
+  document.getElementById("q").value = "";
+  render();
+  document.getElementById("q").focus();
+}
+
+function chips(id, key, opts) {
+  document.getElementById(id).innerHTML = opts.map(([v, l]) =>
+    `<button class="chip ${F[key] === v ? "on" : ""}" aria-pressed="${F[key] === v}" onclick="set('${key}','${v}')">${l}</button>`).join("");
+}
+function flag(id, key, label) {
+  return `<button class="chip ${F[key] ? "on" : ""}" aria-pressed="${F[key]}" onclick="set('${key}',${!F[key]})">${label}</button>`;
+}
+function ok(q, topic) {
+  if (F.src === "end" && q.srcs.every(isSess)) return false;
+  if (F.src === "sess" && q.srcs.every(s => !isSess(s))) return false;
+  if (F.mk === "10" && q.mk !== 10) return false;
+  if (F.mk === "5" && q.mk !== 5) return false;
+  if (F.mk === "short" && q.mk >= 5) return false;
+  if (F.q && !(q.q + " " + q.srcs.join(" ") + " " + topic).toLowerCase().includes(F.q)) return false;
+  return true;
+}
+
+function render() {
+  const focused = document.activeElement;
+  const focusedGroup = focused.parentElement;
+  const focusedIndex = focusedGroup ? Array.from(focusedGroup.children).indexOf(focused) : -1;
+  const preparedId = focused.dataset.prepared;
+  let total = 0, doneN = 0, m10 = 0, m5 = 0;
+  DATA.forEach((u, a) => u.topics.forEach((t, b) => t.questions.forEach((q, c) => {
+    total++; if (done[qid(a, b, c)]) doneN++; if (q.mk === 10) m10++; if (q.mk === 5) m5++;
+  })));
+  const pct = total ? Math.round(doneN / total * 100) : 0;
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${total}</b><span>Questions</span></div>
+     <div class="stat"><b>${PAPERS}</b><span>Papers covered</span></div>
+     <div class="stat"><b>${m10} / ${m5}</b><span>10-mark / 5-mark</span></div>
+     <div class="stat"><b>${doneN} / ${total}</b><span>Prepared (${pct}%)</span><progress value="${doneN}" max="${total}" aria-label="Prepared questions"></progress></div>`;
+
+  chips("fUnit", "unit", [["all", "All"], ...DATA.map((_, i) => ["" + i, "Unit " + (i + 1)])]);
+  chips("fSrc", "src", [["all", "All"], ["end", "End-Term"], ["sess", "Sessionals"]]);
+  chips("fMk", "mk", [["all", "All"], ["10", "10 marks"], ["5", "5 marks"], ["short", "Short (&lt;5)"]]);
+  document.getElementById("fView").innerHTML = flag("", "pending", "Not prepared yet") + flag("", "hot", "Most asked topics first");
+
+  let html = "";
+  let resultCount = 0;
+  DATA.forEach((u, a) => {
+    if (F.unit !== "all" && F.unit !== "" + a) return;
+    let shown = 0, marks = 0;
+    let topics = u.topics.map((t, b) => {
+      const qs = t.questions.map((q, c) => ({ q, id: qid(a, b, c) }))
+        .filter(x => ok(x.q, t.topic) && !(F.pending && done[x.id]));
+      const papers = new Set(); t.questions.forEach(q => q.srcs.forEach(s => papers.add(s)));
+      return { t, qs, papers: papers.size };
+    });
+    if (F.hot) topics.sort((x, y) => y.papers - x.papers || y.qs.length - x.qs.length);
+    const body = topics.filter(x => x.qs.length).map(({ t, qs, papers }) => {
+      shown += qs.length; qs.forEach(x => marks += x.q.mk);
+      const rows = qs.map(({ q, id }, i) => `
+        <article class="q ${done[id] ? "done" : ""}">
+          <span class="question-number">${String(i + 1).padStart(2, '0')}</span>
+          <div class="qt"><p id="question-${id}">${q.q}</p>
+            <div class="bd">
+              <span class="b m" title="${q.label}">${q.mk}M</span>
+              ${q.srcs.length > 1 ? `<span class="b r">Asked ${q.srcs.length}×</span>` : ""}
+              ${q.srcs.map(s => `<span class="b ${isSess(s) ? "s" : "e"}">${shortSrc(s)}</span>`).join("")}
+            </div>
+          </div>
+          <label class="prepared"><input type="checkbox" data-prepared="${id}" ${done[id] ? "checked" : ""} onchange="toggle('${id}')" aria-labelledby="prepared-${id} question-${id}"><span id="prepared-${id}">${done[id] ? 'Prepared' : 'Mark prepared'}</span></label>
+        </article>`).join("");
+      return `<section class="topic"><div class="th"><h3 class="tt">${t.topic}</h3>
+        <div class="tm">${qs.length} Q • <span class="${papers >= 6 ? "hot" : ""}">in ${papers} of ${PAPERS} papers</span></div></div>${rows}</section>`;
+    }).join("");
+    if (!body) return;
+    resultCount += shown;
+    html += `<details class="unit" ${closed.has(a) ? "" : "open"} ontoggle="setOpen(${a},this.open)">
+      <summary><span class="ut">${uname(u)}</span>
+      <span class="um">${hours(u) ? hours(u) + " hrs • " : ""}${shown} Q • ${marks} marks</span></summary>${body}</details>`;
+  });
+  document.getElementById("results-count").textContent = `${resultCount} ${resultCount === 1 ? 'question' : 'questions'} shown`;
+  document.getElementById("out").innerHTML = html || `<div class="empty"><svg aria-hidden="true"><use href="assets/icons.svg#search"/></svg><h3>No questions match these filters</h3><p>Try another search term or reset the filters.</p><button class="button study-button" onclick="clearFilters()">Reset filters</button></div>`;
+  if (preparedId) (document.querySelector(`[data-prepared="${preparedId}"]`) || document.getElementById("q")).focus({ preventScroll: true });
+  else if (focused.classList.contains('chip')) focusedGroup.children[focusedIndex]?.focus({ preventScroll: true });
+}
+document.getElementById("q").addEventListener("input", e => { F.q = e.target.value.trim().toLowerCase(); render(); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>BP 702 T — Industrial Pharmacy II MCQ Practice (119 Questions)</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mcq-utilities.css">
+  <link rel="stylesheet" href="assets/mcq.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#study-main">Skip to practice</a>
+
+  <header class="site-header">
+    <div class="study-shell study-heading">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./#subjects">All subjects</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><a href="./#ip2">Industrial Pharmacy II</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span aria-current="page">MCQ practice</span></nav>
+        <p class="eyebrow">BP 702 T / EXAM PRACTICE</p>
+        <h1>MCQ practice</h1>
+        <p class="study-intro">Industrial Pharmacy II · 119 questions from End-Term and Sessional papers</p>
+      </div>
+      <a class="button study-button" href="ip2-pyq.html">Browse previous-year questions <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main class="study-shell quiz-layout flex-1" id="study-main">
+    <aside class="quiz-sidebar" aria-label="Practice settings">
+    <details class="quiz-toolbox" id="sets-panel" open>
+      <summary>Question sets <span id="selected-set"></span></summary>
+      <p class="tool-label">Filter by paper</p>
+      <div class="quiz-chips" id="sourceFilterBar"></div>
+      <p class="tool-label">Choose a batch</p>
+      <div class="quiz-batches" id="batchNav"></div>
+    </details>
+    <details class="quiz-toolbox" id="stats-panel" open>
+      <summary>Progress &amp; settings</summary>
+      <dl class="quiz-stats"><div><dt>Attempted</dt><dd id="overallAttempted">0 / 119</dd></div><div><dt>Graded correct</dt><dd id="overallScore">—</dd></div><div><dt>Graded accuracy</dt><dd id="overallAccuracy">—</dd></div></dl>
+      <button type="button" class="button study-button mode-toggle" id="modeToggleBtn" onclick="toggleFeedbackMode()" aria-label="Show reasons immediately" aria-pressed="false"><span id="modeDot" class="mode-dot"></span><span id="modeLabel">Reasons after batch</span></button>
+      <label class="hotkey-toggle"><input type="checkbox" id="shortcuts" checked> Enable keyboard shortcuts</label>
+    </details>
+    </aside>
+
+    <div class="quiz-content">
+    <div id="practiceView">
+    <div id="roundBanner" class="mb-5"></div>
+
+    <!-- Active Batch Subheader -->
+    <div class="batch-header flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-zinc-200">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="batchTitle" tabindex="-1" class="text-lg font-semibold text-zinc-900">Batch 1</h2>
+          <span id="batchPaperTag" class="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">End-Term 2021 • 10 Qs</span>
+        </div>
+        <p id="batchInstruction" class="text-xs text-zinc-500 mt-1">
+          Click an option for each question. Reasons unlock automatically once all 10 are answered.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Filter Pills (Shown after batch submission) -->
+        <div id="filterGroup" class="hidden items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-xs">
+          <button onclick="setFilter('all')" id="filterAllBtn" class="px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs">All (10)</button>
+          <button onclick="setFilter('wrong')" id="filterWrongBtn" class="px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900">Missed</button>
+        </div>
+
+        <button
+          onclick="resetCurrentBatch()"
+          class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 hover:text-zinc-900 transition"
+        >
+          Reset Batch
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="batch-progress mb-6">
+      <div class="flex justify-between text-xs text-zinc-500 mb-1.5">
+        <span id="progressText" role="status">0 of 10 answered</span>
+        <span id="batchStatusText" class="font-medium text-zinc-700">10 remaining</span>
+      </div>
+      <progress id="progressBar" value="0" max="10" aria-label="Batch questions answered"></progress>
+      <nav class="question-nav" id="questionNav" aria-label="Jump to question"></nav>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Bottom Submit Bar (Before Grading) -->
+    <div id="submitSection" class="mt-8 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="unansweredHint" class="text-xs text-zinc-500">
+        Answer all 10 questions to automatically view your score and explanations.
+      </p>
+      <button
+        id="submitBatchBtn"
+        onclick="submitCurrentBatch()"
+        class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Submit Batch & View Reasons
+      </button>
+    </div>
+
+    <!-- Consolidated End-of-Batch Summary & Explanations -->
+    <section id="batchSummarySection" class="hidden mt-8 fade-in">
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Batch Graded</span>
+            <h3 id="summaryHeadline" tabindex="-1" class="text-xl font-semibold text-zinc-900 mt-0.5"></h3>
+            <p id="summarySubtext" class="text-xs text-zinc-500 mt-1">Review the concise reasoning for every question below.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="resetCurrentBatch()"
+              class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 transition"
+            >
+              Retry Batch
+            </button>
+            <button
+              id="nextBatchBtn"
+              onclick="goToNextBatch()"
+              class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition"
+            >
+              Next Batch →
+            </button>
+          </div>
+        </div>
+
+        <!-- Consolidated Reason List -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Batch Answer Key & Explanations</h4>
+          <div id="consolidatedReasonsList" class="divide-y divide-zinc-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div id="missedView" class="hidden fade-in"></div>
+    <div id="reviseView" class="hidden fade-in"></div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 bg-white mt-12">
+    <div class="study-shell py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <span>BP 702 T • 119 MCQs • Keys: <kbd>A</kbd>–<kbd>D</kbd> answer next question, <kbd>N</kbd> next batch, <kbd>Esc</kbd> close review</span>
+      <button id="resetAllBtn" onclick="confirmResetAll()" class="button study-button">
+        Clear All Saved Progress
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /** BP 702 T Industrial Pharmacy II: 119 unique PYQ MCQs (exact repeats merged and tagged "also asked in"). */
+    const MCQ_DATA = [
+  {
+    "id": 1,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021",
+    "question": "Which of the following is/are reason for conducting pilot-plant studies?",
+    "options": [
+      "Evaluation of results",
+      "Determination of waste products",
+      "Decision making",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Pilot-plant studies evaluate R&D results at intermediate scale, identify/quantify waste products, and provide critical data for commercial production decision making."
+  },
+  {
+    "id": 2,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022",
+    "question": "SUPAC guideline deals with:",
+    "options": [
+      "Level of changes",
+      "Filing documentation",
+      "Recommend chemistry, manufacturing and control tests",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "FDA's SUPAC (Scale-Up and Post-Approval Changes) guidelines define levels of change (Level 1, 2, 3), required CMC tests, and regulatory filing documentation."
+  },
+  {
+    "id": 3,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021",
+    "question": "Master formula card, master formula, specifications, and development report are parts of:",
+    "options": [
+      "CTD",
+      "Technology Transfer report",
+      "Technology Transfer dossier",
+      "DMF"
+    ],
+    "answer": 2,
+    "reason": "The Technology Transfer Dossier (TTD) compiles the Master Formula Card, specifications, analytical methods, and pharmaceutical development report transferred from SU to RU."
+  },
+  {
+    "id": 4,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022",
+    "question": "Assessment of risk and controlling of risk are the steps under:",
+    "options": [
+      "Quality risk management",
+      "Quality control",
+      "Quality assurance",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Per ICH Q9, Quality Risk Management (QRM) consists of Risk Assessment (identification, analysis, evaluation), Risk Control (reduction, acceptance), Risk Communication, and Risk Review."
+  },
+  {
+    "id": 5,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2024",
+    "question": "APCTT headquarter is situated at:",
+    "options": [
+      "Delhi",
+      "Mumbai",
+      "Bangalore",
+      "Chennai"
+    ],
+    "answer": 0,
+    "reason": "The Asian and Pacific Centre for Transfer of Technology (APCTT), a regional institution of UNESCAP, is headquartered in New Delhi, India."
+  },
+  {
+    "id": 6,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022",
+    "question": "Which application is filed before conducting the clinical trials?",
+    "options": [
+      "ANDA",
+      "INDA",
+      "NDA",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "An Investigational New Drug Application (INDA) must be submitted to regulatory authorities (FDA/CDSCO) and approved before human clinical trials begin."
+  },
+  {
+    "id": 7,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021",
+    "question": "DMAIC stands for:",
+    "options": [
+      "Design-measure-analysis-improve-control",
+      "Define-measure-analyze-improve-control",
+      "Design-manufacture-analysis-improve-control",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "DMAIC is the core data-driven Six Sigma improvement cycle for existing processes: Define, Measure, Analyze, Improve, and Control."
+  },
+  {
+    "id": 8,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022, 2024",
+    "question": "CDSCO is headed by:",
+    "options": [
+      "DGHS",
+      "DCGI",
+      "Health Minister State",
+      "Health Minister Central"
+    ],
+    "answer": 1,
+    "reason": "The Central Drugs Standard Control Organization (CDSCO) is headed by the Drugs Controller General of India (DCGI)."
+  },
+  {
+    "id": 9,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022, 2024, 2025",
+    "question": "Bioequivalence studies are not required in case of:",
+    "options": [
+      "Drugs are parenterally administered",
+      "Drugs in solution form",
+      "Drugs in gaseous form",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Drugs administered intravenously/parenterally as aqueous solutions, oral solutions, or gases do not undergo dissolution-limited absorption, qualifying for biowaivers."
+  },
+  {
+    "id": 10,
+    "batch": 1,
+    "source": "endterm",
+    "paper": "End-Term 2021 • also asked in 2022",
+    "question": "Which is NOT a key element of TQM?",
+    "options": [
+      "Ethics",
+      "Trust",
+      "Hardwork",
+      "Teamwork"
+    ],
+    "answer": 2,
+    "reason": "The eight foundational elements of Total Quality Management (TQM) are Ethics, Integrity, Trust, Training, Teamwork, Leadership, Recognition, and Communication—not 'Hardwork'."
+  },
+  {
+    "id": 11,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Master formula card, master formula, specifications, development report are parts of:",
+    "options": [
+      "CTD",
+      "Technology Transfer report",
+      "Technology Transfer dossier",
+      "DMF"
+    ],
+    "answer": 2,
+    "reason": "These technical documents collectively form the Technology Transfer Dossier (TTD) handed over by the Sending Unit to the Receiving Unit."
+  },
+  {
+    "id": 12,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Biowaiver is given to which of the following case?",
+    "options": [
+      "Drugs are parenterally administered",
+      "Drugs in solution form",
+      "Drugs in gaseous form",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Parenteral solutions, oral solutions, and inhalation gases bypass solid-state dissolution, so in vivo bioequivalence studies are waived."
+  },
+  {
+    "id": 13,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "WHO guidelines for technology transfer are mentioned in which annexure of WHO technical report series 961, 2011?",
+    "options": [
+      "Annexure 9",
+      "Annexure 5",
+      "Annexure 7",
+      "Annexure 4"
+    ],
+    "answer": 2,
+    "reason": "WHO Guidelines on Transfer of Technology in Pharmaceutical Manufacturing are published as Annexure 7 of WHO Technical Report Series (TRS) No. 961, 2011."
+  },
+  {
+    "id": 14,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "ISO 9000 series is mainly based on principle of:",
+    "options": [
+      "Customer focus",
+      "Profit oriented",
+      "Sale oriented",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "The primary quality management principle of the ISO 9000 series is Customer Focus—meeting customer requirements and striving to exceed expectations."
+  },
+  {
+    "id": 15,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which ICH guideline explains the process of QRM?",
+    "options": [
+      "Q8",
+      "Q9",
+      "Q7",
+      "Q6"
+    ],
+    "answer": 1,
+    "reason": "ICH Q9 specifically covers Quality Risk Management (QRM). (Q8 is Pharmaceutical Development; Q10 is Pharmaceutical Quality System)."
+  },
+  {
+    "id": 16,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is not a unit of ToT?",
+    "options": [
+      "Sending Unit",
+      "Receiving Unit",
+      "Tertiary Unit",
+      "Unit managing the Process"
+    ],
+    "answer": 2,
+    "reason": "WHO Technology Transfer involves the Sending Unit (SU), Receiving Unit (RU), and the Unit Managing the Process—there is no 'Tertiary Unit'."
+  },
+  {
+    "id": 17,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "After risk assessment and risk control what will be the next step?",
+    "options": [
+      "Risk evaluation",
+      "Risk review",
+      "Risk Analysis",
+      "None"
+    ],
+    "answer": 1,
+    "reason": "Following Risk Assessment and Risk Control, the output/results of the risk management process undergo periodic Risk Review."
+  },
+  {
+    "id": 18,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is a characteristic of ToT as per WHO?",
+    "options": [
+      "It is systematic process",
+      "It involves transfer of documents",
+      "It involves transfer of knowledge gained through development process",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "WHO defines ToT as a logical, systematic procedure that controls the transfer of any process together with its documentation and professional expertise."
+  },
+  {
+    "id": 19,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "NABL is an autonomous body under:",
+    "options": [
+      "Department of Science and Technology (DST)",
+      "Department of Biotechnology",
+      "Ministry of Health",
+      "CDSCO"
+    ],
+    "answer": 0,
+    "reason": "NABL (National Accreditation Board for Testing and Calibration Laboratories) was set up by the Department of Science and Technology (DST) and now functions as a constituent board of the Quality Council of India (QCI). Among the given options, DST is the expected answer."
+  },
+  {
+    "id": 20,
+    "batch": 2,
+    "source": "endterm",
+    "paper": "End-Term 2022 • also asked in 2024",
+    "question": "Which one of the following is Tool/s of QRM?",
+    "options": [
+      "FTA",
+      "HAZOP",
+      "HACCP",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Fault Tree Analysis (FTA), Hazard Operability Analysis (HAZOP), HACCP, and FMEA are all recognized QRM tools under ICH Q9."
+  },
+  {
+    "id": 21,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following is not a TT team?",
+    "options": [
+      "Production",
+      "Engineering",
+      "Regulatory affair",
+      "Designing"
+    ],
+    "answer": 3,
+    "reason": "A multidisciplinary Technology Transfer team comprises Production, Quality Control, Quality Assurance, Engineering, R&D, and Regulatory Affairs—not 'Designing'."
+  },
+  {
+    "id": 22,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2022 • also asked in 2025",
+    "question": "The measurement of extent of absorption is known as:",
+    "options": [
+      "Cmax",
+      "Tmax",
+      "AUC",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Area Under the Plasma Concentration-Time Curve (AUC) measures the total extent of drug absorption, whereas Cmax and Tmax measure rate."
+  },
+  {
+    "id": 23,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2022",
+    "question": "Which of the following provides base for commercial-scale production?",
+    "options": [
+      "Pilot Plant",
+      "Scale up",
+      "Trial Batch",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "A Pilot Plant bridges laboratory R&D and full commercial manufacturing, establishing the basis for commercial-scale production."
+  },
+  {
+    "id": 24,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2022 • also asked in 2024, 2025",
+    "question": "LD 50 stands for:",
+    "options": [
+      "Legal dose 50",
+      "Lethal Dose 50",
+      "Legitimate dose 50",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "LD50 (Median Lethal Dose) is the dose required to kill 50% of a test animal population during acute toxicity studies."
+  },
+  {
+    "id": 25,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "TQM is:",
+    "options": [
+      "Product oriented",
+      "Process oriented",
+      "Customer oriented",
+      "Sale oriented"
+    ],
+    "answer": 2,
+    "reason": "Total Quality Management (TQM) is fundamentally customer-oriented, defining quality in terms of customer satisfaction."
+  },
+  {
+    "id": 26,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "ISO 9000 was first published in:",
+    "options": [
+      "1986",
+      "1987",
+      "1988",
+      "1989"
+    ],
+    "answer": 1,
+    "reason": "The International Organization for Standardization (ISO) first published the ISO 9000 family of quality management standards in 1987."
+  },
+  {
+    "id": 27,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023 • also asked in 2025",
+    "question": "OOS stands for:",
+    "options": [
+      "Out of statistics",
+      "Out of Scenario",
+      "Out of specification",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "OOS stands for Out-of-Specification—any test result that falls outside the established acceptance criteria in official compendia or company specifications."
+  },
+  {
+    "id": 28,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "CCSEA stands for:",
+    "options": [
+      "Committee for Care and Supervision of Experiments on Animals",
+      "Committee for Control and Supervision of Experiments on Animals",
+      "Committee for Control and Scanning of Experiments on Animals",
+      "Consultancy for Control and Scanning of Experiments on Animals"
+    ],
+    "answer": 1,
+    "reason": "CCSEA (formerly CPCSEA) stands for Committee for Control and Supervision of Experiments on Animals under the Prevention of Cruelty to Animals Act."
+  },
+  {
+    "id": 29,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "SUPAC guideline deals with _____ types of changes:",
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "answer": 2,
+    "reason": "SUPAC classifies post-approval changes into three levels: Level 1 (minor), Level 2 (moderate), and Level 3 (major)."
+  },
+  {
+    "id": 30,
+    "batch": 3,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "The main objective of TQM is:",
+    "options": [
+      "Continuous improvement",
+      "Profit",
+      "Controlling of process",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Continuous improvement (Kaizen) of processes, products, and services to achieve long-term customer satisfaction is the core objective of TQM."
+  },
+  {
+    "id": 31,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "ANDA stands for:",
+    "options": [
+      "Analysed New Drug Application",
+      "Approved New Drug Application",
+      "Additional New Drug Application",
+      "Abbreviated New Drug Application"
+    ],
+    "answer": 3,
+    "reason": "ANDA (Abbreviated New Drug Application) is submitted to the US FDA for generic drug approval by demonstrating bioequivalence to an innovator drug."
+  },
+  {
+    "id": 32,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "MHRA is drug regulatory authority of:",
+    "options": [
+      "France",
+      "UK",
+      "Belgium",
+      "Italy"
+    ],
+    "answer": 1,
+    "reason": "The Medicines and Healthcare products Regulatory Agency (MHRA) is the national drug and medical device regulator of the United Kingdom."
+  },
+  {
+    "id": 33,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "ED 50 is:",
+    "options": [
+      "Essential dose 50",
+      "Effective dose 50",
+      "Engineered dose 50",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "ED50 (Median Effective Dose) is the dose that produces a specified therapeutic response in 50% of the population."
+  },
+  {
+    "id": 34,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Which is NOT a key element of TQM?",
+    "options": [
+      "Ethics",
+      "Controlling",
+      "Team work",
+      "Leadership"
+    ],
+    "answer": 1,
+    "reason": "Ethics, Teamwork, and Leadership are core elements of TQM, whereas 'Controlling' is a traditional management function."
+  },
+  {
+    "id": 35,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "QRM related guidelines in ICH:",
+    "options": [
+      "Q7",
+      "Q8",
+      "Q9",
+      "Q10"
+    ],
+    "answer": 2,
+    "reason": "ICH Q9 provides principles and examples of tools for Quality Risk Management (QRM)."
+  },
+  {
+    "id": 36,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Safety guidelines of ICH are given in:",
+    "options": [
+      "Q series",
+      "S series",
+      "E series",
+      "M series"
+    ],
+    "answer": 1,
+    "reason": "ICH divides guidelines into Quality (Q), Safety (S - preclinical toxicology/carcinogenicity), Efficacy (E - clinical), and Multidisciplinary (M)."
+  },
+  {
+    "id": 37,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "SUPAC stands for:",
+    "options": [
+      "Scale-up and the pre-approval changes",
+      "Scale-up and the post-approval changes",
+      "Scale-up and the past-approval changes",
+      "Scaling-up and the post-approval changes"
+    ],
+    "answer": 1,
+    "reason": "SUPAC stands for Scale-Up and Post-Approval Changes."
+  },
+  {
+    "id": 38,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Safety toxicology data of CTD is present in:",
+    "options": [
+      "Module 1",
+      "Module 2",
+      "Module 3",
+      "Module 4"
+    ],
+    "answer": 3,
+    "reason": "In the ICH Common Technical Document (CTD), Module 4 contains Non-clinical Study Reports (pharmacology, pharmacokinetics, and safety toxicology)."
+  },
+  {
+    "id": 39,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023 • also asked in 2025",
+    "question": "New drug approval in India is authorized by:",
+    "options": [
+      "CDSCO",
+      "CCSEA",
+      "HACCP",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "CDSCO (headed by the DCGI) is the Central Licensing Authority responsible for approving new drugs and clinical trials in India."
+  },
+  {
+    "id": 40,
+    "batch": 4,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "GLP stands for:",
+    "options": [
+      "Good laboratory performance",
+      "General laboratory practices",
+      "Good laboratory phase",
+      "Good laboratory practices"
+    ],
+    "answer": 3,
+    "reason": "GLP stands for Good Laboratory Practices, a quality system governing non-clinical health and environmental safety studies."
+  },
+  {
+    "id": 41,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2023 • also asked in 2025",
+    "question": "Post marketing surveillance is done in clinical trial phase:",
+    "options": [
+      "Phase 1",
+      "Phase 2",
+      "Phase 3",
+      "Phase 4"
+    ],
+    "answer": 3,
+    "reason": "Phase IV clinical trials involve post-marketing surveillance (pharmacovigilance) after the drug receives marketing approval."
+  },
+  {
+    "id": 42,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2023",
+    "question": "Non clinical study of drug is:",
+    "options": [
+      "Phase 1 study",
+      "Pharmacokinetic and pharmacodynamic study",
+      "ADR monitoring",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Non-clinical (preclinical) studies evaluate in vitro and animal pharmacokinetics (ADME), pharmacodynamics, and toxicity before human testing."
+  },
+  {
+    "id": 43,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2023 • also asked in 2025",
+    "question": "Authorities involved in TOT?",
+    "options": [
+      "WTO and WIPO",
+      "ICH",
+      "CDSCO",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "International IP/trade bodies (WTO, WIPO), harmonization bodies (ICH), and national regulators (CDSCO) all govern aspects of Technology Transfer."
+  },
+  {
+    "id": 44,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2023 • also asked in 2024, 2025",
+    "question": "Quality management systems requirements are mentioned in:",
+    "options": [
+      "ISO 9001:2015",
+      "ISO 9004:2018",
+      "ISO 9000:2015",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "ISO 9001:2015 specifies the auditable requirements for a Quality Management System (ISO 9000 covers vocabulary; ISO 9004 covers sustained success)."
+  },
+  {
+    "id": 45,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "In TQM the main emphasis is on:",
+    "options": [
+      "Prevention of errors",
+      "Detection of errors",
+      "Correction of errors",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "Unlike traditional QC (which detects defects after production), TQM emphasizes building quality into processes to prevent errors before they occur."
+  },
+  {
+    "id": 46,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "GEAC works under:",
+    "options": [
+      "Ministry of Health and Family Welfare",
+      "Ministry of Science and Technology",
+      "Ministry of Chemicals and Petrochemicals",
+      "Ministry of Environment and Forest"
+    ],
+    "answer": 3,
+    "reason": "The Genetic Engineering Appraisal Committee (GEAC) functions under the Ministry of Environment, Forest and Climate Change (MoEF&CC), Govt. of India."
+  },
+  {
+    "id": 47,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Module-2 of CTD is:",
+    "options": [
+      "Administrative prescribing information",
+      "Overview and summary of modules 3-5",
+      "Quality (pharmaceutical documentation)",
+      "Safety toxicology studies"
+    ],
+    "answer": 1,
+    "reason": "Module 2 of the CTD contains the Quality Overall Summary (QOS), Non-clinical Overview/Summaries, and Clinical Overview/Summaries summarizing Modules 3–5."
+  },
+  {
+    "id": 48,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Which of the following is not a function performed by R & D in the transfer of technology?",
+    "options": [
+      "Supports technical issue",
+      "Directs and trains the procedural trial at RU",
+      "Resolves technical problems",
+      "Regulatory filing"
+    ],
+    "answer": 3,
+    "reason": "Regulatory filing is the responsibility of the Regulatory Affairs department, whereas R&D provides technical support, troubleshooting, and training at the RU."
+  },
+  {
+    "id": 49,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "INDA filing is done for:",
+    "options": [
+      "Conducting animal studies",
+      "Conducting human studies",
+      "Conducting plant studies",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "An Investigational New Drug Application (INDA) is filed after preclinical animal studies are completed in order to begin clinical trials in humans."
+  },
+  {
+    "id": 50,
+    "batch": 5,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Which of the following is not among 5 Cs that are essential for the success of the transfer of technology?",
+    "options": [
+      "Co-ordination",
+      "Capacity",
+      "Co-operation",
+      "Chasing"
+    ],
+    "answer": 3,
+    "reason": "The 5 Cs of successful Technology Transfer are Communication, Co-operation, Co-ordination, Capability/Capacity, and Commitment—not 'Chasing'."
+  },
+  {
+    "id": 51,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The use of which drug by pregnant women in 1956 led to phocomelia in newborn babies?",
+    "options": [
+      "Sulphanilamide",
+      "Penicillin",
+      "Thalidomide",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "Thalidomide caused severe limb malformations (phocomelia) in thousands of newborns, prompting the 1962 Kefauver-Harris Drug Amendments requiring proof of efficacy and safety."
+  },
+  {
+    "id": 52,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Yellow card scheme was introduced in:",
+    "options": [
+      "1966",
+      "1964",
+      "1970",
+      "1971"
+    ],
+    "answer": 1,
+    "reason": "The UK's Yellow Card Scheme for reporting suspected adverse drug reactions (ADRs) was introduced in 1964 following the thalidomide tragedy."
+  },
+  {
+    "id": 53,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The unit from where a designated product, process or method is expected to be transferred is known as:",
+    "options": [
+      "Sending unit",
+      "Receiving unit",
+      "Processing unit",
+      "None"
+    ],
+    "answer": 0,
+    "reason": "Per WHO guidelines, the Sending Unit (SU) is the involved discipline/site from which a product, process, or method is transferred."
+  },
+  {
+    "id": 54,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "Which ICH guidelines explain the process of QRM?",
+    "options": [
+      "Q9",
+      "Q10",
+      "Q2",
+      "Q1"
+    ],
+    "answer": 0,
+    "reason": "ICH Q9 addresses Quality Risk Management."
+  },
+  {
+    "id": 55,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The FDA will review and issue an approval, approvable, or non-approvable letter within 180 days of receipt of the application. This period is known as:",
+    "options": [
+      "Filing time frame",
+      "Patent time frame",
+      "Review time frame",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "The statutory 180-day period for the FDA to evaluate an NDA and issue an action letter is termed the Review Time Frame."
+  },
+  {
+    "id": 56,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "The batch which have approximately 10% of production-scale batch are known as:",
+    "options": [
+      "Pre-exhibit batch",
+      "Exhibit batch",
+      "Scale-up batch",
+      "None of the above"
+    ],
+    "answer": 1,
+    "reason": "Exhibit batches (submission/pivotal stability batches) are manufactured at a minimum of 10% of the proposed commercial production scale (or 100,000 units, whichever is greater)."
+  },
+  {
+    "id": 57,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024",
+    "question": "In which type of method for technology transfer does owner/developer of technology grant permission to another party with full rights and for even commercialization?",
+    "options": [
+      "Licensing-in",
+      "Joint venture",
+      "Licensing-out",
+      "Support contract"
+    ],
+    "answer": 2,
+    "reason": "Licensing-out occurs when the technology owner grants rights to an external party to manufacture, use, and commercialize the technology."
+  },
+  {
+    "id": 58,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2024 • also asked in 2025",
+    "question": "What does SUPAC stand for?",
+    "options": [
+      "Scale-up and post-approval changes",
+      "South-western plant authorities",
+      "Scale-up and pre-approval changes",
+      "Scale-up and post-accreditation changes"
+    ],
+    "answer": 0,
+    "reason": "SUPAC stands for Scale-Up and Post-Approval Changes."
+  },
+  {
+    "id": 59,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "DCGI is responsible for approval of:",
+    "options": [
+      "Medical devices",
+      "Clinical trials",
+      "Both (a) and (b)",
+      "None of the above"
+    ],
+    "answer": 2,
+    "reason": "The DCGI (CDSCO) is the central authority responsible for approving clinical trials, new drugs, biologics, and notified medical devices in India."
+  },
+  {
+    "id": 60,
+    "batch": 6,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Risk assessment involves following except:",
+    "options": [
+      "Risk Identification",
+      "Risk Analysis",
+      "Risk Evaluation",
+      "Risk Control"
+    ],
+    "answer": 3,
+    "reason": "Under ICH Q9, Risk Assessment comprises Risk Identification, Risk Analysis, and Risk Evaluation; Risk Control is the subsequent separate phase."
+  },
+  {
+    "id": 61,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "In which year was the Indian Patent Act amended to provide patent on products?",
+    "options": [
+      "2003",
+      "2005",
+      "2000",
+      "2004"
+    ],
+    "answer": 1,
+    "reason": "The Patents (Amendment) Act, 2005 reintroduced product patents in pharmaceuticals, food, and chemicals in India to comply with TRIPS."
+  },
+  {
+    "id": 62,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Poison act was passed in:",
+    "options": [
+      "1909",
+      "1919",
+      "1929",
+      "1939"
+    ],
+    "answer": 1,
+    "reason": "The Poisons Act was enacted in India in the year 1919 to regulate the importation, possession, and sale of poisons."
+  },
+  {
+    "id": 63,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Which of the following is not the step in technology transfer process?",
+    "options": [
+      "Research phase",
+      "Control phase",
+      "Development phase",
+      "Production phase"
+    ],
+    "answer": 1,
+    "reason": "Technology transfer progresses through the Research phase, Development phase, and Production/Commercialization phase—not a 'Control phase'."
+  },
+  {
+    "id": 64,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The headquarter of CDSCO is located at:",
+    "options": [
+      "New Delhi",
+      "Kolkata",
+      "Mumbai",
+      "Chennai"
+    ],
+    "answer": 0,
+    "reason": "CDSCO headquarters is located at FDA Bhawan, Kotla Road, New Delhi."
+  },
+  {
+    "id": 65,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "CoPP format is recommended by the:",
+    "options": [
+      "GMP",
+      "FDA",
+      "WHO",
+      "All of the above"
+    ],
+    "answer": 2,
+    "reason": "The Certificate of a Pharmaceutical Product (CoPP) format is established and recommended by the World Health Organization (WHO) Certification Scheme."
+  },
+  {
+    "id": 66,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "The main emphasis in TQM is on:",
+    "options": [
+      "Prevention of errors",
+      "Detection of errors",
+      "Correction of errors",
+      "None of the above"
+    ],
+    "answer": 0,
+    "reason": "TQM focuses on proactive error prevention through process design and employee involvement rather than post-production inspection."
+  },
+  {
+    "id": 67,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "CDSCO is led by:",
+    "options": [
+      "DCGI",
+      "DGHS",
+      "Health Minister State",
+      "Health Minister Central"
+    ],
+    "answer": 0,
+    "reason": "CDSCO is led by the Drugs Controller General of India (DCGI)."
+  },
+  {
+    "id": 68,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "Which ICH guideline describes the Pharmaceutical Quality System / Quality Management process?",
+    "options": [
+      "Q9",
+      "Q8",
+      "Q6",
+      "Q10"
+    ],
+    "answer": 3,
+    "reason": "ICH Q10 describes the Pharmaceutical Quality System across the product lifecycle. For contrast: Q9 is Quality Risk Management and Q8 is Pharmaceutical Development."
+  },
+  {
+    "id": 69,
+    "batch": 7,
+    "source": "endterm",
+    "paper": "End-Term 2025",
+    "question": "SUPAC guidelines apply to:",
+    "options": [
+      "Immediate release solid oral dosage forms (SUPAC-IR)",
+      "Modified release solid oral dosage forms (SUPAC-MR)",
+      "Non-sterile semisolid dosage forms (SUPAC-SS)",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "FDA has issued dedicated SUPAC guidance documents covering IR solids, MR solids, and non-sterile semisolids (SUPAC-SS)."
+  },
+  {
+    "id": 70,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Why are pilot plant studies critical?",
+    "options": [
+      "To skip R&D efforts",
+      "To assess full-scale production impact",
+      "To eliminate the need for product testing",
+      "To avoid documentation"
+    ],
+    "answer": 1,
+    "reason": "Pilot plant studies examine formulas and processes at intermediate scale to predict and resolve equipment, material, and operational impacts before full commercial production."
+  },
+  {
+    "id": 71,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "During scale-up, increasing the batch size of a tablet formulation may lead to issues with:",
+    "options": [
+      "Uniformity of blend",
+      "Hardness variation",
+      "Weight variation",
+      "All the above"
+    ],
+    "answer": 3,
+    "reason": "Larger batch sizes alter powder flow, blender fill volume, hopper segregation, and compression dwell time, potentially causing blend non-uniformity, weight variation, and hardness variation."
+  },
+  {
+    "id": 72,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Scaling up a filtration process for a sterile liquid often involves challenges related to:",
+    "options": [
+      "Maintaining filter integrity and flow rate at a larger scale",
+      "Finding an adequate container",
+      "Changing the colour of the liquid",
+      "Adjusting the label design"
+    ],
+    "answer": 0,
+    "reason": "Sterile filtration scale-up requires matching membrane surface area, differential pressure, flow rate, and passing bubble-point/integrity testing without filter clogging."
+  },
+  {
+    "id": 73,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "The SUPAC guidance provides recommendations for which types of changes?",
+    "options": [
+      "Changes to the composition and manufacturing process of an approved product",
+      "Changes to company logos and branding",
+      "Changes in the marketing and sales team",
+      "Changes to the office building layout"
+    ],
+    "answer": 0,
+    "reason": "SUPAC guides sponsors on post-approval changes in components/composition, site of manufacture, scale-up/scale-down, and manufacturing equipment/process."
+  },
+  {
+    "id": 74,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which of the following is not an objective of pilot plant studies?",
+    "options": [
+      "Identifying critical process parameters",
+      "Optimizing equipment size",
+      "Avoiding regulatory approval",
+      "Ensure dosage stability"
+    ],
+    "answer": 2,
+    "reason": "Pilot plant studies generate data to support—never avoid—regulatory approval while identifying CPPs, optimizing equipment, and verifying product stability."
+  },
+  {
+    "id": 75,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which parameter is critical for evaluating drying efficiency?",
+    "options": [
+      "Moisture content",
+      "Die cavity size",
+      "Capsule type",
+      "Granulation sequence"
+    ],
+    "answer": 0,
+    "reason": "Residual moisture content (Loss on Drying / Karl Fischer) directly reflects drying efficiency and prevents tablet capping, sticking, or microbial growth."
+  },
+  {
+    "id": 76,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "What best defines a platform technology in pharmaceutical development?",
+    "options": [
+      "Standardized methods and tools used across multiple drug products",
+      "A unique manufacturing process for a single drug",
+      "A sales and marketing strategy for new drug",
+      "A special clinical design exclusive to one product"
+    ],
+    "answer": 0,
+    "reason": "Platform technology uses standardized formulation bases, manufacturing processes, and analytical tools adaptable across a family of drug molecules to speed development."
+  },
+  {
+    "id": 77,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Which is a key benefit of continuous manufacturing platform approach?",
+    "options": [
+      "Improved process control and manufacturing efficiency",
+      "Increased batch-to-batch variability",
+      "Longer production cycle time",
+      "Requirement for larger fixed equipment footprint"
+    ],
+    "answer": 0,
+    "reason": "Continuous manufacturing integrates real-time PAT monitoring and steady-state operation, reducing batch variability, cycle time, and facility footprint."
+  },
+  {
+    "id": 78,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "What is a key consideration for spatial layout in a pilot plant?",
+    "options": [
+      "Maximizing decorative elements",
+      "Separating incompatible operations to prevent cross-contamination",
+      "Placing storage next to production without segregation",
+      "Arranging benches by employee preference only"
+    ],
+    "answer": 1,
+    "reason": "Proper pilot plant spatial design enforces unidirectional flow and physical segregation of incompatible operations (e.g., weighing, granulation, compression) to prevent cross-contamination."
+  },
+  {
+    "id": 79,
+    "batch": 8,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 1",
+    "question": "Why is maintaining similar specific energy or power per unit volume important during scale-up?",
+    "options": [
+      "To increase packaging speed",
+      "To reduce regulatory scrutiny",
+      "To preserve mixing, heat generation and particle breakage behaviour",
+      "To change tablet colour"
+    ],
+    "answer": 2,
+    "reason": "Keeping power per unit volume (P/V) constant ensures comparable shear stress, mixing uniformity, thermal dissipation, and droplet/particle size distribution across vessel scales."
+  },
+  {
+    "id": 80,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Out-of-specification (OOS) result means:",
+    "options": [
+      "Result within specified acceptance criteria",
+      "A non-critical typographical error on a label",
+      "Result that does not meet pre-defined specification",
+      "A delayed shipment due to logistics"
+    ],
+    "answer": 2,
+    "reason": "An OOS result is any laboratory test measurement that falls outside the acceptance criteria established in drug applications, official compendia, or internal specifications."
+  },
+  {
+    "id": 81,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which of the following guideline provides principles for Quality Risk Management?",
+    "options": [
+      "ICH Q8",
+      "ICH Q9",
+      "ICH Q10",
+      "ICH Q11"
+    ],
+    "answer": 1,
+    "reason": "ICH Q9 establishes systematic principles and tools for Quality Risk Management across the product lifecycle."
+  },
+  {
+    "id": 82,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which of the following best defines the primary role of the Sending Unit (SU) in a technology transfer process?",
+    "options": [
+      "Providing thoroughly developed product, process and supporting documentation",
+      "Validating the commercial batch without prior data",
+      "Solely auditing final market distribution",
+      "Formulating the primary financial budget for commercial launch"
+    ],
+    "answer": 0,
+    "reason": "The Sending Unit (SU) transfers the validated process knowledge, master formula, analytical methods, and complete documentation package to the Receiving Unit."
+  },
+  {
+    "id": 83,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "A Failure Mode and Effects Analysis (FMEA) is a tool primarily used for:",
+    "options": [
+      "Financial auditing in technology transfer",
+      "Identifying potential failure modes in a process and their causes/effects",
+      "Marketing and sales forecasting",
+      "Employee performance review"
+    ],
+    "answer": 1,
+    "reason": "FMEA systematically evaluates potential failure modes within a process, their causes and effects, and prioritizes them using Risk Priority Numbers (RPN = Severity × Occurrence × Detection)."
+  },
+  {
+    "id": 84,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "The Granularity of a technology transfer process refers to:",
+    "options": [
+      "The speed at which the transfer occurs",
+      "The level of detail and specificity in the information being transferred",
+      "The cost of the transfer",
+      "The size of the manufacturing facility"
+    ],
+    "answer": 1,
+    "reason": "Granularity defines the depth and specificity of technical details transferred across API, excipients, finished product, and packaging materials."
+  },
+  {
+    "id": 85,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which international standard is most commonly associated with general quality management systems?",
+    "options": [
+      "ISO 9001",
+      "ISO 14001",
+      "ISO 22000",
+      "ISO 27001"
+    ],
+    "answer": 0,
+    "reason": "ISO 9001 sets the global standard for Quality Management Systems (QMS), whereas ISO 14001 covers environmental management."
+  },
+  {
+    "id": 86,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which is an example of a quality control (QC) activity?",
+    "options": [
+      "Developing marketing policy",
+      "Conducting in-process and finished product testing",
+      "Designing equipment",
+      "Hiring new personnel"
+    ],
+    "answer": 1,
+    "reason": "Quality Control (QC) focuses on laboratory sampling, inspection, and analytical testing of raw materials, in-process samples, and finished products."
+  },
+  {
+    "id": 87,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Computer system validation in industry ensures:",
+    "options": [
+      "Spreadsheets are always faster than validated systems",
+      "Paper records can be deleted immediately",
+      "Only custom software is allowed",
+      "Computerized systems consistently fulfill intended use and maintain data integrity"
+    ],
+    "answer": 3,
+    "reason": "Computer System Validation (CSV) provides documented evidence that software/hardware performs accurately, reliably, and preserves ALCOA+ data integrity."
+  },
+  {
+    "id": 88,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "Which schedule governs the requirements for clinical trials and new drug approval in India?",
+    "options": [
+      "Schedule M",
+      "Schedule P",
+      "Schedule X",
+      "Schedule Y"
+    ],
+    "answer": 3,
+    "reason": "Schedule Y of the Drugs and Cosmetics Rules, 1945 (now superseded/complemented by New Drugs and Clinical Trials Rules, 2019) governed clinical trials and new drug approvals in India."
+  },
+  {
+    "id": 89,
+    "batch": 9,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 2",
+    "question": "State Licensing Authority comes under which act?",
+    "options": [
+      "Drugs and Cosmetics Act",
+      "Pharmacy Act",
+      "Patent Act",
+      "State Authority Act"
+    ],
+    "answer": 0,
+    "reason": "Both the Central Licensing Authority (CDSCO) and State Licensing Authorities (State FDAs) are constituted under the Drugs and Cosmetics Act, 1940 and Rules, 1945."
+  },
+  {
+    "id": 90,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which factor is a common challenge or source of variability during analytical method transfer?",
+    "options": [
+      "Differences in instruments",
+      "Reagents differences",
+      "Environmental variation",
+      "All of the above"
+    ],
+    "answer": 3,
+    "reason": "Analytical Method Transfer (AMT) can be affected by differences in instrument brand/calibration, reagent/column lots, analyst technique, and lab environment."
+  },
+  {
+    "id": 91,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "ICH guideline associated with analytical method validation is:",
+    "options": [
+      "ICH Q1",
+      "ICH Q2",
+      "ICH Q3",
+      "ICH Q4"
+    ],
+    "answer": 1,
+    "reason": "ICH Q2 (R1/R2) governs Validation of Analytical Procedures (specificity, linearity, accuracy, precision, LOD, LOQ, robustness)."
+  },
+  {
+    "id": 92,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "A pre-approved document that defines objectives, scope, responsibilities, materials, study design, and acceptance criteria for transfer is the:",
+    "options": [
+      "Transfer Report",
+      "Transfer Protocol",
+      "Master Batch Record",
+      "Change Control log"
+    ],
+    "answer": 1,
+    "reason": "The Technology Transfer Protocol is executed and approved prior to transfer activities to define scope, responsibilities, experiments, and acceptance criteria."
+  },
+  {
+    "id": 93,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "The 1938 Federal Food, Drug, and Cosmetic (FD&C) Act was enacted mainly because of which public health disaster?",
+    "options": [
+      "Thalidomide birth defects",
+      "Elixir sulfanilamide poisoning",
+      "Warped sulfa synthesis",
+      "Contaminated vaccines"
+    ],
+    "answer": 1,
+    "reason": "In 1937, over 100 people died from diethylene glycol toxicity in 'Elixir Sulfanilamide', leading directly to the 1938 US FD&C Act requiring pre-market safety proof."
+  },
+  {
+    "id": 94,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Which clinical trial phase primarily evaluates a drug's safety and tolerability in a small group of human participants?",
+    "options": [
+      "Phase I",
+      "Phase II",
+      "Phase III",
+      "Phase IV"
+    ],
+    "answer": 0,
+    "reason": "Phase I clinical trials (typically 20–80 healthy volunteers) establish human safety, tolerability, maximum tolerated dose (MTD), and pharmacokinetics."
+  },
+  {
+    "id": 95,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Module 3 of NDA dossier as per Common Technical Document (CTD) format includes:",
+    "options": [
+      "Quality (CMC documentation)",
+      "Non-clinical study report",
+      "Clinical study report",
+      "Regional administrative information"
+    ],
+    "answer": 0,
+    "reason": "In the CTD triangle: Module 1 = Regional Admin, Module 2 = Summaries, Module 3 = Quality (CMC), Module 4 = Non-clinical, Module 5 = Clinical."
+  },
+  {
+    "id": 96,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Large-scale clinical trials conducted to confirm efficacy and monitor adverse reactions are generally:",
+    "options": [
+      "Phase I",
+      "Phase II",
+      "Phase III",
+      "Phase IV"
+    ],
+    "answer": 2,
+    "reason": "Phase III pivotal trials involve hundreds to thousands of patients across multiple centers to confirm therapeutic efficacy and detect common ADRs prior to NDA submission."
+  },
+  {
+    "id": 97,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Safety pharmacology studies are part of:",
+    "options": [
+      "Clinical study",
+      "Preclinical study",
+      "Bioequivalence",
+      "Bioavailability"
+    ],
+    "answer": 1,
+    "reason": "Safety pharmacology studies (evaluating vital organ systems like cardiovascular, CNS, and respiratory functions) are conducted during preclinical/non-clinical testing."
+  },
+  {
+    "id": 98,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "The International Council for Harmonisation (ICH) CTD is organized into how many modules?",
+    "options": [
+      "Three",
+      "Four",
+      "Five",
+      "Seven"
+    ],
+    "answer": 2,
+    "reason": "The ICH Common Technical Document (CTD) is structured into 5 standardized modules (Modules 1 to 5)."
+  },
+  {
+    "id": 99,
+    "batch": 10,
+    "source": "tezpur",
+    "paper": "Tezpur Sessional 3",
+    "question": "Carcinogenicity and genotoxicity study is done for which aspects of ICH guidelines?",
+    "options": [
+      "Safety guidelines",
+      "Efficacy guidelines",
+      "QSEM guidelines",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Genotoxicity (ICH S2) and Carcinogenicity (ICH S1) belong to the ICH Safety (S) guidelines."
+  },
+  {
+    "id": 100,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "Who developed the product and can take the product into the production?",
+    "options": [
+      "QA officer",
+      "Scientist",
+      "Formulator",
+      "All of them"
+    ],
+    "answer": 2,
+    "reason": "The formulator (R&D formulation scientist) develops the dosage form and collaborates with production during pilot scale-up."
+  },
+  {
+    "id": 101,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "SUPAC-SS is meant for:",
+    "options": [
+      "Immediate release solid oral dosage forms",
+      "Modified release solid oral dosage forms",
+      "Non-sterile semisolid dosage forms",
+      "Sterile parenteral dosage forms"
+    ],
+    "answer": 2,
+    "reason": "SUPAC-SS stands for Scale-Up and Post-Approval Changes for Non-sterile Semisolid Dosage Forms (creams, gels, ointments, lotions)."
+  },
+  {
+    "id": 102,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "WHO Guidelines for technology transfer are mentioned in which WHO technical report?",
+    "options": [
+      "10th",
+      "23rd",
+      "42nd",
+      "45th"
+    ],
+    "answer": 3,
+    "reason": "WHO Guidelines on Transfer of Technology in Pharmaceutical Manufacturing were adopted in the 45th Report of the WHO Expert Committee (TRS 961, 2011, Annex 7). (TRS 961 is the 45th report.)"
+  },
+  {
+    "id": 103,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "_____ is an experimental design to test only the extremes of, for example, dosage strength.",
+    "options": [
+      "Change control",
+      "Bracketing",
+      "Corrective action",
+      "Matrixing"
+    ],
+    "answer": 1,
+    "reason": "Bracketing is a reduced stability/validation design in which only samples at the extremes of certain design factors (e.g., highest and lowest strengths) are tested."
+  },
+  {
+    "id": 104,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "What is the key difference between SU and RU in Technology Transfer?",
+    "options": [
+      "SU receives the product; RU develops it",
+      "SU transfers the validated process/documentation; RU receives, adapts, and manufactures it",
+      "Both perform only marketing",
+      "SU is always a regulatory agency"
+    ],
+    "answer": 1,
+    "reason": "The Sending Unit (SU) originates and transfers the product/process knowledge and documentation, while the Receiving Unit (RU) implements, qualifies, and manufactures it."
+  },
+  {
+    "id": 105,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "_____ signifies evaluating the consequences and likelihood of hazards in QRM.",
+    "options": [
+      "Risk Identification",
+      "Risk Assessment",
+      "Risk Control",
+      "All of the above"
+    ],
+    "answer": 1,
+    "reason": "Risk Assessment combines risk identification, analysis (likelihood & severity/consequences), and evaluation against risk criteria."
+  },
+  {
+    "id": 106,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "The most common conventional method of drying a granulation continues to be:",
+    "options": [
+      "Air dry",
+      "Hot air oven (Tray dryer)",
+      "FBD (Fluidized Bed Dryer)",
+      "Freeze drying"
+    ],
+    "answer": 1,
+    "reason": "Tray drying in a hot air oven is the traditional/conventional static drying method for wet granulations, whereas FBD is the modern rapid method."
+  },
+  {
+    "id": 107,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "The unwanted particulates in emulsion are removed by:",
+    "options": [
+      "Filtration",
+      "Size separation",
+      "Sedimentation",
+      "All of the above"
+    ],
+    "answer": 0,
+    "reason": "Coarse clarification/filtration using suitable mesh/cartridge filters removes extraneous solid particulates without breaking the dispersed emulsion globules."
+  },
+  {
+    "id": 108,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "What is the full form of HACCP?",
+    "options": [
+      "Hazard Analysis and Critical Control Points",
+      "Health Assessment and Clinical Control Protocol",
+      "Hazard Audit and Chemical Control Process",
+      "High Accuracy Critical Control Procedure"
+    ],
+    "answer": 0,
+    "reason": "HACCP stands for Hazard Analysis and Critical Control Points, a systematic preventive QRM tool recognized in ICH Q9."
+  },
+  {
+    "id": 109,
+    "batch": 11,
+    "source": "ghy",
+    "paper": "Ghy Sessional 1",
+    "question": "_____ is the detailed information concerning a specific facility, process or product submitted to the drug regulatory authority, intended for incorporation into the application for marketing authorization.",
+    "options": [
+      "DMF",
+      "Change Control",
+      "SOP",
+      "Batch Manufacturing Record"
+    ],
+    "answer": 0,
+    "reason": "A Drug Master File (DMF) is a confidential submission to regulatory authorities providing detailed information on facilities, processes, or APIs/packaging materials."
+  },
+  {
+    "id": 110,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Following team is not included in drug discovery/development team:",
+    "options": [
+      "Regulatory affairs team",
+      "Legal team",
+      "QA team",
+      "Management team"
+    ],
+    "answer": 1,
+    "reason": "Core drug discovery/development teams comprise R&D scientists, toxicologists, clinical researchers, QA, Regulatory Affairs, and Project Management—not the corporate Legal team."
+  },
+  {
+    "id": 111,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Length of study of Phase-II of clinical trial is typically:",
+    "options": [
+      "1-4 months",
+      "10 months",
+      "Several months to 2 years",
+      "Up to 6 months"
+    ],
+    "answer": 2,
+    "reason": "Phase II exploratory efficacy and dose-ranging trials in 100–300 patients typically last from several months up to 2 years."
+  },
+  {
+    "id": 112,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Carcinogenicity studies are conducted in two rodent species (mostly rats and mice) over a long-term period of:",
+    "options": [
+      "2 years",
+      "10 years",
+      "1-8 months",
+      "6 months"
+    ],
+    "answer": 0,
+    "reason": "Standard lifetime rodent carcinogenicity bioassays are conducted over 2 years (24 months) in both rats and mice."
+  },
+  {
+    "id": 113,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "What are the full forms of APCTT and BCIL?",
+    "options": [
+      "Asian and Pacific Centre for Transfer of Technology & Biotech Consortium India Limited",
+      "Association of Pharmaceutical Companies & Bureau of Clinical Investigation",
+      "Asian Pharma Council & Biological Control Institute",
+      "Applied Process Centre & Bio-Chemical Industry Ltd"
+    ],
+    "answer": 0,
+    "reason": "APCTT = Asian and Pacific Centre for Transfer of Technology; BCIL = Biotech Consortium India Limited."
+  },
+  {
+    "id": 114,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "The legal core of the transfer of technology is constituted by:",
+    "options": [
+      "Regulatory affairs team",
+      "Licensing",
+      "MOU",
+      "Both Licensing and MOU"
+    ],
+    "answer": 1,
+    "reason": "Licensing agreements form the legal core of technology transfer by defining intellectual property rights, royalties, territory, and commercialization scope."
+  },
+  {
+    "id": 115,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "TGA is a part of _____ government:",
+    "options": [
+      "US",
+      "South African",
+      "Canada",
+      "None of the above"
+    ],
+    "answer": 3,
+    "reason": "The Therapeutic Goods Administration (TGA) is the regulator of the Australian Government, so none of the listed countries is correct."
+  },
+  {
+    "id": 116,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "TBSE (Technology Bureau for Small Enterprises) is a result of the cooperative initiative of:",
+    "options": [
+      "APCTT, SIDBI and SSI",
+      "TIFAC and SIDBI",
+      "APCTT and SSI",
+      "NRDC and APCTT"
+    ],
+    "answer": 0,
+    "reason": "TBSE was established as a joint initiative of APCTT (UNESCAP), SIDBI (Small Industries Development Bank of India), and the Ministry of SSI."
+  },
+  {
+    "id": 117,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Technology Vision 2035 was released by:",
+    "options": [
+      "Shri Narendra Modi",
+      "Dr. APJ Abdul Kalam",
+      "TIFAC",
+      "NRDC"
+    ],
+    "answer": 0,
+    "reason": "Prepared by TIFAC, the Technology Vision 2035 document was officially released by Prime Minister Shri Narendra Modi at the 103rd Indian Science Congress (Jan 2016)."
+  },
+  {
+    "id": 118,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Which of the following is a core principle of Total Quality Management (TQM)?",
+    "options": [
+      "Customer-focused continuous improvement & employee involvement",
+      "Inspection-only quality control",
+      "Maximizing batch rejection",
+      "Isolating departments from communication"
+    ],
+    "answer": 0,
+    "reason": "Core TQM principles include Customer Focus, Total Employee Involvement, Process-Centered Approach, Integrated System, and Continual Improvement."
+  },
+  {
+    "id": 119,
+    "batch": 12,
+    "source": "ghy",
+    "paper": "Ghy Sessional 2",
+    "question": "Pure Food and Drug Act was established in:",
+    "options": [
+      "1947",
+      "1971",
+      "1948",
+      "1906"
+    ],
+    "answer": 3,
+    "reason": "The US Pure Food and Drug Act was enacted in 1906 to prohibit interstate commerce in misbranded and adulterated foods and drugs."
+  }
+];
+
+    const SOURCE_FILTERS = [
+  {
+    "id": "all",
+    "label": "All 119",
+    "count": 119
+  },
+  {
+    "id": "endterm",
+    "label": "End-Term (69)",
+    "count": 69
+  },
+  {
+    "id": "tezpur",
+    "label": "Tezpur Sessional 1–3 (30)",
+    "count": 30
+  },
+  {
+    "id": "ghy",
+    "label": "Ghy Sessional 1–2 (20)",
+    "count": 20
+  }
+];
+
+    const BATCH_META = [
+  {
+    "batch": 1,
+    "source": "endterm",
+    "shortName": "Batch 1",
+    "title": "Batch 1",
+    "tag": "End-Term 2021 • 10 Qs"
+  },
+  {
+    "batch": 2,
+    "source": "endterm",
+    "shortName": "Batch 2",
+    "title": "Batch 2",
+    "tag": "End-Term 2022 • 10 Qs"
+  },
+  {
+    "batch": 3,
+    "source": "endterm",
+    "shortName": "Batch 3",
+    "title": "Batch 3",
+    "tag": "End-Term 2022 – 2023 • 10 Qs"
+  },
+  {
+    "batch": 4,
+    "source": "endterm",
+    "shortName": "Batch 4",
+    "title": "Batch 4",
+    "tag": "End-Term 2023 • 10 Qs"
+  },
+  {
+    "batch": 5,
+    "source": "endterm",
+    "shortName": "Batch 5",
+    "title": "Batch 5",
+    "tag": "End-Term 2023 – 2024 • 10 Qs"
+  },
+  {
+    "batch": 6,
+    "source": "endterm",
+    "shortName": "Batch 6",
+    "title": "Batch 6",
+    "tag": "End-Term 2024 – 2025 • 10 Qs"
+  },
+  {
+    "batch": 7,
+    "source": "endterm",
+    "shortName": "Batch 7",
+    "title": "Batch 7",
+    "tag": "End-Term 2025 • 9 Qs"
+  },
+  {
+    "batch": 8,
+    "source": "tezpur",
+    "shortName": "Tezpur 1",
+    "title": "Batch 8",
+    "tag": "Tezpur Sessional 1 • 10 Qs"
+  },
+  {
+    "batch": 9,
+    "source": "tezpur",
+    "shortName": "Tezpur 2",
+    "title": "Batch 9",
+    "tag": "Tezpur Sessional 2 • 10 Qs"
+  },
+  {
+    "batch": 10,
+    "source": "tezpur",
+    "shortName": "Tezpur 3",
+    "title": "Batch 10",
+    "tag": "Tezpur Sessional 3 • 10 Qs"
+  },
+  {
+    "batch": 11,
+    "source": "ghy",
+    "shortName": "Ghy 1",
+    "title": "Batch 11",
+    "tag": "Ghy Sessional 1 • 10 Qs"
+  },
+  {
+    "batch": 12,
+    "source": "ghy",
+    "shortName": "Ghy 2",
+    "title": "Batch 12",
+    "tag": "Ghy Sessional 2 • 10 Qs"
+  }
+];
+
+    const STORAGE_KEY = "bp702t_ip2_mcq_state_v1";
+
+    // Application State
+    let state = {
+      currentBatch: 1,
+      sourceFilter: "all",   // 'all' | 'endterm' | 'tezpur' | 'ghy'
+      answers: {},           // { [questionId]: selectedOptionIndex }
+      submittedBatches: {},  // { [batchNum]: true }
+      instantMode: false,    // false = Reveal reasons at end of batch; true = Reveal immediately on click
+      filter: "all",         // 'all' | 'wrong'
+      view: "practice",      // 'practice' | 'missed' | 'revise'
+      cleared: {},           // { [questionId]: true } once answered right in a revision round
+      revision: null         // active revision round
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, filter: "all", view: "practice" };
+          if (state.currentBatch < 1 || state.currentBatch > 15) {
+            state.currentBatch = 1;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load saved progress:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save progress:", e);
+      }
+    }
+
+    // Helpers
+    function getBatchQuestions(batchNum) {
+      return MCQ_DATA.filter(q => q.batch === batchNum);
+    }
+
+    function getBatchScore(batchNum) {
+      const qs = getBatchQuestions(batchNum);
+      let correct = 0;
+      qs.forEach(q => {
+        if (state.answers[q.id] === q.answer) correct++;
+      });
+      return correct;
+    }
+
+    function getVisibleBatches() {
+      if (state.sourceFilter === "all") return BATCH_META;
+      return BATCH_META.filter(m => m.source === state.sourceFilter);
+    }
+
+    // Actions
+    function setSourceFilter(sourceId) {
+      state.view = "practice";
+      state.sourceFilter = sourceId;
+      state.filter = "all";
+      const visible = getVisibleBatches();
+      if (!visible.some(m => m.batch === state.currentBatch) && visible.length > 0) {
+        state.currentBatch = visible[0].batch;
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function selectBatch(batchNum) {
+      state.view = "practice";
+      state.currentBatch = batchNum;
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function toggleFeedbackMode() {
+      state.instantMode = !state.instantMode;
+      saveState();
+      render();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      const q = MCQ_DATA.find(item => item.id === questionId);
+      if (!q) return;
+
+      const isBatchSubmitted = !!state.submittedBatches[q.batch];
+      if (isBatchSubmitted) return;
+      if (state.instantMode && state.answers[questionId] !== undefined) return;
+
+      state.answers[questionId] = optionIndex;
+
+      // Check if all 10 questions in this batch have now been answered
+      const batchQs = getBatchQuestions(q.batch);
+      const allAnswered = batchQs.every(item => state.answers[item.id] !== undefined);
+
+      if (allAnswered) {
+        state.submittedBatches[q.batch] = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          const summaryEl = document.getElementById("batchSummarySection");
+          if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+        }, 120);
+        return;
+      }
+
+      saveState();
+      render();
+    }
+
+    function submitCurrentBatch() {
+      state.submittedBatches[state.currentBatch] = true;
+      saveState();
+      render();
+      setTimeout(() => {
+        const summaryEl = document.getElementById("batchSummarySection");
+        if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+      }, 100);
+    }
+
+    function resetCurrentBatch() {
+      const batchQs = getBatchQuestions(state.currentBatch);
+      batchQs.forEach(q => {
+        delete state.answers[q.id];
+      });
+      delete state.submittedBatches[state.currentBatch];
+      batchQs.forEach(q => { delete state.cleared[q.id]; });
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.submittedBatches = {};
+      state.cleared = {};
+      state.revision = null;
+      state.filter = "all";
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function goToNextBatch() {
+      const visible = getVisibleBatches();
+      const idx = visible.findIndex(m => m.batch === state.currentBatch);
+      if (idx !== -1 && idx + 1 < visible.length) {
+        selectBatch(visible[idx + 1].batch);
+      } else if (visible.length > 0) {
+        selectBatch(visible[0].batch);
+      }
+    }
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      render();
+    }
+
+    // Rendering
+    function render() {
+      const activeElement = document.activeElement;
+      const activeAction = activeElement.getAttribute("onclick");
+      const questionHeading = activeElement.closest(".quiz-question")?.querySelector("h3").id;
+      renderHeaderControls();
+      renderSourceFilterBar();
+      renderBatchNav();
+      const missedMode = state.view === "missed";
+      const reviseMode = state.view === "revise";
+      document.getElementById("practiceView").classList.toggle("hidden", missedMode || reviseMode);
+      document.getElementById("missedView").classList.toggle("hidden", !missedMode);
+      document.getElementById("reviseView").classList.toggle("hidden", !reviseMode);
+      if (reviseMode) renderRevise();
+      else if (missedMode) renderMissedView();
+      else { renderBatchBody(); renderRoundBanner(); }
+      if (activeAction && (!activeElement.isConnected || !activeElement.getClientRects().length)) {
+        const replacement = [...document.querySelectorAll("button[onclick]")].find(button => button.getAttribute("onclick") === activeAction && !button.disabled && button.getClientRects().length);
+        if (replacement) replacement.focus({ preventScroll: true });
+        else if (questionHeading) document.getElementById(questionHeading)?.focus({ preventScroll: true });
+      }
+    }
+
+    // ---- Missed-question review (across all graded batches) ----
+    function getMissed() {
+      return MCQ_DATA.filter(q => state.submittedBatches[q.batch] && state.answers[q.id] !== q.answer && !state.cleared[q.id]);
+    }
+    function openMissed() {
+      state.view = "missed";
+      render();
+      const heading = document.querySelector("#missedView h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    function closeMissed() {
+      state.view = "practice";
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+    let resetArmed = false, resetTimer = null;
+    function confirmResetAll() {
+      const btn = document.getElementById("resetAllBtn");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Click again to confirm: this erases all progress";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "Clear All Saved Progress"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "Clear All Saved Progress";
+      resetAllProgress();
+    }
+    function renderMissedView() {
+      const missed = getMissed();
+      const L = ["a", "b", "c", "d"];
+      const groups = [["endterm", "End-Term"], ["tezpur", "Tezpur Sessionals"], ["ghy", "Ghy Sessionals"]];
+      const stats = groups.map(([id, label]) => {
+        const qs = MCQ_DATA.filter(q => q.source === id && state.submittedBatches[q.batch]);
+        const ok = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = qs.length ? Math.round(ok / qs.length * 100) + "%" : "–";
+        return `<div class="bg-white border border-zinc-200 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-mono">${label}</div>
+          <div class="text-lg font-semibold text-zinc-900 mt-0.5">${pct}</div>
+          <div class="text-xs text-zinc-500">${ok}/${qs.length} correct in graded batches</div></div>`;
+      }).join("");
+      const list = missed.length === 0
+        ? `<div class="bg-white border border-zinc-200 rounded-xl p-8 text-center text-sm text-zinc-600">Nothing missed yet. Finish a batch and any wrong answers will collect here for revision.</div>`
+        : missed.map(q => {
+            const mine = state.answers[q.id];
+            return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[10px] text-zinc-400">${q.paper} • Batch ${q.batch}</span>
+                <button onclick="selectBatch(${q.batch})" class="text-xs text-zinc-500 hover:text-zinc-900 underline underline-offset-2">Retry this batch</button>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+              <p class="text-xs text-emerald-700 font-medium mt-2.5">✓ (${L[q.answer]}) ${q.options[q.answer]}</p>
+              ${mine !== undefined ? `<p class="text-xs text-rose-600 mt-1">✕ You chose (${L[mine]}) ${q.options[mine]}</p>` : ""}
+              <div class="mt-3 bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div>
+            </article>`;
+          }).join("");
+      document.getElementById("missedView").innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div>
+            <h2 class="text-lg font-semibold text-zinc-900">Review missed (${missed.length})</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Every wrong answer from your graded batches, in one place.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${missed.length ? `<button onclick="startRevision('all')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 text-white transition">Revise these (${missed.length})</button>` : ""}
+            <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">← Back</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">${stats}</div>
+        <div class="space-y-4">${list}</div>`;
+    }
+
+    // ---- Revision rounds: missed questions come back until answered correctly ----
+    function scopeBatches(scope) {
+      return BATCH_META.filter(m => scope === "all" || m.source === scope).map(m => m.batch);
+    }
+    function scopeMissed(scope) {
+      const b = scopeBatches(scope);
+      return getMissed().filter(q => b.includes(q.batch));
+    }
+    function sectionDone(scope) {
+      return scopeBatches(scope).every(b => state.submittedBatches[b]);
+    }
+    function scopeLabel(scope) {
+      const f = SOURCE_FILTERS.find(s => s.id === scope);
+      return f ? f.label : "All";
+    }
+    function shuffleArr(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function startRevision(scope) {
+      const qs = scopeMissed(scope);
+      if (!qs.length) return;
+      const prev = state.revision;
+      state.revision = {
+        scope, round: prev && prev.scope === scope ? prev.round + 1 : 1,
+        queue: shuffleArr(qs.map(q => q.id)), answers: {}, page: 0, done: false
+      };
+      state.view = "revise";
+      saveState(); render();
+      focusRevision();
+    }
+    function resumeRevision() {
+      state.view = "revise";
+      render();
+      focusRevision();
+    }
+    function answerRevision(id, idx) {
+      const r = state.revision;
+      if (!r || r.answers[id] !== undefined) return;
+      const q = MCQ_DATA.find(x => x.id === id);
+      r.answers[id] = idx;
+      if (idx === q.answer) state.cleared[id] = true;
+      saveState(); render();
+    }
+    function nextRevPage() {
+      state.revision.page++;
+      saveState(); render();
+      focusRevision();
+    }
+    function finishRound() {
+      state.revision.done = true;
+      saveState(); render();
+      focusRevision();
+    }
+    function focusRevision() {
+      const heading = document.querySelector("#reviseView h2");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+    function renderRoundBanner() {
+      const el = document.getElementById("roundBanner");
+      const scope = state.sourceFilter;
+      const box = "bg-white border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      const btn = "shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium transition";
+      if (state.revision && !state.revision.done) {
+        el.innerHTML = `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Revision round ${state.revision.round} in progress</p><p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(state.revision.scope)} • pick up where you left off.</p></div><button onclick="resumeRevision()" class="${btn}">Resume round</button></div>`;
+      } else if (sectionDone(scope)) {
+        const n = scopeMissed(scope).length;
+        el.innerHTML = n
+          ? `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}</p><p class="text-xs text-zinc-500 mt-0.5">${n} question${n === 1 ? "" : "s"} to revise. They reappear in rounds until you get each one right.</p></div><button onclick="startRevision('${scope}')" class="${btn}">Start revision round (${n})</button></div>`
+          : `<div class="${box}"><p class="text-sm text-zinc-700"><span class="font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}.</span> Nothing left to revise.</p></div>`;
+      } else {
+        el.innerHTML = "";
+      }
+    }
+    function renderRevise() {
+      const r = state.revision;
+      const el = document.getElementById("reviseView");
+      if (!r) { state.view = "practice"; render(); return; }
+      const L = ["a", "b", "c", "d"], PAGE = 10;
+      const total = r.queue.length;
+      const answered = r.queue.filter(id => r.answers[id] !== undefined).length;
+      const head = `<div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div><h2 class="text-lg font-semibold text-zinc-900">Revision round ${r.round}</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(r.scope)} • ${answered} of ${total} answered</p></div>
+          <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">Leave round</button></div>
+        <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden mb-5"><div class="h-full bg-slate-800 transition-all" style="width:${total ? answered / total * 100 : 0}%"></div></div>`;
+      if (r.done) {
+        const ok = r.queue.filter(id => r.answers[id] === MCQ_DATA.find(q => q.id === id).answer).length;
+        const left = scopeMissed(r.scope).length;
+        el.innerHTML = head + `<div class="bg-white border border-zinc-200 rounded-xl p-6 text-center">
+          <h3 class="text-xl font-semibold text-zinc-900">${ok} / ${total} cleared this round</h3>
+          <p class="text-sm text-zinc-600 mt-1.5">${left ? `${left} still to master. Those come back in the next round.` : "Everything in this section is now cleared. Well done."}</p>
+          <div class="flex items-center justify-center gap-2 mt-5">
+            ${left ? `<button onclick="startRevision('${r.scope}')" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium">Another round (${left})</button>` : ""}
+            <button onclick="closeMissed()" class="px-4 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700">Back to practice</button>
+          </div></div>`;
+        return;
+      }
+      const ids = r.queue.slice(r.page * PAGE, r.page * PAGE + PAGE);
+      const cards = ids.map((id, i) => {
+        const q = MCQ_DATA.find(x => x.id === id);
+        const mine = r.answers[id];
+        const shown = mine !== undefined;
+        const opts = q.options.map((t, oi) => {
+          let cls = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800", lcls = "bg-zinc-100 text-zinc-600 border-zinc-200", tag = "";
+          if (shown) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium"; lcls = "bg-emerald-600 text-white border-emerald-600"; tag = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`; }
+            else if (oi === mine) { cls = "border-rose-400 bg-rose-50/70 text-rose-950"; lcls = "bg-rose-600 text-white border-rose-600"; tag = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`; }
+            else { cls = "border-zinc-100 bg-zinc-50/40 text-zinc-400"; lcls = "bg-zinc-100 text-zinc-400 border-zinc-200"; }
+          }
+          return `<button type="button" ${shown ? "disabled" : ""} onclick="answerRevision(${id}, ${oi})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${cls} disabled:cursor-default"><span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${lcls}">${L[oi]}</span><span class="leading-snug">${t}</span>${tag}</button>`;
+        }).join("");
+        const why = shown ? `<div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in"><div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div></div>` : "";
+        return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5"><div class="flex items-baseline gap-2 mb-3"><span class="font-mono text-xs font-medium text-zinc-400">Q${r.page * PAGE + i + 1}.</span><h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3></div><div class="space-y-2">${opts}</div>${why}</article>`;
+      }).join("");
+      const pageDone = ids.every(id => r.answers[id] !== undefined);
+      const lastPage = (r.page + 1) * PAGE >= total;
+      const nav = pageDone
+        ? `<div class="flex justify-end mt-6"><button onclick="${lastPage ? "finishRound()" : "nextRevPage()"}" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium">${lastPage ? "See round result" : "Next 10 →"}</button></div>`
+        : "";
+      el.innerHTML = head + `<div class="space-y-4">${cards}</div>` + nav;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (state.view === "missed" || state.view === "revise") { if (k === "escape") closeMissed(); return; }
+      if (!document.getElementById("shortcuts").checked) return;
+      if (state.submittedBatches[state.currentBatch]) { if (k === "n") goToNextBatch(); return; }
+      if (k.length !== 1) return;
+      const idx = "abcd1234".indexOf(k);
+      if (idx < 0) return;
+      const q = getBatchQuestions(state.currentBatch).find(x => state.answers[x.id] === undefined);
+      if (q && idx % 4 < q.options.length) selectOption(q.id, idx % 4);
+    });
+
+    function renderHeaderControls() {
+      const attempted = MCQ_DATA.filter(question => state.answers[question.id] !== undefined).length;
+      const evaluated = MCQ_DATA.filter(question => state.answers[question.id] !== undefined && (state.instantMode || state.submittedBatches[question.batch]));
+      const evaluatedCorrect = evaluated.filter(question => state.answers[question.id] === question.answer).length;
+      document.getElementById("overallAttempted").textContent = `${attempted} / ${MCQ_DATA.length}`;
+      document.getElementById("overallScore").textContent = evaluated.length ? `${evaluatedCorrect} / ${evaluated.length}` : "—";
+      document.getElementById("overallAccuracy").textContent = evaluated.length ? `${Math.round(evaluatedCorrect / evaluated.length * 100)}%` : "—";
+      document.getElementById("modeToggleBtn").setAttribute("aria-pressed", state.instantMode);
+      document.getElementById("modeLabel").textContent = state.instantMode ? "Reasons immediately" : "Reasons after batch";
+    }
+
+    function renderSourceFilterBar() {
+      const bar = document.getElementById("sourceFilterBar");
+      bar.innerHTML = SOURCE_FILTERS.map(sf => {
+        const isActive = state.sourceFilter === sf.id;
+        const cls = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium"
+          : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100 hover:text-zinc-900";
+        return `
+          <button
+            onclick="setSourceFilter('${sf.id}')"
+            aria-pressed="${isActive}"
+            class="shrink-0 px-2.5 py-1 rounded-md border text-xs transition ${cls}"
+          >
+            ${sf.label}
+          </button>
+        `;
+      }).join("") + `
+          <button onclick="openMissed()" class="shrink-0 ml-auto px-2.5 py-1 rounded-md border text-xs transition ${state.view === 'missed' ? 'bg-rose-50 text-rose-700 border-rose-300 font-medium' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'}">
+            Review missed (${getMissed().length})
+          </button>`;
+    }
+
+    function renderBatchNav() {
+      const nav = document.getElementById("batchNav");
+      const visibleBatches = getVisibleBatches();
+      document.getElementById("selected-set").textContent = BATCH_META.find(meta => meta.batch === state.currentBatch)?.shortName || "";
+
+      nav.innerHTML = visibleBatches.map(meta => {
+        const isActive = state.currentBatch === meta.batch;
+        const isSubmitted = !!state.submittedBatches[meta.batch];
+        const batchQs = getBatchQuestions(meta.batch);
+        const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+        const score = getBatchScore(meta.batch);
+
+        let badgeHtml = "";
+        if (isSubmitted) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${score}/${batchQs.length}</span>`;
+        } else if (answeredCount > 0) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-200' : 'bg-zinc-200/80 text-zinc-600'}">${answeredCount}/${batchQs.length}</span>`;
+        }
+
+        const btnClass = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium shadow-xs"
+          : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900";
+
+        return `
+          <button
+            onclick="selectBatch(${meta.batch})"
+            aria-pressed="${isActive && state.view === 'practice'}"
+            class="shrink-0 px-3 py-1.5 rounded-lg border text-xs transition flex items-center ${btnClass}"
+          >
+            <span>${meta.shortName}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBatchBody() {
+      const meta = BATCH_META.find(m => m.batch === state.currentBatch) || BATCH_META[0];
+      const batchQs = getBatchQuestions(state.currentBatch);
+      const totalQuestions = batchQs.length;
+      const isSubmitted = !!state.submittedBatches[state.currentBatch];
+      const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+      const score = getBatchScore(state.currentBatch);
+
+      // Update Subheader
+      document.getElementById("batchTitle").textContent = meta.title;
+      document.getElementById("batchPaperTag").textContent = meta.tag;
+
+      const instructionEl = document.getElementById("batchInstruction");
+      if (isSubmitted) {
+        instructionEl.textContent = "Batch completed. Review the correct answers and explanations below.";
+      } else if (state.instantMode) {
+        instructionEl.textContent = "Instant mode active: Click any option to immediately see the answer and reason.";
+      } else {
+        instructionEl.textContent = "Choose an answer for each question. Explanations appear after you finish or submit the batch.";
+      }
+
+      // Filter buttons visibility
+      const filterGroup = document.getElementById("filterGroup");
+      if (isSubmitted) {
+        filterGroup.classList.remove("hidden");
+        filterGroup.classList.add("flex");
+        const missedCount = totalQuestions - score;
+        document.getElementById("filterAllBtn").textContent = `All (${totalQuestions})`;
+        document.getElementById("filterWrongBtn").textContent = `Missed (${missedCount})`;
+        document.getElementById("filterAllBtn").setAttribute("aria-pressed", state.filter === "all");
+        document.getElementById("filterWrongBtn").setAttribute("aria-pressed", state.filter === "wrong");
+
+        document.getElementById("filterAllBtn").className = state.filter === "all"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+
+        document.getElementById("filterWrongBtn").className = state.filter === "wrong"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+      } else {
+        filterGroup.classList.add("hidden");
+        filterGroup.classList.remove("flex");
+      }
+
+      // Progress Bar
+      document.getElementById("progressText").textContent = `${answeredCount} of ${totalQuestions} answered`;
+      const progressBar = document.getElementById("progressBar");
+      progressBar.max = totalQuestions;
+      progressBar.value = answeredCount;
+      document.getElementById("batchStatusText").textContent = isSubmitted
+        ? `Scored ${score}/${totalQuestions}`
+        : `${totalQuestions - answeredCount} remaining`;
+
+      // Render Questions
+      const container = document.getElementById("questionsContainer");
+      const visibleQs = batchQs.filter(q => {
+        if (!isSubmitted || state.filter === "all") return true;
+        return state.answers[q.id] !== q.answer;
+      });
+      document.getElementById("questionNav").innerHTML = visibleQs.map(q => {
+        const number = batchQs.indexOf(q) + 1;
+        const answered = state.answers[q.id] !== undefined;
+        return `<button type="button" class="question-jump button" data-answered="${answered}" aria-label="Question ${number}, ${answered ? 'answered' : 'unanswered'}" onclick="document.getElementById('question-title-${q.id}').focus()">${number}${answered ? '<span aria-hidden="true"> ✓</span>' : ''}</button>`;
+      }).join("");
+
+      if (visibleQs.length === 0 && isSubmitted && state.filter === "wrong") {
+        container.innerHTML = `
+          <div class="bg-white border border-zinc-200 rounded-xl p-8 text-center">
+            <p class="text-sm font-medium text-zinc-900">Perfect score! No missed questions in this batch.</p>
+            <button onclick="setFilter('all')" class="mt-2 text-xs text-zinc-500 underline">Show all ${totalQuestions} questions</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = visibleQs.map((q) => {
+          const userChoice = state.answers[q.id];
+          const isAnswered = userChoice !== undefined;
+          const revealThisQuestion = isSubmitted || (state.instantMode && isAnswered);
+          const isCorrect = userChoice === q.answer;
+
+          const batchIndex = batchQs.findIndex(item => item.id === q.id) + 1;
+
+          let statusBadge = "";
+          if (revealThisQuestion) {
+            if (!isAnswered) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">Unanswered</span>`;
+            } else if (isCorrect) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Correct</span>`;
+            } else {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Incorrect</span>`;
+            }
+          } else if (isAnswered) {
+            statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700">Selected</span>`;
+          }
+
+          const optionLetters = ["a", "b", "c", "d"];
+          const optionsHtml = q.options.map((optText, optIdx) => {
+            const isSelected = userChoice === optIdx;
+            const isRightOption = q.answer === optIdx;
+
+            let wrapperClass = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800";
+            let letterClass = "bg-zinc-100 text-zinc-600 border-zinc-200";
+            let rightIcon = "";
+
+            if (!revealThisQuestion) {
+              if (isSelected) {
+                wrapperClass = "border-slate-800 bg-slate-100/80 text-slate-950 font-medium";
+                letterClass = "bg-slate-800 text-white border-slate-800";
+              }
+            } else {
+              if (isRightOption) {
+                wrapperClass = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium";
+                letterClass = "bg-emerald-600 text-white border-emerald-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`;
+              } else if (isSelected && !isRightOption) {
+                wrapperClass = "border-rose-400 bg-rose-50/70 text-rose-950";
+                letterClass = "bg-rose-600 text-white border-rose-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`;
+              } else {
+                wrapperClass = "border-zinc-100 bg-zinc-50/40 text-zinc-400";
+                letterClass = "bg-zinc-100 text-zinc-400 border-zinc-200";
+              }
+            }
+
+            const disabledAttr = (isSubmitted || (state.instantMode && isAnswered)) ? "disabled" : "";
+
+            return `
+              <button
+                type="button"
+                aria-pressed="${isSelected}"
+                ${disabledAttr}
+                onclick="selectOption(${q.id}, ${optIdx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${wrapperClass} disabled:cursor-default"
+              >
+                <span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${letterClass}">
+                  ${optionLetters[optIdx]}
+                </span>
+                <span class="leading-snug">${optText}</span>
+                ${rightIcon}
+              </button>
+            `;
+          }).join("");
+
+          const reasonHtml = revealThisQuestion ? `
+            <div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in">
+              <div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700">
+                <span class="font-semibold text-zinc-900">Reason: </span>${q.reason}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <article class="quiz-question bg-white border border-zinc-200 rounded-xl p-4 sm:p-5 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-medium text-zinc-400">Q${batchIndex}.</span>
+                  <h3 id="question-title-${q.id}" tabindex="-1" class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+                </div>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  <span class="hidden sm:inline font-mono text-[10px] text-zinc-400">${q.paper}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+
+              ${reasonHtml}
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bottom Submit Bar vs End-of-Batch Summary Section
+      const submitSection = document.getElementById("submitSection");
+      const summarySection = document.getElementById("batchSummarySection");
+
+      if (!isSubmitted) {
+        submitSection.classList.remove("hidden");
+        summarySection.classList.add("hidden");
+
+        const submitBtn = document.getElementById("submitBatchBtn");
+        const hintEl = document.getElementById("unansweredHint");
+
+        if (answeredCount === 0) {
+          submitBtn.disabled = true;
+          hintEl.textContent = "Choose at least one answer to submit, or answer every question to finish automatically.";
+        } else {
+          submitBtn.disabled = false;
+          hintEl.textContent = `${answeredCount}/${totalQuestions} answered. You can submit now or keep going.`;
+        }
+      } else {
+        submitSection.classList.add("hidden");
+        summarySection.classList.remove("hidden");
+
+        const pct = Math.round((score / totalQuestions) * 100);
+        document.getElementById("summaryHeadline").textContent = `${meta.shortName} score: ${score} / ${totalQuestions} (${pct}%)`;
+        document.getElementById("summarySubtext").textContent =
+          score === totalQuestions
+            ? "Excellent work! You answered every question in this batch accurately."
+            : `You got ${score} right and missed ${totalQuestions - score}. Review the explanations below.`;
+
+        const visible = getVisibleBatches();
+        const currIdx = visible.findIndex(m => m.batch === state.currentBatch);
+        const nextMeta = (currIdx !== -1 && currIdx + 1 < visible.length) ? visible[currIdx + 1] : visible[0];
+        document.getElementById("nextBatchBtn").textContent = nextMeta ? `Start ${nextMeta.shortName} →` : `Next Batch →`;
+
+        const optionLetters = ["a", "b", "c", "d"];
+        const listEl = document.getElementById("consolidatedReasonsList");
+        listEl.innerHTML = batchQs.map((q, i) => {
+          const userChoice = state.answers[q.id];
+          const isCorrect = userChoice === q.answer;
+          const correctLetter = optionLetters[q.answer];
+          const correctText = q.options[q.answer];
+
+          const statusIndicator = isCorrect
+            ? `<span class="text-emerald-600 font-semibold">✓</span>`
+            : `<span class="text-rose-600 font-semibold">✕</span>`;
+
+          return `
+            <div class="py-3.5 first:pt-1 last:pb-1">
+              <div class="flex items-start gap-2 text-xs sm:text-sm">
+                <span class="font-mono text-zinc-400 shrink-0">Q${i + 1}.</span>
+                <div class="flex-1">
+                  <p class="font-medium text-zinc-900">${statusIndicator} ${q.question}</p>
+                  <p class="text-xs text-emerald-700 font-medium mt-1">
+                    Correct: (${correctLetter}) ${correctText}
+                    ${!isCorrect && userChoice !== undefined ? `<span class="text-rose-600 font-normal ml-2">(You selected: (${optionLetters[userChoice]}))</span>` : ""}
+                  </p>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${q.reason}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // Initialize
+    if (matchMedia("(max-width: 570px)").matches) {
+      document.getElementById("sets-panel").open = false;
+      document.getElementById("stats-panel").open = false;
+    }
+    loadState();
+    render();
+  </script>
+</body>
+</html>

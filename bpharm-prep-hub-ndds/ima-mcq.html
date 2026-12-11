@@ -1,0 +1,3184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>BP 701 T — Instrumental Methods of Analysis MCQ Practice (150 Questions)</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mcq-utilities.css">
+  <link rel="stylesheet" href="assets/mcq.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a class="skip-link" href="#study-main">Skip to practice</a>
+
+  <header class="site-header">
+    <div class="study-shell study-heading">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./#subjects">All subjects</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><a href="./#ima">Instrumental Methods of Analysis</a><svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span aria-current="page">MCQ practice</span></nav>
+        <p class="eyebrow">BP 701 T / EXAM PRACTICE</p>
+        <h1>MCQ practice</h1>
+        <p class="study-intro">Instrumental Methods of Analysis · 150 questions from End-Term and Sessional papers</p>
+      </div>
+      <a class="button study-button" href="./#ima">Study options <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main class="study-shell quiz-layout flex-1" id="study-main">
+    <aside class="quiz-sidebar" aria-label="Practice settings">
+    <details class="quiz-toolbox" id="sets-panel" open>
+      <summary>Question sets <span id="selected-set"></span></summary>
+      <p class="tool-label">Filter by paper</p>
+      <div class="quiz-chips" id="sourceFilterBar"></div>
+      <p class="tool-label">Choose a batch</p>
+      <div class="quiz-batches" id="batchNav"></div>
+    </details>
+    <details class="quiz-toolbox" id="stats-panel" open>
+      <summary>Progress &amp; settings</summary>
+      <dl class="quiz-stats"><div><dt>Attempted</dt><dd id="overallAttempted">0 / 150</dd></div><div><dt>Graded correct</dt><dd id="overallScore">—</dd></div><div><dt>Graded accuracy</dt><dd id="overallAccuracy">—</dd></div></dl>
+      <button type="button" class="button study-button mode-toggle" id="modeToggleBtn" onclick="toggleFeedbackMode()" aria-label="Show reasons immediately" aria-pressed="false"><span id="modeDot" class="mode-dot"></span><span id="modeLabel">Reasons after batch</span></button>
+      <label class="hotkey-toggle"><input type="checkbox" id="shortcuts" checked> Enable keyboard shortcuts</label>
+    </details>
+    </aside>
+
+    <div class="quiz-content">
+    <div id="practiceView">
+    <div id="roundBanner" class="mb-5"></div>
+
+    <!-- Active Batch Subheader -->
+    <div class="batch-header flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-zinc-200">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="batchTitle" tabindex="-1" class="text-lg font-semibold text-zinc-900">Batch 1</h2>
+          <span id="batchPaperTag" class="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">End-Term 2021 • 10 Qs</span>
+        </div>
+        <p id="batchInstruction" class="text-xs text-zinc-500 mt-1">
+          Click an option for each question. Reasons unlock automatically once all 10 are answered.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Filter Pills (Shown after batch submission) -->
+        <div id="filterGroup" class="hidden items-center bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-xs">
+          <button onclick="setFilter('all')" id="filterAllBtn" class="px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs">All (10)</button>
+          <button onclick="setFilter('wrong')" id="filterWrongBtn" class="px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900">Missed</button>
+        </div>
+
+        <button
+          onclick="resetCurrentBatch()"
+          class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-600 hover:text-zinc-900 transition"
+        >
+          Reset Batch
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="batch-progress mb-6">
+      <div class="flex justify-between text-xs text-zinc-500 mb-1.5">
+        <span id="progressText" role="status">0 of 10 answered</span>
+        <span id="batchStatusText" class="font-medium text-zinc-700">10 remaining</span>
+      </div>
+      <progress id="progressBar" value="0" max="10" aria-label="Batch questions answered"></progress>
+      <nav class="question-nav" id="questionNav" aria-label="Jump to question"></nav>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Bottom Submit Bar (Before Grading) -->
+    <div id="submitSection" class="mt-8 pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="unansweredHint" class="text-xs text-zinc-500">
+        Answer all 10 questions to automatically view your score and explanations.
+      </p>
+      <button
+        id="submitBatchBtn"
+        onclick="submitCurrentBatch()"
+        class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Submit Batch & View Reasons
+      </button>
+    </div>
+
+    <!-- Consolidated End-of-Batch Summary & Explanations -->
+    <section id="batchSummarySection" class="hidden mt-8 fade-in">
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-400">Batch Graded</span>
+            <h3 id="summaryHeadline" tabindex="-1" class="text-xl font-semibold text-zinc-900 mt-0.5"></h3>
+            <p id="summarySubtext" class="text-xs text-zinc-500 mt-1">Review the concise reasoning for every question below.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="resetCurrentBatch()"
+              class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-700 transition"
+            >
+              Retry Batch
+            </button>
+            <button
+              id="nextBatchBtn"
+              onclick="goToNextBatch()"
+              class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition"
+            >
+              Next Batch →
+            </button>
+          </div>
+        </div>
+
+        <!-- Consolidated Reason List -->
+        <div class="mt-5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Batch Answer Key & Explanations</h4>
+          <div id="consolidatedReasonsList" class="divide-y divide-zinc-100">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div id="missedView" class="hidden fade-in"></div>
+    <div id="reviseView" class="hidden fade-in"></div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 bg-white mt-12">
+    <div class="study-shell py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <span>BP 701 T • 150 MCQs • Keys: <kbd>A</kbd>–<kbd>D</kbd> answer next question, <kbd>N</kbd> next batch, <kbd>Esc</kbd> close review</span>
+      <button id="resetAllBtn" onclick="confirmResetAll()" class="button study-button">
+        Clear All Saved Progress
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /** BP 701 T Instrumental Methods of Analysis: 150 MCQs. */
+    const MCQ_DATA = [
+      // ==================== BATCH 1: Nov 2023 End-Term (Q1–Q10) ====================
+      {
+        id: 1,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "All of the following are the components of FTIR, except:",
+        options: [
+          "Fixed mirror",
+          "Moving mirror",
+          "Grating",
+          "Beam splitter"
+        ],
+        answer: 2,
+        reason: "FTIR uses a Michelson interferometer (comprising a fixed mirror, moving mirror, and beam splitter) rather than a dispersive diffraction grating."
+      },
+      {
+        id: 2,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Which of the following analytical techniques is also known as colour writing?",
+        options: [
+          "NMR",
+          "Mass spectroscopy",
+          "Chromatography",
+          "All of these"
+        ],
+        answer: 2,
+        reason: "Coined by Mikhail Tswett from the Greek words 'chroma' (color) and 'graphein' (to write), chromatography literally translates to 'color writing'."
+      },
+      {
+        id: 3,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Which of the following is the disadvantage of hydrogen, when used as carrier gas in gas chromatography?",
+        options: [
+          "Dangerous to use",
+          "Reduced sensitivity",
+          "High density",
+          "Expensive"
+        ],
+        answer: 0,
+        reason: "Although hydrogen offers fast analysis and low viscosity, it is highly flammable and creates an explosion hazard if leaks occur inside a heated GC oven."
+      },
+      {
+        id: 4,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Which of the following is not a limitation of Beer Lambert's law, which gives the relation between absorption, thickness, and concentration?",
+        options: [
+          "Radiation must have higher bandwidth",
+          "Concentration must be lower",
+          "Radiation source must be monochromatic",
+          "Doesn't consider factors other than thickness & concentration that affect absorbance"
+        ],
+        answer: 0,
+        reason: "Beer–Lambert's law requires strictly monochromatic radiation (narrow bandwidth); higher polychromatic bandwidth causes negative deviation from linearity."
+      },
+      {
+        id: 5,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Which sentence is true about Nephelometry?",
+        options: [
+          "Intensity of the light and concentration graph is linear",
+          "It is not used in analysis of the colloidal systems",
+          "Wavelength is more important",
+          "It is less sensitive"
+        ],
+        answer: 0,
+        reason: "In dilute suspensions, the intensity of scattered light measured at 90° in nephelometry varies linearly with the concentration of suspended particles."
+      },
+      {
+        id: 6,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Which of the following is the most preferred buffer condition for agarose gel electrophoresis?",
+        options: [
+          "Buffer of pH 4",
+          "Buffer of pH 5",
+          "Buffer of pH 7",
+          "Buffer of pH 9"
+        ],
+        answer: 3,
+        reason: "Alkaline buffers (around pH 8.0–9.0, such as TAE or TBE) ensure nucleic acids and most proteins carry a uniform negative charge and migrate steadily toward the anode."
+      },
+      {
+        id: 7,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "The purpose of secondary filter in fluorescence spectroscopy is to:",
+        options: [
+          "allow only excitation radiation",
+          "allow only emission radiation",
+          "allow both excitation/emission radiations",
+          "allow transmitted radiation"
+        ],
+        answer: 1,
+        reason: "The secondary filter removes scattered primary excitation light and allows only the longer-wavelength fluorescence emission radiation to reach the detector."
+      },
+      {
+        id: 8,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Releasing agents are used in atomic emission spectroscopy to prevent:",
+        options: [
+          "Cationic interference",
+          "Anionic interference",
+          "Both anionic and cationic",
+          "Physical interference"
+        ],
+        answer: 1,
+        reason: "Releasing agents (such as lanthanum or strontium salts) preferentially bind interfering anions (like phosphate, sulfate, or silicate) so target metal cations remain free for atomization."
+      },
+      {
+        id: 9,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Rf value in paper chromatography depends on:",
+        options: [
+          "solvents used",
+          "paper used",
+          "nature of mixture",
+          "all of these"
+        ],
+        answer: 3,
+        reason: "The retardation factor (Rf) depends on mobile phase solvent polarity, stationary phase paper grade/thickness, chemical nature of the solutes, and temperature."
+      },
+      {
+        id: 10,
+        batch: 1,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "In Flame photometry, Flame color's intensity tells us about:",
+        options: [
+          "how much of the element present",
+          "number of compound present",
+          "complex structure of compound",
+          "none of the above"
+        ],
+        answer: 0,
+        reason: "The specific wavelength (color) identifies which element is present (qualitative), while the emission intensity quantifies how much of that element is present."
+      },
+
+      // ==================== BATCH 2: Nov 2023 End-Term (Q11–Q20) ====================
+      {
+        id: 11,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Tailing in HPLC can be eliminated by:",
+        options: [
+          "reducing pH of the mobile phase",
+          "adding suitable buffer to mobile phase",
+          "decreasing the injection volume",
+          "any of the above"
+        ],
+        answer: 3,
+        reason: "Peak tailing caused by residual silanol interactions or column overload can be minimized by lowering mobile phase pH, adding a suitable buffer, or decreasing injection volume."
+      },
+      {
+        id: 12,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "The chosen filter in colorimetry is _____ the colour of the solution being tested:",
+        options: [
+          "complementary to",
+          "same colour as",
+          "darker than",
+          "brighter than"
+        ],
+        answer: 0,
+        reason: "A colored solution absorbs its complementary color most strongly; choosing a complementary filter maximizes sensitivity and Beer's law linearity."
+      },
+      {
+        id: 13,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Thin layer chromatography is a type of:",
+        options: [
+          "Ion exchange chromatography",
+          "Partition chromatography",
+          "Adsorption chromatography",
+          "Gel chromatography"
+        ],
+        answer: 2,
+        reason: "Standard TLC separates analytes based on differential adsorption onto a thin layer of solid adsorbent (such as silica gel or alumina) coated on a backing plate."
+      },
+      {
+        id: 14,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "In HPLC, gradient elution involves:",
+        options: [
+          "changing the column temperature",
+          "using same mobile phase composition",
+          "changing the mobile phase composition",
+          "successive injection of sample"
+        ],
+        answer: 2,
+        reason: "Gradient elution continuously or stepwise varies the mobile phase composition (increasing solvent strength) during a run to elute strongly retained compounds faster."
+      },
+      {
+        id: 15,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "The absorbed wavelengths in atomic absorption spectrum appear as:",
+        options: [
+          "dark background",
+          "dark lines",
+          "light background",
+          "light lines"
+        ],
+        answer: 1,
+        reason: "Ground-state free atoms absorb characteristic discrete wavelengths from continuous radiation, appearing as dark absorption lines against a bright continuous spectrum."
+      },
+      {
+        id: 16,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Ion exchange capacity of a resin is dependent on:",
+        options: [
+          "the total molecular weight of the resin",
+          "length of the ion exchange resin",
+          "solubility of the ion exchange resins",
+          "the total number of ion active groups"
+        ],
+        answer: 3,
+        reason: "Ion-exchange capacity (expressed in milliequivalents per gram of dry resin) directly depends on the total number of exchangeable ion-active functional groups."
+      },
+      {
+        id: 17,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "The fluorescence intensity increases with all of the following except:",
+        options: [
+          "Rigidity",
+          "No. of rings",
+          "Viscosity",
+          "Dissolved oxygen"
+        ],
+        answer: 3,
+        reason: "Structural rigidity, extended aromatic ring systems, and higher viscosity all enhance fluorescence, whereas dissolved paramagnetic oxygen (O₂) quenches (reduces) fluorescence."
+      },
+      {
+        id: 18,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Derivatisation of a sample is carried out to:",
+        options: [
+          "reduce polarity of the analytes",
+          "increase volatility of the analytes",
+          "increase the detector response",
+          "all of the above"
+        ],
+        answer: 3,
+        reason: "Derivatization chemically modifies analytes to reduce polarity, enhance volatility/thermal stability for GC, and attach chromophores or fluorophores to boost detector sensitivity."
+      },
+      {
+        id: 19,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "Chromatogram is:",
+        options: [
+          "Solute concentration vs Elution volume",
+          "Solute concentration vs Elution time",
+          "Both (a) and (b)",
+          "None of the above"
+        ],
+        answer: 2,
+        reason: "A chromatogram is a plot of detector response (proportional to solute concentration) on the y-axis versus elution time or elution volume on the x-axis."
+      },
+      {
+        id: 20,
+        batch: 2,
+        source: "endterm",
+        paper: "Nov 2023 End-Term",
+        question: "A Diffraction grating is made up of:",
+        options: [
+          "a glass",
+          "a quartz",
+          "alkali halides",
+          "any of these"
+        ],
+        answer: 3,
+        reason: "Diffraction gratings are fabricated on substrates chosen for the target spectral region—glass (Visible), quartz (UV), or alkali halides/metals (IR)."
+      },
+
+      // ==================== BATCH 3: Apr 2021 End-Term (Q21–Q30) ====================
+      {
+        id: 21,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The cathode used in Atomic Absorption Spectroscopy is:",
+        options: [
+          "Sodium",
+          "Based on the element",
+          "Tungsten wire",
+          "Silver wire"
+        ],
+        answer: 1,
+        reason: "A Hollow Cathode Lamp (HCL) uses a cathode constructed of or lined with the exact element being determined so it emits the characteristic atomic resonance wavelengths of that element."
+      },
+      {
+        id: 22,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Silica gel is stable at pH:",
+        options: [
+          "1–5",
+          "6–9",
+          "2–7",
+          "None of these"
+        ],
+        answer: 2,
+        reason: "Standard silica-based columns are stable in the pH range 2–7 (up to ~7.5); below pH 2 siloxane bonds hydrolyze, and above pH 8 the silica backbone dissolves."
+      },
+      {
+        id: 23,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The following principle applicable in UV is:",
+        options: [
+          "Molecular vibration",
+          "Molecular rotation",
+          "Electronic transition",
+          "Inner shell transition"
+        ],
+        answer: 2,
+        reason: "Absorption of UV radiation promotes valence electrons from bonding or non-bonding orbitals (σ, π, n) to higher-energy antibonding orbitals (σ*, π*)."
+      },
+      {
+        id: 24,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Thermocouple and Thermopile detectors are composed of:",
+        options: [
+          "Bismuth and antimony",
+          "Wheatstone bridge",
+          "Oxides of Mn, Co and Ni",
+          "Twin dielectric flake"
+        ],
+        answer: 0,
+        reason: "IR thermocouples and thermopiles join two dissimilar metals—typically bismuth (Bi) and antimony (Sb)—generating a thermoelectric voltage (Seebeck effect) proportional to absorbed IR heat."
+      },
+      {
+        id: 25,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Which of the following is an example of strong basic anion exchange resin?",
+        options: [
+          "Dolomite",
+          "Phenol formaldehyde",
+          "Quaternary ammonium compounds",
+          "Sulphonated polystyrene"
+        ],
+        answer: 2,
+        reason: "Strong basic anion exchange resins carry permanently ionized quaternary ammonium groups (–N⁺(CH₃)₃) attached to a cross-linked polystyrene polymer matrix."
+      },
+      {
+        id: 26,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "In Flame Photometry Barium emits _____ colour under visualisation:",
+        options: [
+          "Brick red",
+          "Orange",
+          "Lime green",
+          "Violet"
+        ],
+        answer: 2,
+        reason: "Characteristic flame colors: Barium emits lime/apple green (554 nm), Calcium emits brick red (622 nm), Sodium emits yellow (589 nm), and Potassium emits violet (766 nm)."
+      },
+      {
+        id: 27,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "In TLC, fluorescent indicator is:",
+        options: [
+          "Zinc stearate",
+          "Zinc sulphate",
+          "Zinc silicate",
+          "None of these"
+        ],
+        answer: 2,
+        reason: "Manganese-activated zinc silicate (Zn₂SiO₄:Mn, labeled F₂₅₄) is added to TLC adsorbents to fluoresce green under 254 nm UV light, revealing UV-absorbing spots as dark zones."
+      },
+      {
+        id: 28,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Electron capture detector used in GC is composed of:",
+        options: [
+          "Selenium",
+          "Oxides of Mn, Co and Ni",
+          "Germanium",
+          "All of the above"
+        ],
+        answer: 3,
+        reason: "In the standard pharmacy exam answer key for this recurring question, 'All of the above' is marked correct; physically, an ECD houses a β-emitting radioactive foil (⁶³Ni or ³H) that ionizes carrier gas."
+      },
+      {
+        id: 29,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The diameter of analytical column used in HPLC is:",
+        options: [
+          "2–4.5 mm",
+          "50–60 mm",
+          "0.25–0.35 mm",
+          "5–6 mm"
+        ],
+        answer: 0,
+        reason: "Analytical HPLC columns typically have an internal diameter (ID) of 2.1 to 4.6 mm (commonly 4.6 mm) and lengths between 50 and 250 mm."
+      },
+      {
+        id: 30,
+        batch: 3,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The common reagent for detecting barbiturates in TLC is:",
+        options: [
+          "Aniline phthalate",
+          "Mercuric nitrate",
+          "Diphenyl carbazone",
+          "Antimony trichloride"
+        ],
+        answer: 2,
+        reason: "Barbiturates on TLC plates are classically visualized by spraying with mercuric sulfate/nitrate followed by diphenylcarbazone reagent to yield purple-violet spots."
+      },
+
+      // ==================== BATCH 4: Apr 2021 End-Term (Q31–Q40) ====================
+      {
+        id: 31,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The following reagent is used in Gel electrophoresis for protein separation:",
+        options: [
+          "Coomassie blue",
+          "Methylene blue",
+          "Alizarin",
+          "Catechol-violet"
+        ],
+        answer: 0,
+        reason: "Coomassie Brilliant Blue (R-250 / G-250) binds specifically to basic and aromatic amino acid residues in proteins, staining separated protein bands blue in polyacrylamide gels."
+      },
+      {
+        id: 32,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The most popular thickness of layer in TLC is:",
+        options: [
+          "0.5 mm",
+          "0.75 mm",
+          "0.25 mm",
+          "2 mm"
+        ],
+        answer: 2,
+        reason: "For routine analytical TLC, a uniform stationary phase thickness of 0.25 mm (250 µm) is standard; thicker layers (0.5–2 mm) are used for preparative TLC."
+      },
+      {
+        id: 33,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "In reverse phase chromatography mobile phase is:",
+        options: [
+          "Polar",
+          "Either (a) or (c)",
+          "Non polar",
+          "None of the above"
+        ],
+        answer: 0,
+        reason: "Reversed-phase chromatography pairs a non-polar stationary phase (e.g., C18/ODS) with a polar mobile phase (such as water, methanol, or acetonitrile)."
+      },
+      {
+        id: 34,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Weakly acidic cation exchange resins are useful in pH range of:",
+        options: [
+          "1–14",
+          "1–12",
+          "5–14",
+          "1–9"
+        ],
+        answer: 2,
+        reason: "Weakly acidic cation exchangers contain carboxylic acid (–COOH) functional groups (pKa ≈ 4–5), which remain protonated below pH 5 and ionize to exchange cations across pH 5–14."
+      },
+      {
+        id: 35,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "_____ converts sample in mist or aerosol:",
+        options: [
+          "Nebulizer",
+          "Atomizer",
+          "Detector",
+          "None of the above"
+        ],
+        answer: 0,
+        reason: "The nebulizer aspirates the liquid sample solution and converts it into a fine mist/aerosol before introduction into the flame or atomizer."
+      },
+      {
+        id: 36,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Fluorescence quenching technique is used to detect compounds that absorb at:",
+        options: [
+          "280 nm",
+          "214 nm",
+          "254 nm",
+          "275 nm"
+        ],
+        answer: 2,
+        reason: "Commercial TLC plates contain an F₂₅₄ fluorescent indicator that glows green under 254 nm UV light; compounds absorbing at 254 nm quench this fluorescence and appear as dark spots."
+      },
+      {
+        id: 37,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "The cross-linking agent in ion exchange resin is:",
+        options: [
+          "TEAE",
+          "Divinyl benzene",
+          "DEAE",
+          "Dolomite"
+        ],
+        answer: 1,
+        reason: "Divinylbenzene (DVB) cross-links linear polystyrene chains into an insoluble, mechanically stable, porous three-dimensional resin bead."
+      },
+      {
+        id: 38,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "_____ is used as stationary liquid phase for non polar solutes in GLC:",
+        options: [
+          "Squalene",
+          "Benzene",
+          "Polyethylene glycol",
+          "Celite"
+        ],
+        answer: 0,
+        reason: "Squalane/squalene is a high-boiling non-polar hydrocarbon liquid stationary phase suited for separating non-polar solutes in Gas-Liquid Chromatography (GLC)."
+      },
+      {
+        id: 39,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Example of non polar stationary phase is:",
+        options: [
+          "ODS",
+          "Untreated silica",
+          "PEG",
+          "CMC"
+        ],
+        answer: 0,
+        reason: "Octadecylsilane (ODS or C18) consists of hydrophobic 18-carbon alkyl chains bonded to silica, serving as the classic non-polar stationary phase in RP-HPLC."
+      },
+      {
+        id: 40,
+        batch: 4,
+        source: "endterm",
+        paper: "Apr 2021 End-Term",
+        question: "Katharometer is:",
+        options: [
+          "HPLC detector",
+          "ESR",
+          "GC detector",
+          "HPTLC"
+        ],
+        answer: 2,
+        reason: "A katharometer—also called a Thermal Conductivity Detector (TCD)—is a universal, non-destructive detector used in Gas Chromatography (GC)."
+      },
+
+      // ==================== BATCH 5: Dec 2022 End-Term (Q41–Q50) ====================
+      {
+        id: 41,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following absorption maxima is not in the visible range of the electronic spectrum?",
+        options: [
+          "550 nm",
+          "250 nm",
+          "480 nm",
+          "750 nm"
+        ],
+        answer: 1,
+        reason: "The visible spectrum spans approximately 400–800 nm; 250 nm lies in the ultraviolet (UV) region (200–400 nm)."
+      },
+      {
+        id: 42,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following is used as a reference for the calibration of wavelength of UV-Vis spectrophotometer?",
+        options: [
+          "Holmium oxide",
+          "Potassium dichromate",
+          "Toluene in hexane",
+          "Potassium iodide"
+        ],
+        answer: 0,
+        reason: "Holmium oxide glass filter or perchloric acid solution produces sharp, well-defined absorption bands across UV and visible regions for wavelength calibration (whereas K₂Cr₂O₇ calibrates absorbance accuracy)."
+      },
+      {
+        id: 43,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following is the principle of UV-visible spectroscopy?",
+        options: [
+          "Electronic transition",
+          "Molecular vibration",
+          "Both (a) and (b)",
+          "None of the above"
+        ],
+        answer: 0,
+        reason: "UV-Visible spectroscopy is based on the absorption of photons that promote valence electrons from ground-state molecular orbitals to excited electronic orbitals."
+      },
+      {
+        id: 44,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Molar extinction coefficient has units of:",
+        options: [
+          "lit.mol⁻¹.cm⁻¹",
+          "lit.mol.cm⁻¹",
+          "lit⁻¹.mol.cm⁻¹",
+          "lit⁻¹.mol⁻¹.cm⁻¹"
+        ],
+        answer: 0,
+        reason: "From Beer–Lambert's law (A = εbc), ε = A / (b·c) = 1 / (cm · mol·L⁻¹) = L·mol⁻¹·cm⁻¹."
+      },
+      {
+        id: 45,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "_____ is not a source of light in IR spectrometer:",
+        options: [
+          "Globar source",
+          "Nernst Glower",
+          "Deuterium lamp",
+          "All of the above"
+        ],
+        answer: 2,
+        reason: "A Deuterium lamp emits ultraviolet radiation (190–400 nm) for UV spectroscopy, whereas Globar (silicon carbide) and Nernst glower (rare-earth oxides) are thermal IR sources."
+      },
+      {
+        id: 46,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "In acidic medium, aniline shows _____ shift:",
+        options: [
+          "Blue",
+          "Red",
+          "Hyperchromic",
+          "Both (b) and (c)"
+        ],
+        answer: 0,
+        reason: "In acidic solution, the lone pair on aniline's –NH₂ group is protonated to –NH₃⁺, preventing n → π* conjugation with the aromatic ring and causing a hypsochromic (blue) shift to shorter wavelength."
+      },
+      {
+        id: 47,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "The reference compound used in IR is:",
+        options: [
+          "Water vapour",
+          "Polystyrene",
+          "Both (a) and (b)",
+          "Aromatic hydrocarbons"
+        ],
+        answer: 1,
+        reason: "A thin film of polystyrene exhibits sharp, accurately established IR bands (such as 3027, 2850, 1601, 1028, and 907 cm⁻¹) used to calibrate wavenumber accuracy in IR spectrometers."
+      },
+      {
+        id: 48,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Cathode of photoemissive cell is made up of:",
+        options: [
+          "Calcium oxide",
+          "Potassium oxide",
+          "Sodium oxide",
+          "All of the above"
+        ],
+        answer: 3,
+        reason: "Photoemissive cathodes are coated with low-work-function alkali or alkaline-earth metal oxides (cesium, potassium, sodium, or calcium oxides) that readily emit electrons upon light impact."
+      },
+      {
+        id: 49,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following factors increases fluorescence intensity?",
+        options: [
+          "Increase in temperature",
+          "Electron withdrawing group",
+          "Increase in viscosity",
+          "Electron donating group"
+        ],
+        answer: 2,
+        reason: "Higher solvent viscosity restricts molecular tumbling and decreases collisional deactivation (external conversion), increasing fluorescence quantum efficiency."
+      },
+      {
+        id: 50,
+        batch: 5,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "_____ is used to allow only emission radiation to transmit:",
+        options: [
+          "Primary filter",
+          "Secondary filter",
+          "Both (a) and (b)",
+          "None of the above"
+        ],
+        answer: 1,
+        reason: "The primary filter isolates excitation radiation before the sample, while the secondary filter placed at 90° blocks scattered excitation light and transmits only fluorescence emission to the detector."
+      },
+
+      // ==================== BATCH 6: Dec 2022 End-Term (Q51–Q60) ====================
+      {
+        id: 51,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Flame photometry is used for the determination of compositional analysis of:",
+        options: [
+          "Solids",
+          "Alkali metals",
+          "Natural gas",
+          "Isotopes"
+        ],
+        answer: 1,
+        reason: "Flame photometry is primarily used for quantitative analysis of alkali metals (Na, K, Li) and alkaline earth metals (Ca, Ba) in liquid solutions."
+      },
+      {
+        id: 52,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "The fraction of free atoms that are thermally excited is governed by a _____ distribution:",
+        options: [
+          "Planck's",
+          "Boltzmann",
+          "Einstein",
+          "Both (a) and (b)"
+        ],
+        answer: 1,
+        reason: "The Boltzmann distribution law (Nj/N₀ = (gj/g₀)e^(−ΔE/kT)) governs the temperature-dependent ratio of excited-state atoms to ground-state atoms in a flame."
+      },
+      {
+        id: 53,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Hypochromic shift is:",
+        options: [
+          "Increase in wavelength",
+          "Decrease in wavelength",
+          "Increase in intensity",
+          "Decrease in intensity"
+        ],
+        answer: 3,
+        reason: "Hypochromic effect denotes a decrease in molar absorptivity / absorption intensity (εmax), whereas hyperchromic is an increase in intensity."
+      },
+      {
+        id: 54,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following is not a bending vibration?",
+        options: [
+          "Scissoring",
+          "Twisting",
+          "Wagging",
+          "Blistering"
+        ],
+        answer: 3,
+        reason: "The four IR bending vibrations are scissoring, rocking (in-plane), wagging, and twisting (out-of-plane); 'blistering' is not a molecular vibration."
+      },
+      {
+        id: 55,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "In AAS, which of the following is generally used as a radiation source?",
+        options: [
+          "Mercury arc lamp",
+          "Hollow cathode lamp",
+          "Tungsten Lamp",
+          "All of the above"
+        ],
+        answer: 1,
+        reason: "AAS requires ultra-narrow spectral emission lines matching atomic absorption widths, supplied by a Hollow Cathode Lamp (HCL) or Electrodeless Discharge Lamp (EDL)."
+      },
+      {
+        id: 56,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "The technique electrophoresis, for the separation of charged molecules was developed by:",
+        options: [
+          "Tswett",
+          "Tiselius",
+          "Sanger",
+          "Svedberg"
+        ],
+        answer: 1,
+        reason: "Arne Tiselius developed moving-boundary electrophoresis in 1937 for protein separation (winning the 1948 Nobel Prize), whereas Mikhail Tswett invented chromatography."
+      },
+      {
+        id: 57,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Peak area in gas chromatogram depends on:",
+        options: [
+          "Retention time",
+          "Concentration of the sample component",
+          "HETP",
+          "Temperature"
+        ],
+        answer: 1,
+        reason: "Retention time identifies the compound qualitatively, whereas peak area (or peak height) is directly proportional to the concentration/amount of the analyte."
+      },
+      {
+        id: 58,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Reversed phase chromatography uses a stationary phase, which is _____ in nature:",
+        options: [
+          "Hydrophilic",
+          "Hydrophobic",
+          "Neutral",
+          "Both (a) and (b)"
+        ],
+        answer: 1,
+        reason: "Reversed-phase chromatography uses a hydrophobic (non-polar) stationary phase such as octadecylsilane (C18) or octylsilane (C8)."
+      },
+      {
+        id: 59,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Ion exchange resins are:",
+        options: [
+          "Cross linked polymers",
+          "Insoluble polymers",
+          "Porous polymers",
+          "All of the above"
+        ],
+        answer: 3,
+        reason: "Ion-exchange resins are insoluble, cross-linked, porous three-dimensional polymeric beads containing fixed ionic functional groups."
+      },
+      {
+        id: 60,
+        batch: 6,
+        source: "endterm",
+        paper: "Dec 2022 End-Term",
+        question: "Which of the following chromatography is ideal for the study of interactions in biochemical processes?",
+        options: [
+          "Ion exchange",
+          "Affinity",
+          "Gel permeation",
+          "HPLC"
+        ],
+        answer: 1,
+        reason: "Affinity chromatography relies on highly specific, reversible biological recognition (such as enzyme–substrate, antigen–antibody, or receptor–ligand binding)."
+      },
+
+      // ==================== BATCH 7: Feb 2021 End-Term (Q61–Q70) ====================
+      {
+        id: 61,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "A shift to lower wavenumber for an absorption in a spectrum corresponds to:",
+        options: [
+          "a shift to higher energy",
+          "a shift to lower wavelength",
+          "a shift to lower frequency",
+          "a loss of intensity"
+        ],
+        answer: 2,
+        reason: "Wavenumber (ν̄ = 1/λ = ν/c) is directly proportional to frequency (ν) and energy (E = hcν̄), and inversely proportional to wavelength (λ). Therefore, lower wavenumber means lower frequency."
+      },
+      {
+        id: 62,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "In normal phase HPLC, there is a:",
+        options: [
+          "non polar solvent / polar column",
+          "polar solvent / non-polar column",
+          "non polar solvent / non-polar column",
+          "polar solvent / polar column"
+        ],
+        answer: 0,
+        reason: "Normal-phase HPLC employs a polar stationary phase (such as bare silica gel) and a relatively non-polar mobile phase (such as hexane or chloroform)."
+      },
+      {
+        id: 63,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Flame photometry is mainly used for:",
+        options: [
+          "1st and 2nd group elements",
+          "3rd and 4th group elements",
+          "whole periodic table",
+          "none of these"
+        ],
+        answer: 0,
+        reason: "Group 1 (alkali metals: Na, K, Li) and Group 2 (alkaline earth metals: Ca, Ba) elements have low excitation potentials and are readily excited by low-temperature flame energy."
+      },
+      {
+        id: 64,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Capillary columns are open tubular columns constructed from which of the following materials?",
+        options: [
+          "Glass",
+          "Stainless steel",
+          "Fused silica",
+          "None of these"
+        ],
+        answer: 2,
+        reason: "Modern GC open tubular capillary columns are drawn from high-purity fused silica and coated externally with a protective polyimide layer for mechanical strength."
+      },
+      {
+        id: 65,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which temperature is required for activation of TLC plate?",
+        options: [
+          "110–120°C",
+          "120–130°C",
+          "130–149°C",
+          "150–160°C"
+        ],
+        answer: 0,
+        reason: "Freshly coated silica gel TLC plates are heated in a hot-air oven at 110–120°C for 30–60 minutes to remove physically adsorbed moisture and activate adsorption sites."
+      },
+      {
+        id: 66,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which of the following is the function of the chopper in Atomic Absorption Spectroscopy?",
+        options: [
+          "To split the beam into two halves",
+          "To break the steady light into a pulsating light",
+          "To filter unwanted components",
+          "To reduce the sample into atomic state"
+        ],
+        answer: 1,
+        reason: "The rotating chopper converts steady light from the hollow cathode lamp into a pulsating (modulated) beam so the AC-tuned detector distinguishes lamp absorption from continuous flame emission."
+      },
+      {
+        id: 67,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "What is the unit of absorbance which can be derived from Beer Lambert's law?",
+        options: [
+          "L mol⁻¹ cm⁻¹",
+          "L gm⁻¹ cm⁻¹",
+          "cm⁻¹",
+          "No unit"
+        ],
+        answer: 3,
+        reason: "Absorbance (A = log₁₀(I₀/I)) is the logarithm of a ratio of two light intensities, making it a dimensionless quantity with no unit."
+      },
+      {
+        id: 68,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "When is electrophoresis not used?",
+        options: [
+          "Separation of proteins",
+          "Separation of amino acids",
+          "Separation of Lipids",
+          "Separation of nucleic acids"
+        ],
+        answer: 2,
+        reason: "Electrophoresis separates charged species migrating under an electric field. Neutral lipids lack net ionic charge and aqueous solubility, so they are separated by TLC or GC instead."
+      },
+      {
+        id: 69,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which of the following cannot be used as adsorbent in Column adsorption chromatography?",
+        options: [
+          "Magnesium oxide",
+          "Silica gel",
+          "Activated alumina",
+          "Potassium permanganate"
+        ],
+        answer: 3,
+        reason: "Potassium permanganate (KMnO₄) is a water-soluble strong oxidizing salt rather than an inert, insoluble solid adsorbent like silica gel, activated alumina, or magnesium oxide."
+      },
+      {
+        id: 70,
+        batch: 7,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Releasing agents are used in atomic emission spectroscopy to prevent:",
+        options: [
+          "Cationic interference",
+          "Anionic interference",
+          "Both anionic and cationic",
+          "Physical interference"
+        ],
+        answer: 1,
+        reason: "Releasing agents (such as lanthanum chloride or EDTA) preferentially bind interfering anions (like phosphate or sulfate) so analyte cations remain free for atomization."
+      },
+
+      // ==================== BATCH 8: Feb 2021 End-Term (Q71–Q80) ====================
+      {
+        id: 71,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "What colour filter is chosen for a green colour solution in colorimetry?",
+        options: [
+          "Purple",
+          "Orange",
+          "Red",
+          "Violet"
+        ],
+        answer: 2,
+        reason: "A colorimetric filter must transmit the complementary color of the test solution to ensure maximum light absorption. Red is complementary to green."
+      },
+      {
+        id: 72,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which of the following is not a gel filtration media used in gel chromatography?",
+        options: [
+          "Agarose gel",
+          "Polyacrylamide gels",
+          "Sephadex",
+          "Silica gel"
+        ],
+        answer: 3,
+        reason: "Sephadex (cross-linked dextran), agarose, and polyacrylamide are porous polymeric gel filtration media; silica gel is a rigid adsorption/partition stationary phase."
+      },
+      {
+        id: 73,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which of the following spectroscopy techniques is associated with molecular emission?",
+        options: [
+          "UV-Visible spectroscopy",
+          "IR spectroscopy",
+          "Fluorescence spectroscopy",
+          "Flame photometry"
+        ],
+        answer: 2,
+        reason: "Fluorescence spectroscopy measures radiative emission from excited electronic singlet states of molecules, whereas UV-Vis/IR are absorption methods and flame photometry is atomic emission."
+      },
+      {
+        id: 74,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which is not an application of Ion Exchange Chromatography?",
+        options: [
+          "It is used for softening of water",
+          "It is used for demineralization of water",
+          "It is used for separation of similar ions in one sample",
+          "It is used in preformulation"
+        ],
+        answer: 3,
+        reason: "Water softening, water deionization/demineralization, and separation of similar ions (e.g., amino acids, lanthanides) are major uses of ion-exchange chromatography; preformulation relies on solubility/thermal/solid-state studies."
+      },
+      {
+        id: 75,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "The purpose of Entrance slit is:",
+        options: [
+          "to disperse the radiation",
+          "to render light parallel",
+          "to make the radiation fall directly on sample cell",
+          "to get narrow source"
+        ],
+        answer: 3,
+        reason: "The entrance slit restricts incoming polychromatic radiation into a narrow optical beam/source image so spectral bands do not overlap after dispersion."
+      },
+      {
+        id: 76,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Which of the following compounds does not absorb light in the UV/visible spectrum?",
+        options: [
+          "Paracetamol",
+          "Aspirin",
+          "Chloral hydrate",
+          "Phenobarbitone"
+        ],
+        answer: 2,
+        reason: "Chloral hydrate (CCl₃CH(OH)₂) lacks conjugated π-bonds or aromatic chromophores (unlike paracetamol, aspirin, and phenobarbitone) and shows no useful UV-Vis absorption."
+      },
+      {
+        id: 77,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Headspace analysis is carried out in order to:",
+        options: [
+          "analyse volatile compounds from solid or liquid samples",
+          "determine the psychological state of the instructor",
+          "analyse the column contents ahead of the sample",
+          "determine non-volatiles"
+        ],
+        answer: 0,
+        reason: "Headspace GC samples the gas/vapor phase above a solid or liquid sample in a sealed vial to measure residual solvents and volatile organics without injecting non-volatile matrix residues."
+      },
+      {
+        id: 78,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "A nephelometric analysis is preferred when the sample solution is at:",
+        options: [
+          "lower concentration",
+          "higher concentration",
+          "any concentration",
+          "zero concentration"
+        ],
+        answer: 0,
+        reason: "Nephelometry measures scattered light at 90° against a dark background, providing high sensitivity at very low analyte concentrations where changes in transmitted light (turbidimetry) are tiny."
+      },
+      {
+        id: 79,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "Diffraction grating is made up of:",
+        options: [
+          "glass",
+          "quartz",
+          "alkali halides",
+          "any of these"
+        ],
+        answer: 3,
+        reason: "Depending on the spectral region (Visible, UV, or IR), diffraction gratings can be ruled or replicated onto glass (visible), quartz (UV), or alkali halide/metallic substrates (IR)."
+      },
+      {
+        id: 80,
+        batch: 8,
+        source: "endterm",
+        paper: "Feb 2021 End-Term",
+        question: "The process of passing a mobile phase through a chromatography column is called which one of the following?",
+        options: [
+          "Flushing",
+          "Washing",
+          "Elution",
+          "Partitioning"
+        ],
+        answer: 2,
+        reason: "Elution is the continuous passage of mobile phase (eluent) through a chromatographic column to transport and separate sample components."
+      },
+
+      // ==================== BATCH 9: Nov 2024 End-Term (Q81–Q90) ====================
+      {
+        id: 81,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The possible transition for water molecule in UV-visible region are:",
+        options: [
+          "σ → σ*",
+          "n → π*, π → π*",
+          "σ → σ*, n → π*",
+          "n → σ*"
+        ],
+        answer: 3,
+        reason: "Water (H₂O) has only σ single bonds and non-bonding oxygen lone pairs (n), with no π bonds; its lowest-energy transition near the UV edge (~167 nm) is n → σ*."
+      },
+      {
+        id: 82,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The purpose of secondary filter in fluorescence spectroscopy is:",
+        options: [
+          "Allows only excitation radiation",
+          "Allows only emission radiation",
+          "Allows both excitation and emission radiations",
+          "Allows transmitted radiation"
+        ],
+        answer: 1,
+        reason: "Placed between the sample cuvette and detector at 90°, the secondary filter blocks scattered excitation light and transmits only the emitted fluorescence radiation."
+      },
+      {
+        id: 83,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The fluorescence intensity depends on all of the following except:",
+        options: [
+          "Concentration",
+          "Polarity",
+          "Path length",
+          "Intensity of incident radiation"
+        ],
+        answer: 1,
+        reason: "By the fundamental fluorescence intensity equation F = 2.303 · Φf · I₀ · ε · b · c, fluorescence intensity (F) directly depends on incident radiation intensity (I₀), path length (b), and concentration (c)."
+      },
+      {
+        id: 84,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which detector(s) is/are used in Fluorimetry?",
+        options: [
+          "Photo voltaic cell",
+          "PMT",
+          "Photo tube",
+          "All of the above"
+        ],
+        answer: 3,
+        reason: "Simple filter fluorimeters may use photovoltaic (barrier-layer) cells or phototubes, while sensitive spectrofluorometers use Photomultiplier Tubes (PMTs)—so all three can be utilized."
+      },
+      {
+        id: 85,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The λ of σ to σ* transitions lies in the:",
+        options: [
+          "IR region",
+          "Visible region",
+          "UV region",
+          "None of the above"
+        ],
+        answer: 2,
+        reason: "σ → σ* transitions require high photon energy to excite electrons from strong σ bonding orbitals to σ* antibonding orbitals, occurring in the far/vacuum UV region (<200 nm)."
+      },
+      {
+        id: 86,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following spectroscopy techniques is associated with molecular emission?",
+        options: [
+          "UV-Visible spectroscopy",
+          "IR spectroscopy",
+          "Fluorescence spectroscopy",
+          "X-ray diffraction"
+        ],
+        answer: 2,
+        reason: "Fluorescence spectroscopy measures photons emitted when an electronically excited molecule relaxes from the first excited singlet state (S₁) back to the ground state (S₀)."
+      },
+      {
+        id: 87,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The primary filter is placed in between:",
+        options: [
+          "Source and cell",
+          "Cell and detector",
+          "Source and detector",
+          "Anywhere"
+        ],
+        answer: 0,
+        reason: "The primary filter is positioned between the excitation light source and the sample cell (cuvette) to isolate the desired excitation wavelength."
+      },
+      {
+        id: 88,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The most widely used detector in spectrofluorometer is:",
+        options: [
+          "Barrier layer",
+          "Golay detector",
+          "Bolometer",
+          "PMT"
+        ],
+        answer: 3,
+        reason: "Because fluorescence emission is weak and emitted in all directions, a Photomultiplier Tube (PMT) is the standard detector due to its high internal gain and sensitivity."
+      },
+      {
+        id: 89,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following is a non-dispersive type of spectrophotometer?",
+        options: [
+          "Spectrofluorometer",
+          "Spectrophotometer",
+          "Flame photometer",
+          "FTIR"
+        ],
+        answer: 3,
+        reason: "FTIR instruments replace dispersive prisms/gratings with a Michelson interferometer, measuring all infrared wavelengths simultaneously as an interferogram."
+      },
+      {
+        id: 90,
+        batch: 9,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "The wavenumber corresponding to the wavelength 2.5 µm is:",
+        options: [
+          "14,000 cm⁻¹",
+          "4,000 cm⁻¹",
+          "3,600 cm⁻¹",
+          "400 cm⁻¹"
+        ],
+        answer: 1,
+        reason: "Wavenumber ν̄ (cm⁻¹) = 10⁴ / λ (µm) = 10,000 / 2.5 = 4,000 cm⁻¹, which marks the high-frequency boundary of the mid-IR region."
+      },
+
+      // ==================== BATCH 10: Nov 2024 End-Term (Q91–Q100) ====================
+      {
+        id: 91,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following causes the vibration of atoms?",
+        options: [
+          "The number of protons contained in a nucleus",
+          "Electron movement to higher energy levels",
+          "The molecule's total molecular weight",
+          "Dipole moments between atoms"
+        ],
+        answer: 3,
+        reason: "For a molecule to absorb IR radiation and undergo vibrational transitions, the vibrational mode must cause a net change in its electric dipole moment."
+      },
+      {
+        id: 92,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following bending vibrations takes place in different planes?",
+        options: [
+          "Asymmetric stretching",
+          "Rocking",
+          "Scissoring",
+          "Twisting"
+        ],
+        answer: 3,
+        reason: "Scissoring and rocking are in-plane bending vibrations, whereas twisting and wagging are out-of-plane bending vibrations."
+      },
+      {
+        id: 93,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Chromatography is an analytical technique and it is used for:",
+        options: [
+          "Identification of chemical species",
+          "Separation of chemical species",
+          "Quantification of chemical species",
+          "All of the above"
+        ],
+        answer: 3,
+        reason: "Chromatography separates multicomponent mixtures, identifies individual species via retention time or Rf value, and quantifies them via peak area or height."
+      },
+      {
+        id: 94,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "In which type of chromatography, the stationary phase is held in a narrow tube and the mobile phase is forced through it under pressure?",
+        options: [
+          "Column Chromatography",
+          "Planar Chromatography",
+          "Liquid Chromatography",
+          "Gas Chromatography"
+        ],
+        answer: 0,
+        reason: "In column chromatography, the stationary phase is packed or coated inside a narrow tubular column and the mobile phase is passed through it via gravity or applied pressure."
+      },
+      {
+        id: 95,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "In thin layer chromatography, the stationary phase is made of _____ and the mobile phase is made of _____:",
+        options: [
+          "Solid, liquid",
+          "Liquid, liquid",
+          "Liquid, gas",
+          "Solid, gas"
+        ],
+        answer: 0,
+        reason: "TLC is a solid–liquid chromatographic method utilizing a finely divided solid adsorbent (e.g., silica gel) as stationary phase and a liquid solvent mixture as mobile phase."
+      },
+      {
+        id: 96,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "In size exclusion chromatography, solute molecules are separated based on:",
+        options: [
+          "Molecular geometry and size",
+          "Molecular composition",
+          "Molecular phase",
+          "Molecular formula"
+        ],
+        answer: 0,
+        reason: "Size exclusion (gel filtration/permeation) chromatography separates molecules strictly by their hydrodynamic size and geometry relative to the stationary gel pore size."
+      },
+      {
+        id: 97,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Ion exchange chromatography is based on:",
+        options: [
+          "Electrostatic attraction",
+          "Electrical mobility of ionic species",
+          "Partition chromatography",
+          "Adsorption chromatography"
+        ],
+        answer: 0,
+        reason: "Ion-exchange chromatography separates charged ions based on reversible electrostatic (coulombic) attraction between analyte ions and oppositely charged fixed resin sites."
+      },
+      {
+        id: 98,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following is an example of bulk property or general detector in HPLC?",
+        options: [
+          "Fluorescence detector",
+          "Refractive index detector",
+          "Electrochemical detector",
+          "UV-Visible detector"
+        ],
+        answer: 1,
+        reason: "A Refractive Index (RI) detector monitors changes in a bulk physical property of the mobile phase + solute stream, making it a universal/general detector rather than a solute-specific detector."
+      },
+      {
+        id: 99,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following is used as a carrier gas in gas chromatography?",
+        options: [
+          "Carbon dioxide",
+          "Oxygen",
+          "Helium",
+          "Methane"
+        ],
+        answer: 2,
+        reason: "Helium is an inert, non-flammable, low-density gas widely employed as the carrier gas (mobile phase) in Gas Chromatography."
+      },
+      {
+        id: 100,
+        batch: 10,
+        source: "endterm",
+        paper: "Nov 2024 End-Term",
+        question: "Which of the following is used as a spraying reagent in paper chromatography?",
+        options: [
+          "Conc. HCl",
+          "NaCl solution",
+          "Ninhydrin solution",
+          "CuSO₄ solution"
+        ],
+        answer: 2,
+        reason: "Ninhydrin spray reagent reacts with primary and secondary amines/amino acids on paper chromatograms upon warming to produce purple-violet (Ruhemann's purple) spots."
+      },
+
+      // ==================== BATCH 11: Tezpur Sessional 1 (09.09.2026) ====================
+      {
+        id: 101,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "Which of the following is commonly used as a source of infrared radiation in FTIR spectroscopy?",
+        options: [
+          "Deuterium lamp",
+          "Tungsten lamp",
+          "Globar source",
+          "Hollow cathode lamp"
+        ],
+        answer: 2,
+        reason: "A Globar source (electrically heated silicon carbide rod at ~1300–1500 K) emits continuous mid-infrared radiation for FTIR spectroscopy, whereas deuterium and tungsten lamps are used in UV-Vis."
+      },
+      {
+        id: 102,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "According to Beer-Lambert's law, absorbance is directly proportional to:",
+        options: [
+          "Wavelength only",
+          "Concentration and path length",
+          "Frequency only",
+          "Transmittance"
+        ],
+        answer: 1,
+        reason: "According to Beer–Lambert's law (A = ε · b · c), absorbance (A) is directly proportional to both the molar concentration of the absorbing species (c) and the optical path length (b)."
+      },
+      {
+        id: 103,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "Which electronic transition generally requires the highest energy in UV spectroscopy?",
+        options: [
+          "n → π*",
+          "π → π*",
+          "σ → σ*",
+          "n → σ*"
+        ],
+        answer: 2,
+        reason: "The energy order of electronic transitions is σ → σ* > n → σ* > π → π* > n → π*. Exciting tightly held σ-bonding electrons to σ* antibonding orbitals requires the highest energy (<150 nm)."
+      },
+      {
+        id: 104,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "The Rf value in TLC is defined as the ratio of:",
+        options: [
+          "Distance travelled by solvent / distance travelled by substance",
+          "Distance travelled by substance / distance travelled by solvent front",
+          "Distance travelled by solvent / thickness of stationary phase",
+          "Distance travelled by substance / volume of solvent"
+        ],
+        answer: 1,
+        reason: "Retardation factor (Rf) = (Distance travelled by the solute center from the origin) / (Distance travelled by the mobile phase solvent front from the origin), always lying between 0 and 1."
+      },
+      {
+        id: 105,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "Paper chromatography is primarily based on:",
+        options: [
+          "Adsorption",
+          "Ionization",
+          "Sublimation",
+          "Partition"
+        ],
+        answer: 3,
+        reason: "Paper chromatography is primarily a liquid–liquid partition technique in which analytes partition between stationary water trapped in cellulose fibers and a moving organic mobile phase."
+      },
+      {
+        id: 106,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "In paper chromatography, the stationary phase is mainly:",
+        options: [
+          "Silica gel",
+          "Water held by cellulose fibres",
+          "Alumina",
+          "Activated charcoal"
+        ],
+        answer: 1,
+        reason: "Cellulose filter paper acts as an inert solid support holding a thin film of adsorbed water molecules, which serves as the actual liquid stationary phase."
+      },
+      {
+        id: 107,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "The fingerprint region in an IR spectrum is generally found in the range of:",
+        options: [
+          "4000–2500 cm⁻¹",
+          "2500–2000 cm⁻¹",
+          "200–100 cm⁻¹",
+          "1500–400 cm⁻¹"
+        ],
+        answer: 3,
+        reason: "The fingerprint region (1500–400 cm⁻¹) contains complex coupled bending and single-bond skeletal vibrations unique to each specific molecule, whereas 4000–1500 cm⁻¹ is the functional group region."
+      },
+      {
+        id: 108,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "Which functional group generally shows a strong absorption near 1700 cm⁻¹?",
+        options: [
+          "C=O",
+          "O–H",
+          "C–H",
+          "C–O"
+        ],
+        answer: 0,
+        reason: "The carbonyl group (C=O) has a large dipole moment change during stretching, producing a characteristic, sharp, intense IR absorption band around 1650–1750 cm⁻¹."
+      },
+      {
+        id: 109,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "The wavelength at which a substance exhibits maximum absorption is called:",
+        options: [
+          "λmin",
+          "λmax",
+          "λzero",
+          "λcritical"
+        ],
+        answer: 1,
+        reason: "λmax (lambda max) is the wavelength of maximum electromagnetic absorption, offering the highest analytical sensitivity and minimal error from minor wavelength fluctuations."
+      },
+      {
+        id: 110,
+        batch: 11,
+        source: "tezpur",
+        paper: "Tezpur Sessional 1",
+        question: "Which lamp is commonly used for the visible region?",
+        options: [
+          "Tungsten-halogen lamp",
+          "Deuterium lamp",
+          "Hydrogen lamp",
+          "Mercury vapour lamp"
+        ],
+        answer: 0,
+        reason: "A tungsten-halogen incandescent lamp provides stable, continuous radiation across the visible and near-IR region (350–2500 nm), whereas deuterium/hydrogen lamps cover the UV region."
+      },
+
+      // ==================== BATCH 12: Tezpur Sessional 2 (02-11-2026) ====================
+      {
+        id: 111,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Gas chromatography can be performed in which of the following ways?",
+        options: [
+          "Only in columns",
+          "Only on plane surfaces",
+          "Either in columns or on plane surfaces",
+          "Neither in columns nor on plane surfaces"
+        ],
+        answer: 0,
+        reason: "Because the mobile phase in Gas Chromatography is a pressurized carrier gas, it must be enclosed within a sealed packed or capillary column; planar GC is physically impossible."
+      },
+      {
+        id: 112,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "In Gas-liquid chromatography, the stationary phase is composed of _____ and the mobile phase is made of _____:",
+        options: [
+          "Solid, liquid",
+          "Liquid, liquid",
+          "Liquid, gas",
+          "Solid, gas"
+        ],
+        answer: 2,
+        reason: "In Gas–Liquid Chromatography (GLC), a high-boiling non-volatile liquid coated on a solid support or capillary wall acts as the stationary phase, and an inert carrier gas acts as the mobile phase."
+      },
+      {
+        id: 113,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Using Chromatogram as detector in Chromatography, a graph is obtained between _____ and time:",
+        options: [
+          "Quantity",
+          "Density",
+          "Concentration",
+          "Specific gravity"
+        ],
+        answer: 2,
+        reason: "A chromatogram plots detector response—which is directly proportional to solute concentration (or mass flow)—on the vertical axis against retention/elution time on the horizontal axis."
+      },
+      {
+        id: 114,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "In HPLC, P stands for:",
+        options: [
+          "Performance",
+          "Pressure",
+          "Both A and B",
+          "None of the above"
+        ],
+        answer: 2,
+        reason: "HPLC originally stood for High-Pressure Liquid Chromatography (due to pumps driving mobile phase through densely packed microparticulate columns) and is now universally termed High-Performance Liquid Chromatography—so both A and B are correct."
+      },
+      {
+        id: 115,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Which material is used as supporting system in ion exchange chromatography?",
+        options: [
+          "Phenol",
+          "Metal",
+          "Resin",
+          "Carbohydrate"
+        ],
+        answer: 2,
+        reason: "Cross-linked insoluble polymeric resins (such as styrene–divinylbenzene copolymers) serve as the standard mechanically stable supporting matrix in ion-exchange chromatography."
+      },
+      {
+        id: 116,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Gel chromatography separates molecules primarily based on their:",
+        options: [
+          "Net electrical charge",
+          "Molecular size and shape",
+          "Partition coefficient in a non-polar solvent",
+          "Specific biological affinity"
+        ],
+        answer: 1,
+        reason: "Gel permeation/filtration (size-exclusion) chromatography separates macromolecules according to their hydrodynamic molecular size and shape relative to the stationary gel pore diameter."
+      },
+      {
+        id: 117,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Which of the following is NOT a typical biological interaction utilized in affinity chromatography?",
+        options: [
+          "Antigen – Antibody",
+          "Enzyme – Substrate",
+          "Cation – Anion non-specific binding",
+          "Receptor – Ligand"
+        ],
+        answer: 2,
+        reason: "Affinity chromatography exploits biospecific lock-and-key interactions (antigen–antibody, enzyme–substrate/inhibitor, receptor–ligand); non-specific cation–anion electrostatic binding is ion-exchange chromatography."
+      },
+      {
+        id: 118,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "Fluorimetry is based on which fundamental optical phenomenon?",
+        options: [
+          "Light absorption",
+          "Light scattering",
+          "Photoluminescence emission",
+          "Internal reflection"
+        ],
+        answer: 2,
+        reason: "Fluorimetry measures photoluminescence—specifically the rapid radiative emission of longer-wavelength photons from an excited singlet electronic state (S₁ → S₀) following photon absorption."
+      },
+      {
+        id: 119,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "In a standard fluorimeter, the light source and the detector are typically placed at what angle to each other?",
+        options: [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        answer: 2,
+        reason: "The detector is mounted at a 90° right angle to the excitation beam so that intense transmitted incident light does not reach the detector, maximizing sensitivity against a dark background."
+      },
+      {
+        id: 120,
+        batch: 12,
+        source: "tezpur",
+        paper: "Tezpur Sessional 2",
+        question: "The internal pores of the gel beads in gel chromatography are accessible to:",
+        options: [
+          "Large molecules only",
+          "Small molecules only",
+          "Both large and small molecules equally",
+          "None of the above"
+        ],
+        answer: 1,
+        reason: "Small molecules enter the internal pores of the porous gel matrix and travel a longer tortuous path (eluting last), while large molecules are excluded from the pores and elute first in the void volume."
+      },
+
+      // ==================== BATCH 13: Tezpur Sessional 3 (25-11-2026) ====================
+      {
+        id: 121,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "In adsorption column chromatography, separation of components occurs primarily due to differences in their:",
+        options: [
+          "Boiling points",
+          "Affinity towards the solid stationary phase",
+          "Partition coefficients between two immiscible liquids",
+          "Molecular size only"
+        ],
+        answer: 1,
+        reason: "Separation in adsorption chromatography depends on the differential adsorption affinity of solute molecules for active binding sites on the solid stationary phase versus their solubility in the mobile phase."
+      },
+      {
+        id: 122,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "Which technique separates charged particles using electric field?",
+        options: [
+          "Hydrolysis",
+          "Electrophoresis",
+          "Protein synthesis",
+          "Protein denaturing"
+        ],
+        answer: 1,
+        reason: "Electrophoresis is the migration and separation of charged ions or macromolecules (proteins, nucleic acids, amino acids) through a supporting medium under the influence of an applied electric field."
+      },
+      {
+        id: 123,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "Which of the following factor does not influence electrophoretic mobility?",
+        options: [
+          "Molecular weight",
+          "Shape of molecule",
+          "Size of molecule",
+          "Stereochemistry of molecule"
+        ],
+        answer: 3,
+        reason: "Electrophoretic mobility (μ = q / 6πηr) depends on net charge, molecular size/weight, molecular shape, buffer pH/ionic strength, and voltage—not optical stereochemistry (chirality) in achiral media."
+      },
+      {
+        id: 124,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "In chromatography, which of the following can the mobile phase be made of?",
+        options: [
+          "Solid or liquid",
+          "Liquid or gas",
+          "Gas only",
+          "Liquid only"
+        ],
+        answer: 1,
+        reason: "A chromatographic mobile phase must flow continuously through or over the stationary phase, so it can only be a fluid—either a liquid (LC, TLC, PC, HPLC) or a gas (GC)."
+      },
+      {
+        id: 125,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "Which of the following cannot be used as an adsorbent in Column adsorption chromatography?",
+        options: [
+          "Magnesium oxide",
+          "Silica gel",
+          "Activated alumina",
+          "Potassium permanganate"
+        ],
+        answer: 3,
+        reason: "Potassium permanganate (KMnO₄) is a water-soluble strong oxidizing agent rather than an insoluble, chemically inert solid adsorbent like silica gel, activated alumina, or magnesium oxide."
+      },
+      {
+        id: 126,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "In Column chromatography, the stationary phase is made of _____ and the mobile phase is made of _____:",
+        options: [
+          "Solid, liquid",
+          "Liquid, liquid",
+          "Liquid, gas",
+          "Solid, gas"
+        ],
+        answer: 0,
+        reason: "Classical column adsorption chromatography uses a finely divided solid adsorbent (e.g., silica gel or alumina) packed in a vertical glass column and a liquid solvent as the mobile phase."
+      },
+      {
+        id: 127,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "When is electrophoresis not used?",
+        options: [
+          "Separation of proteins",
+          "Separation of amino acids",
+          "Separation of Lipids",
+          "Separation of nucleic acids"
+        ],
+        answer: 2,
+        reason: "Electrophoresis requires ionizable, water-soluble charged analytes; neutral lipids do not carry an electric charge in aqueous buffers and are instead separated by TLC or GC."
+      },
+      {
+        id: 128,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "In nephelometry, the detector is placed at what angle relative to the incident light beam?",
+        options: [
+          "0°",
+          "45°",
+          "90°",
+          "180°"
+        ],
+        answer: 2,
+        reason: "In nephelometry, the photodetector is placed at 90° (perpendicular) to the incident beam to measure scattered light intensity, whereas turbidimetry measures transmitted light at 0° (180° straight through)."
+      },
+      {
+        id: 129,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "Turbidimetry is best suited for measuring suspensions that have:",
+        options: [
+          "Very low turbidity",
+          "High turbidity",
+          "Zero suspended solids",
+          "Colored transparent solutions"
+        ],
+        answer: 1,
+        reason: "Turbidimetry measures the decrease in transmitted light intensity through a suspension, making it suitable for concentrated/high-turbidity samples where attenuation is clearly measurable."
+      },
+      {
+        id: 130,
+        batch: 13,
+        source: "tezpur",
+        paper: "Tezpur Sessional 3",
+        question: "Which radiation source is most widely used in Atomic Absorption Spectroscopy (AAS) to emit sharp atomic lines specific to the analyte element?",
+        options: [
+          "Deuterium lamp",
+          "Tungsten filament lamp",
+          "Hollow Cathode Lamp",
+          "Nernst glower"
+        ],
+        answer: 2,
+        reason: "A Hollow Cathode Lamp (HCL) contains a cathode made of the analyte element, emitting narrow atomic resonance lines whose wavelengths match the narrow absorption profile of free ground-state atoms."
+      },
+
+      // ==================== BATCH 14: Ghy Sessional 1 (Oct-2026) ====================
+      {
+        id: 131,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Which electronic transition generally requires the lowest energy among the following?",
+        options: [
+          "σ → σ*",
+          "n → σ*",
+          "π → π*",
+          "n → π*"
+        ],
+        answer: 3,
+        reason: "Non-bonding (n) orbitals lie higher in energy than bonding σ and π orbitals, while π* antibonding orbitals lie lower than σ*. Hence n → π* has the smallest energy gap (longest λmax)."
+      },
+      {
+        id: 132,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Identify the group that acts as a chromophore in UV-Visible spectroscopy:",
+        options: [
+          "–OH",
+          "–NH₂",
+          "–C=C–",
+          "–CH₃"
+        ],
+        answer: 2,
+        reason: "A chromophore is a covalently unsaturated group responsible for electronic absorption (such as –C=C–, –C=O, –N=N–), whereas –OH and –NH₂ are auxochromes containing lone pairs."
+      },
+      {
+        id: 133,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Select the phenomenon in which absorption maximum shifts towards a longer wavelength:",
+        options: [
+          "Hypsochromic shift",
+          "Bathochromic shift",
+          "Hypochromic effect",
+          "Hyperchromic effect"
+        ],
+        answer: 1,
+        reason: "Bathochromic shift (red shift) is a shift of λmax to a longer wavelength (lower energy), whereas hypsochromic shift (blue shift) is a shift to a shorter wavelength."
+      },
+      {
+        id: 134,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Identify the factors on which absorption depends according to Beer-Lambert's Law:",
+        options: [
+          "Wavelength only",
+          "Concentration and path length",
+          "Frequency only",
+          "Transmittance and wavelength"
+        ],
+        answer: 1,
+        reason: "Beer–Lambert's law states that absorbance (A = ε · b · c) is directly proportional to the concentration of the absorbing solute (c) and the path length of the sample cuvette (b)."
+      },
+      {
+        id: 135,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Identify the detector commonly used in UV-Visible spectrophotometers for sensitive detection of radiation:",
+        options: [
+          "Golay cell",
+          "Photomultiplier tube",
+          "Bolometer",
+          "Thermocouple"
+        ],
+        answer: 1,
+        reason: "A Photomultiplier Tube (PMT) provides internal cascade amplification of photoelectrons via dynodes, making it the primary high-sensitivity detector in UV-Vis spectrophotometers (Golay cell, bolometer, and thermocouple are IR thermal detectors)."
+      },
+      {
+        id: 136,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Choose the radiation source commonly used in the UV region of a UV-Visible spectrophotometer:",
+        options: [
+          "Tungsten lamp",
+          "Deuterium lamp",
+          "Nernst glower",
+          "Globar"
+        ],
+        answer: 1,
+        reason: "A Deuterium discharge lamp emits a continuous, high-intensity UV spectrum from 190 to 400 nm; tungsten is for visible light, while Nernst glower and Globar are IR sources."
+      },
+      {
+        id: 137,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "The main function of a monochromator is to:",
+        options: [
+          "Detect radiation",
+          "Generate radiation",
+          "Isolate a desired wavelength",
+          "Amplify electrical signals"
+        ],
+        answer: 2,
+        reason: "A monochromator (entrance slit, collimating mirror, prism/grating dispersing element, and exit slit) disperses polychromatic source light and isolates a narrow band of desired monochromatic wavelength."
+      },
+      {
+        id: 138,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Select the detector that operates based on the thermal effect of infrared radiation:",
+        options: [
+          "Photomultiplier tube",
+          "Photovoltaic cell",
+          "Thermocouple",
+          "Silicon photodiode"
+        ],
+        answer: 2,
+        reason: "Infrared photons have low energy and are detected via their heating effect using thermal transducers such as thermocouples, thermopiles, bolometers, or Golay pneumatic cells."
+      },
+      {
+        id: 139,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Determine the λmax of the aryl compound 4-amino-2-hydroxybenzaldehyde (p-NH₂, o-OH substituted benzaldehyde) using Woodward–Fieser / Scott rules:",
+        options: [
+          "257 nm",
+          "282 nm",
+          "315 nm",
+          "340 nm"
+        ],
+        answer: 2,
+        reason: "Using Scott's rules for substituted benzaldehydes (Ar–CHO): Base parent value for benzaldehyde = 250 nm + ortho-OH (+7 nm) + para-NH₂ (+58 nm) = 315 nm (closely matching experimental ~315–318 nm)."
+      },
+      {
+        id: 140,
+        batch: 14,
+        source: "ghy",
+        paper: "Ghy Sessional 1",
+        question: "Differentiate between stretching and bending vibrations in IR spectroscopy based on the type of molecular movement involved. Which statement is correct?",
+        options: [
+          "Both involve only change in bond length",
+          "Stretching involves bond length change, while bending involves bond angle change",
+          "Stretching involves bond angle change, while bending involves bond length change",
+          "Both involve only rotational movement"
+        ],
+        answer: 1,
+        reason: "Stretching vibrations (symmetric and asymmetric) involve rhythmic oscillation of interatomic bond distance along the bond axis, whereas bending vibrations (scissoring, rocking, wagging, twisting) alter the angle between bonds."
+      },
+
+      // ==================== BATCH 15: Ghy Sessional 2 (Nov-2026) ====================
+      {
+        id: 141,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "The conversion of an excited electron from a higher vibrational level to a lower vibrational level within the same electronic state is:",
+        options: [
+          "Internal conversion",
+          "Vibrational relaxation",
+          "Intersystem crossing",
+          "External conversion"
+        ],
+        answer: 1,
+        reason: "Vibrational relaxation is the rapid non-radiative dissipation of excess vibrational energy through solvent collisions as an excited molecule drops from higher vibrational levels (v > 0) to the lowest vibrational level (v = 0) of the same electronic state."
+      },
+      {
+        id: 142,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "The electronic transition responsible for fluorescence is generally:",
+        options: [
+          "S₀ to S₁",
+          "T₁ to S₀",
+          "S₁ to S₀",
+          "S₀ to T₁"
+        ],
+        answer: 2,
+        reason: "Fluorescence is spin-allowed radiative relaxation from the lowest vibrational level of the first excited singlet state (S₁) back to the ground singlet state (S₀), whereas T₁ → S₀ is phosphorescence."
+      },
+      {
+        id: 143,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Which source is commonly used in fluorescence spectrophotometers?",
+        options: [
+          "Tungsten lamp",
+          "Hydrogen lamp",
+          "Xenon arc lamp",
+          "All of the above"
+        ],
+        answer: 2,
+        reason: "Because fluorescence emission intensity is directly proportional to excitation source intensity (I₀), high-intensity Xenon arc lamps emitting intense continuous radiation from 250 to 800 nm are standard."
+      },
+      {
+        id: 144,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Which detector is commonly used in fluorescence spectroscopy?",
+        options: [
+          "Thermocouple",
+          "Thermistor",
+          "Photomultiplier tube",
+          "Refractive index detector"
+        ],
+        answer: 2,
+        reason: "Fluorescence signals are low-intensity light emissions; a Photomultiplier Tube (PMT) is universally employed due to its ultra-high sensitivity and internal signal amplification."
+      },
+      {
+        id: 145,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Which of the following is a common fluorescence quencher?",
+        options: [
+          "Nitrogen",
+          "Argon",
+          "Helium",
+          "Oxygen"
+        ],
+        answer: 3,
+        reason: "Dissolved molecular oxygen (O₂) is paramagnetic (triplet ground state) and strongly quenches fluorescence by promoting intersystem crossing to the triplet state and collisional energy transfer."
+      },
+      {
+        id: 146,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "The Rf value of a compound generally lies between:",
+        options: [
+          "0 and 1",
+          "2 and 3",
+          "1 and 2",
+          "3 and 4"
+        ],
+        answer: 0,
+        reason: "Because a solute cannot migrate faster than the mobile phase solvent front (and cannot move backward from the origin), Rf = d_solute / d_solvent always lies between 0 and 1."
+      },
+      {
+        id: 147,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Detecting agent used in TLC for Cardiac glycosides is:",
+        options: [
+          "Xylene",
+          "Ferric chloride",
+          "3,5-dinitrobenzoic acid",
+          "Both (a) & (c)"
+        ],
+        answer: 2,
+        reason: "Kedde's reagent (3,5-dinitrobenzoic acid in methanolic KOH) reacts specifically with the unsaturated lactone ring (butenolide) of cardiac glycosides to produce violet-purple spots."
+      },
+      {
+        id: 148,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "The liquid passing through the glass column is called:",
+        options: [
+          "Eluent",
+          "Adsorbate",
+          "Adsorbent",
+          "None of the above"
+        ],
+        answer: 0,
+        reason: "The fresh mobile phase solvent entering and passing through a chromatographic column is called the eluent, while the liquid emerging from the column outlet is the eluate."
+      },
+      {
+        id: 149,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Air bubbles in a packed column may cause:",
+        options: [
+          "Improved resolution",
+          "Poor separation",
+          "Increased purity",
+          "Both (a) & (c)"
+        ],
+        answer: 1,
+        reason: "Air bubbles or cracks in a packed chromatographic bed disrupt uniform mobile phase flow, causing channeling, band broadening, distorted zones, and poor separation."
+      },
+      {
+        id: 150,
+        batch: 15,
+        source: "ghy",
+        paper: "Ghy Sessional 2",
+        question: "Silica gel H stands for:",
+        options: [
+          "Silica gel + binder",
+          "Silica gel + Gypsum",
+          "Silica gel + Indicator",
+          "Silica gel + No binder"
+        ],
+        answer: 3,
+        reason: "In TLC nomenclature: Silica gel G contains Gypsum (CaSO₄) binder, Silica gel H contains no foreign binder (H = 'ohne' / without binder), and GF₂₅₄ contains both gypsum and a 254 nm fluorescent indicator."
+      }
+    ];
+
+    const SOURCE_FILTERS = [
+      { id: "all", label: "All 150", count: 150 },
+      { id: "endterm", label: "End-Term (100)", count: 100 },
+      { id: "tezpur", label: "Tezpur Sessional 1–3 (30)", count: 30 },
+      { id: "ghy", label: "Ghy Sessional 1–2 (20)", count: 20 }
+    ];
+
+    const BATCH_META = [
+      { batch: 1, source: "endterm", shortName: "Batch 1", title: "Batch 1", tag: "Nov 2023 End-Term • Q1–10" },
+      { batch: 2, source: "endterm", shortName: "Batch 2", title: "Batch 2", tag: "Nov 2023 End-Term • Q11–20" },
+      { batch: 3, source: "endterm", shortName: "Batch 3", title: "Batch 3", tag: "Apr 2021 End-Term • Q1–10" },
+      { batch: 4, source: "endterm", shortName: "Batch 4", title: "Batch 4", tag: "Apr 2021 End-Term • Q11–20" },
+      { batch: 5, source: "endterm", shortName: "Batch 5", title: "Batch 5", tag: "Dec 2022 End-Term • Q1–10" },
+      { batch: 6, source: "endterm", shortName: "Batch 6", title: "Batch 6", tag: "Dec 2022 End-Term • Q11–20" },
+      { batch: 7, source: "endterm", shortName: "Batch 7", title: "Batch 7", tag: "Feb 2021 End-Term • Q1–10" },
+      { batch: 8, source: "endterm", shortName: "Batch 8", title: "Batch 8", tag: "Feb 2021 End-Term • Q11–20" },
+      { batch: 9, source: "endterm", shortName: "Batch 9", title: "Batch 9", tag: "Nov 2024 End-Term • Q1–10" },
+      { batch: 10, source: "endterm", shortName: "Batch 10", title: "Batch 10", tag: "Nov 2024 End-Term • Q11–20" },
+      { batch: 11, source: "tezpur", shortName: "Tezpur 1", title: "Batch 11 — Tezpur Sessional 1", tag: "09.09.2026 • Q1.1–1.10" },
+      { batch: 12, source: "tezpur", shortName: "Tezpur 2", title: "Batch 12 — Tezpur Sessional 2", tag: "02-11-2026 • Q1.1–1.10" },
+      { batch: 13, source: "tezpur", shortName: "Tezpur 3", title: "Batch 13 — Tezpur Sessional 3", tag: "25-11-2026 • Q1.1–1.10" },
+      { batch: 14, source: "ghy", shortName: "Ghy 1", title: "Batch 14 — Ghy Sessional 1", tag: "Oct-2026 • Q I–X" },
+      { batch: 15, source: "ghy", shortName: "Ghy 2", title: "Batch 15 — Ghy Sessional 2", tag: "Nov-2026 • Q1–10" }
+    ];
+
+    const STORAGE_KEY = "bp701t_ima_mcq_state_v2_150";
+
+    // Application State
+    let state = {
+      currentBatch: 1,
+      sourceFilter: "all",   // 'all' | 'endterm' | 'tezpur' | 'ghy'
+      answers: {},           // { [questionId]: selectedOptionIndex }
+      submittedBatches: {},  // { [batchNum]: true }
+      instantMode: false,    // false = Reveal reasons at end of batch; true = Reveal immediately on click
+      filter: "all",         // 'all' | 'wrong'
+      view: "practice",      // 'practice' | 'missed' | 'revise'
+      cleared: {},           // { [questionId]: true } once answered right in a revision round
+      revision: null         // active revision round
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, filter: "all", view: "practice" };
+          if (state.currentBatch < 1 || state.currentBatch > 15) {
+            state.currentBatch = 1;
+          }
+        }
+      } catch (e) {
+        console.warn("Could not load saved progress:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save progress:", e);
+      }
+    }
+
+    // Helpers
+    function getBatchQuestions(batchNum) {
+      return MCQ_DATA.filter(q => q.batch === batchNum);
+    }
+
+    function getBatchScore(batchNum) {
+      const qs = getBatchQuestions(batchNum);
+      let correct = 0;
+      qs.forEach(q => {
+        if (state.answers[q.id] === q.answer) correct++;
+      });
+      return correct;
+    }
+
+    function getVisibleBatches() {
+      if (state.sourceFilter === "all") return BATCH_META;
+      return BATCH_META.filter(m => m.source === state.sourceFilter);
+    }
+
+    // Actions
+    function setSourceFilter(sourceId) {
+      state.view = "practice";
+      state.sourceFilter = sourceId;
+      state.filter = "all";
+      const visible = getVisibleBatches();
+      if (!visible.some(m => m.batch === state.currentBatch) && visible.length > 0) {
+        state.currentBatch = visible[0].batch;
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function selectBatch(batchNum) {
+      state.view = "practice";
+      state.currentBatch = batchNum;
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function toggleFeedbackMode() {
+      state.instantMode = !state.instantMode;
+      saveState();
+      render();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      const q = MCQ_DATA.find(item => item.id === questionId);
+      if (!q) return;
+
+      const isBatchSubmitted = !!state.submittedBatches[q.batch];
+      if (isBatchSubmitted) return;
+      if (state.instantMode && state.answers[questionId] !== undefined) return;
+
+      state.answers[questionId] = optionIndex;
+
+      // Check if all 10 questions in this batch have now been answered
+      const batchQs = getBatchQuestions(q.batch);
+      const allAnswered = batchQs.every(item => state.answers[item.id] !== undefined);
+
+      if (allAnswered) {
+        state.submittedBatches[q.batch] = true;
+        saveState();
+        render();
+        setTimeout(() => {
+          const summaryEl = document.getElementById("batchSummarySection");
+          if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+        }, 120);
+        return;
+      }
+
+      saveState();
+      render();
+    }
+
+    function submitCurrentBatch() {
+      state.submittedBatches[state.currentBatch] = true;
+      saveState();
+      render();
+      setTimeout(() => {
+        const summaryEl = document.getElementById("batchSummarySection");
+        if (summaryEl && !summaryEl.classList.contains("hidden")) document.getElementById("summaryHeadline").focus();
+      }, 100);
+    }
+
+    function resetCurrentBatch() {
+      const batchQs = getBatchQuestions(state.currentBatch);
+      batchQs.forEach(q => {
+        delete state.answers[q.id];
+      });
+      delete state.submittedBatches[state.currentBatch];
+      batchQs.forEach(q => { delete state.cleared[q.id]; });
+      state.filter = "all";
+      saveState();
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.submittedBatches = {};
+      state.cleared = {};
+      state.revision = null;
+      state.filter = "all";
+      saveState();
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function goToNextBatch() {
+      const visible = getVisibleBatches();
+      const idx = visible.findIndex(m => m.batch === state.currentBatch);
+      if (idx !== -1 && idx + 1 < visible.length) {
+        selectBatch(visible[idx + 1].batch);
+      } else if (visible.length > 0) {
+        selectBatch(visible[0].batch);
+      }
+    }
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      render();
+    }
+
+    // Rendering
+    function render() {
+      const activeElement = document.activeElement;
+      const activeAction = activeElement.getAttribute("onclick");
+      const questionHeading = activeElement.closest(".quiz-question")?.querySelector("h3").id;
+      renderHeaderControls();
+      renderSourceFilterBar();
+      renderBatchNav();
+      const missedMode = state.view === "missed";
+      const reviseMode = state.view === "revise";
+      document.getElementById("practiceView").classList.toggle("hidden", missedMode || reviseMode);
+      document.getElementById("missedView").classList.toggle("hidden", !missedMode);
+      document.getElementById("reviseView").classList.toggle("hidden", !reviseMode);
+      if (reviseMode) renderRevise();
+      else if (missedMode) renderMissedView();
+      else { renderBatchBody(); renderRoundBanner(); }
+      if (activeAction && (!activeElement.isConnected || !activeElement.getClientRects().length)) {
+        const replacement = [...document.querySelectorAll("button[onclick]")].find(button => button.getAttribute("onclick") === activeAction && !button.disabled && button.getClientRects().length);
+        if (replacement) replacement.focus({ preventScroll: true });
+        else if (questionHeading) document.getElementById(questionHeading)?.focus({ preventScroll: true });
+      }
+    }
+
+    // ---- Missed-question review (across all graded batches) ----
+    function getMissed() {
+      return MCQ_DATA.filter(q => state.submittedBatches[q.batch] && state.answers[q.id] !== q.answer && !state.cleared[q.id]);
+    }
+    function openMissed() {
+      state.view = "missed";
+      render();
+      const heading = document.querySelector("#missedView h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    function closeMissed() {
+      state.view = "practice";
+      render();
+      document.getElementById("batchTitle").focus();
+    }
+    let resetArmed = false, resetTimer = null;
+    function confirmResetAll() {
+      const btn = document.getElementById("resetAllBtn");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "Click again to confirm: this erases all progress";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "Clear All Saved Progress"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "Clear All Saved Progress";
+      resetAllProgress();
+    }
+    function renderMissedView() {
+      const missed = getMissed();
+      const L = ["a", "b", "c", "d"];
+      const groups = [["endterm", "End-Term"], ["tezpur", "Tezpur Sessionals"], ["ghy", "Ghy Sessionals"]];
+      const stats = groups.map(([id, label]) => {
+        const qs = MCQ_DATA.filter(q => q.source === id && state.submittedBatches[q.batch]);
+        const ok = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = qs.length ? Math.round(ok / qs.length * 100) + "%" : "–";
+        return `<div class="bg-white border border-zinc-200 rounded-xl p-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-mono">${label}</div>
+          <div class="text-lg font-semibold text-zinc-900 mt-0.5">${pct}</div>
+          <div class="text-xs text-zinc-500">${ok}/${qs.length} correct in graded batches</div></div>`;
+      }).join("");
+      const list = missed.length === 0
+        ? `<div class="bg-white border border-zinc-200 rounded-xl p-8 text-center text-sm text-zinc-600">Nothing missed yet. Finish a batch and any wrong answers will collect here for revision.</div>`
+        : missed.map(q => {
+            const mine = state.answers[q.id];
+            return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[10px] text-zinc-400">${q.paper} • Batch ${q.batch}</span>
+                <button onclick="selectBatch(${q.batch})" class="text-xs text-zinc-500 hover:text-zinc-900 underline underline-offset-2">Retry this batch</button>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+              <p class="text-xs text-emerald-700 font-medium mt-2.5">✓ (${L[q.answer]}) ${q.options[q.answer]}</p>
+              ${mine !== undefined ? `<p class="text-xs text-rose-600 mt-1">✕ You chose (${L[mine]}) ${q.options[mine]}</p>` : ""}
+              <div class="mt-3 bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div>
+            </article>`;
+          }).join("");
+      document.getElementById("missedView").innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div>
+            <h2 class="text-lg font-semibold text-zinc-900">Review missed (${missed.length})</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Every wrong answer from your graded batches, in one place.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${missed.length ? `<button onclick="startRevision('all')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-900 text-white transition">Revise these (${missed.length})</button>` : ""}
+            <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">← Back</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">${stats}</div>
+        <div class="space-y-4">${list}</div>`;
+    }
+
+    // ---- Revision rounds: missed questions come back until answered correctly ----
+    function scopeBatches(scope) {
+      return BATCH_META.filter(m => scope === "all" || m.source === scope).map(m => m.batch);
+    }
+    function scopeMissed(scope) {
+      const b = scopeBatches(scope);
+      return getMissed().filter(q => b.includes(q.batch));
+    }
+    function sectionDone(scope) {
+      return scopeBatches(scope).every(b => state.submittedBatches[b]);
+    }
+    function scopeLabel(scope) {
+      const f = SOURCE_FILTERS.find(s => s.id === scope);
+      return f ? f.label : "All";
+    }
+    function shuffleArr(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function startRevision(scope) {
+      const qs = scopeMissed(scope);
+      if (!qs.length) return;
+      const prev = state.revision;
+      state.revision = {
+        scope, round: prev && prev.scope === scope ? prev.round + 1 : 1,
+        queue: shuffleArr(qs.map(q => q.id)), answers: {}, page: 0, done: false
+      };
+      state.view = "revise";
+      saveState(); render();
+      focusRevision();
+    }
+    function resumeRevision() {
+      state.view = "revise";
+      render();
+      focusRevision();
+    }
+    function answerRevision(id, idx) {
+      const r = state.revision;
+      if (!r || r.answers[id] !== undefined) return;
+      const q = MCQ_DATA.find(x => x.id === id);
+      r.answers[id] = idx;
+      if (idx === q.answer) state.cleared[id] = true;
+      saveState(); render();
+    }
+    function nextRevPage() {
+      state.revision.page++;
+      saveState(); render();
+      focusRevision();
+    }
+    function finishRound() {
+      state.revision.done = true;
+      saveState(); render();
+      focusRevision();
+    }
+    function focusRevision() {
+      const heading = document.querySelector("#reviseView h2");
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+    }
+    function renderRoundBanner() {
+      const el = document.getElementById("roundBanner");
+      const scope = state.sourceFilter;
+      const box = "bg-white border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+      const btn = "shrink-0 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium transition";
+      if (state.revision && !state.revision.done) {
+        el.innerHTML = `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Revision round ${state.revision.round} in progress</p><p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(state.revision.scope)} • pick up where you left off.</p></div><button onclick="resumeRevision()" class="${btn}">Resume round</button></div>`;
+      } else if (sectionDone(scope)) {
+        const n = scopeMissed(scope).length;
+        el.innerHTML = n
+          ? `<div class="${box}"><div><p class="text-sm font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}</p><p class="text-xs text-zinc-500 mt-0.5">${n} question${n === 1 ? "" : "s"} to revise. They reappear in rounds until you get each one right.</p></div><button onclick="startRevision('${scope}')" class="${btn}">Start revision round (${n})</button></div>`
+          : `<div class="${box}"><p class="text-sm text-zinc-700"><span class="font-semibold text-zinc-900">Section complete: ${scopeLabel(scope)}.</span> Nothing left to revise.</p></div>`;
+      } else {
+        el.innerHTML = "";
+      }
+    }
+    function renderRevise() {
+      const r = state.revision;
+      const el = document.getElementById("reviseView");
+      if (!r) { state.view = "practice"; render(); return; }
+      const L = ["a", "b", "c", "d"], PAGE = 10;
+      const total = r.queue.length;
+      const answered = r.queue.filter(id => r.answers[id] !== undefined).length;
+      const head = `<div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-zinc-200">
+          <div><h2 class="text-lg font-semibold text-zinc-900">Revision round ${r.round}</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">${scopeLabel(r.scope)} • ${answered} of ${total} answered</p></div>
+          <button onclick="closeMissed()" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 transition">Leave round</button></div>
+        <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden mb-5"><div class="h-full bg-slate-800 transition-all" style="width:${total ? answered / total * 100 : 0}%"></div></div>`;
+      if (r.done) {
+        const ok = r.queue.filter(id => r.answers[id] === MCQ_DATA.find(q => q.id === id).answer).length;
+        const left = scopeMissed(r.scope).length;
+        el.innerHTML = head + `<div class="bg-white border border-zinc-200 rounded-xl p-6 text-center">
+          <h3 class="text-xl font-semibold text-zinc-900">${ok} / ${total} cleared this round</h3>
+          <p class="text-sm text-zinc-600 mt-1.5">${left ? `${left} still to master. Those come back in the next round.` : "Everything in this section is now cleared. Well done."}</p>
+          <div class="flex items-center justify-center gap-2 mt-5">
+            ${left ? `<button onclick="startRevision('${r.scope}')" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium">Another round (${left})</button>` : ""}
+            <button onclick="closeMissed()" class="px-4 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700">Back to practice</button>
+          </div></div>`;
+        return;
+      }
+      const ids = r.queue.slice(r.page * PAGE, r.page * PAGE + PAGE);
+      const cards = ids.map((id, i) => {
+        const q = MCQ_DATA.find(x => x.id === id);
+        const mine = r.answers[id];
+        const shown = mine !== undefined;
+        const opts = q.options.map((t, oi) => {
+          let cls = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800", lcls = "bg-zinc-100 text-zinc-600 border-zinc-200", tag = "";
+          if (shown) {
+            if (oi === q.answer) { cls = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium"; lcls = "bg-emerald-600 text-white border-emerald-600"; tag = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`; }
+            else if (oi === mine) { cls = "border-rose-400 bg-rose-50/70 text-rose-950"; lcls = "bg-rose-600 text-white border-rose-600"; tag = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`; }
+            else { cls = "border-zinc-100 bg-zinc-50/40 text-zinc-400"; lcls = "bg-zinc-100 text-zinc-400 border-zinc-200"; }
+          }
+          return `<button type="button" ${shown ? "disabled" : ""} onclick="answerRevision(${id}, ${oi})" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${cls} disabled:cursor-default"><span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${lcls}">${L[oi]}</span><span class="leading-snug">${t}</span>${tag}</button>`;
+        }).join("");
+        const why = shown ? `<div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in"><div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700"><span class="font-semibold text-zinc-900">Reason: </span>${q.reason}</div></div>` : "";
+        return `<article class="bg-white border border-zinc-200 rounded-xl p-4 sm:p-5"><div class="flex items-baseline gap-2 mb-3"><span class="font-mono text-xs font-medium text-zinc-400">Q${r.page * PAGE + i + 1}.</span><h3 class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3></div><div class="space-y-2">${opts}</div>${why}</article>`;
+      }).join("");
+      const pageDone = ids.every(id => r.answers[id] !== undefined);
+      const lastPage = (r.page + 1) * PAGE >= total;
+      const nav = pageDone
+        ? `<div class="flex justify-end mt-6"><button onclick="${lastPage ? "finishRound()" : "nextRevPage()"}" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium">${lastPage ? "See round result" : "Next 10 →"}</button></div>`
+        : "";
+      el.innerHTML = head + `<div class="space-y-4">${cards}</div>` + nav;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.("input, textarea, select, [contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (state.view === "missed" || state.view === "revise") { if (k === "escape") closeMissed(); return; }
+      if (!document.getElementById("shortcuts").checked) return;
+      if (state.submittedBatches[state.currentBatch]) { if (k === "n") goToNextBatch(); return; }
+      if (k.length !== 1) return;
+      const idx = "abcd1234".indexOf(k);
+      if (idx < 0) return;
+      const q = getBatchQuestions(state.currentBatch).find(x => state.answers[x.id] === undefined);
+      if (q && idx % 4 < q.options.length) selectOption(q.id, idx % 4);
+    });
+
+    function renderHeaderControls() {
+      const attempted = MCQ_DATA.filter(question => state.answers[question.id] !== undefined).length;
+      const evaluated = MCQ_DATA.filter(question => state.answers[question.id] !== undefined && (state.instantMode || state.submittedBatches[question.batch]));
+      const evaluatedCorrect = evaluated.filter(question => state.answers[question.id] === question.answer).length;
+      document.getElementById("overallAttempted").textContent = `${attempted} / ${MCQ_DATA.length}`;
+      document.getElementById("overallScore").textContent = evaluated.length ? `${evaluatedCorrect} / ${evaluated.length}` : "—";
+      document.getElementById("overallAccuracy").textContent = evaluated.length ? `${Math.round(evaluatedCorrect / evaluated.length * 100)}%` : "—";
+      document.getElementById("modeToggleBtn").setAttribute("aria-pressed", state.instantMode);
+      document.getElementById("modeLabel").textContent = state.instantMode ? "Reasons immediately" : "Reasons after batch";
+    }
+
+    function renderSourceFilterBar() {
+      const bar = document.getElementById("sourceFilterBar");
+      bar.innerHTML = SOURCE_FILTERS.map(sf => {
+        const isActive = state.sourceFilter === sf.id;
+        const cls = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium"
+          : "bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100 hover:text-zinc-900";
+        return `
+          <button
+            onclick="setSourceFilter('${sf.id}')"
+            aria-pressed="${isActive}"
+            class="shrink-0 px-2.5 py-1 rounded-md border text-xs transition ${cls}"
+          >
+            ${sf.label}
+          </button>
+        `;
+      }).join("") + `
+          <button onclick="openMissed()" class="shrink-0 ml-auto px-2.5 py-1 rounded-md border text-xs transition ${state.view === 'missed' ? 'bg-rose-50 text-rose-700 border-rose-300 font-medium' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50'}">
+            Review missed (${getMissed().length})
+          </button>`;
+    }
+
+    function renderBatchNav() {
+      const nav = document.getElementById("batchNav");
+      const visibleBatches = getVisibleBatches();
+      document.getElementById("selected-set").textContent = BATCH_META.find(meta => meta.batch === state.currentBatch)?.shortName || "";
+
+      nav.innerHTML = visibleBatches.map(meta => {
+        const isActive = state.currentBatch === meta.batch;
+        const isSubmitted = !!state.submittedBatches[meta.batch];
+        const batchQs = getBatchQuestions(meta.batch);
+        const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+        const score = getBatchScore(meta.batch);
+
+        let badgeHtml = "";
+        if (isSubmitted) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${score}/${batchQs.length}</span>`;
+        } else if (answeredCount > 0) {
+          badgeHtml = `<span class="ml-1.5 font-mono text-[10px] px-1.5 py-0.2 rounded ${isActive ? 'bg-slate-700 text-slate-200' : 'bg-zinc-200/80 text-zinc-600'}">${answeredCount}/${batchQs.length}</span>`;
+        }
+
+        const btnClass = isActive
+          ? "bg-slate-900 text-white border-slate-900 font-medium shadow-xs"
+          : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-300 hover:text-zinc-900";
+
+        return `
+          <button
+            onclick="selectBatch(${meta.batch})"
+            aria-pressed="${isActive && state.view === 'practice'}"
+            class="shrink-0 px-3 py-1.5 rounded-lg border text-xs transition flex items-center ${btnClass}"
+          >
+            <span>${meta.shortName}</span>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBatchBody() {
+      const meta = BATCH_META.find(m => m.batch === state.currentBatch) || BATCH_META[0];
+      const batchQs = getBatchQuestions(state.currentBatch);
+      const totalQuestions = batchQs.length;
+      const isSubmitted = !!state.submittedBatches[state.currentBatch];
+      const answeredCount = batchQs.filter(q => state.answers[q.id] !== undefined).length;
+      const score = getBatchScore(state.currentBatch);
+
+      // Update Subheader
+      document.getElementById("batchTitle").textContent = meta.title;
+      document.getElementById("batchPaperTag").textContent = meta.tag;
+
+      const instructionEl = document.getElementById("batchInstruction");
+      if (isSubmitted) {
+        instructionEl.textContent = "Batch completed. Review the correct answers and explanations below.";
+      } else if (state.instantMode) {
+        instructionEl.textContent = "Instant mode active: Click any option to immediately see the answer and reason.";
+      } else {
+        instructionEl.textContent = "Choose an answer for each question. Explanations appear after you finish or submit the batch.";
+      }
+
+      // Filter buttons visibility
+      const filterGroup = document.getElementById("filterGroup");
+      if (isSubmitted) {
+        filterGroup.classList.remove("hidden");
+        filterGroup.classList.add("flex");
+        const missedCount = totalQuestions - score;
+        document.getElementById("filterAllBtn").textContent = `All (${totalQuestions})`;
+        document.getElementById("filterWrongBtn").textContent = `Missed (${missedCount})`;
+        document.getElementById("filterAllBtn").setAttribute("aria-pressed", state.filter === "all");
+        document.getElementById("filterWrongBtn").setAttribute("aria-pressed", state.filter === "wrong");
+
+        document.getElementById("filterAllBtn").className = state.filter === "all"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+
+        document.getElementById("filterWrongBtn").className = state.filter === "wrong"
+          ? "px-2.5 py-1 rounded-md bg-white text-zinc-900 font-medium shadow-xs"
+          : "px-2.5 py-1 rounded-md text-zinc-600 hover:text-zinc-900";
+      } else {
+        filterGroup.classList.add("hidden");
+        filterGroup.classList.remove("flex");
+      }
+
+      // Progress Bar
+      document.getElementById("progressText").textContent = `${answeredCount} of ${totalQuestions} answered`;
+      const progressBar = document.getElementById("progressBar");
+      progressBar.max = totalQuestions;
+      progressBar.value = answeredCount;
+      document.getElementById("batchStatusText").textContent = isSubmitted
+        ? `Scored ${score}/${totalQuestions}`
+        : `${totalQuestions - answeredCount} remaining`;
+
+      // Render Questions
+      const container = document.getElementById("questionsContainer");
+      const visibleQs = batchQs.filter(q => {
+        if (!isSubmitted || state.filter === "all") return true;
+        return state.answers[q.id] !== q.answer;
+      });
+      document.getElementById("questionNav").innerHTML = visibleQs.map(q => {
+        const number = batchQs.indexOf(q) + 1;
+        const answered = state.answers[q.id] !== undefined;
+        return `<button type="button" class="question-jump button" data-answered="${answered}" aria-label="Question ${number}, ${answered ? 'answered' : 'unanswered'}" onclick="document.getElementById('question-title-${q.id}').focus()">${number}${answered ? '<span aria-hidden="true"> ✓</span>' : ''}</button>`;
+      }).join("");
+
+      if (visibleQs.length === 0 && isSubmitted && state.filter === "wrong") {
+        container.innerHTML = `
+          <div class="bg-white border border-zinc-200 rounded-xl p-8 text-center">
+            <p class="text-sm font-medium text-zinc-900">Perfect score! No missed questions in this batch.</p>
+            <button onclick="setFilter('all')" class="mt-2 text-xs text-zinc-500 underline">Show all ${totalQuestions} questions</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = visibleQs.map((q) => {
+          const userChoice = state.answers[q.id];
+          const isAnswered = userChoice !== undefined;
+          const revealThisQuestion = isSubmitted || (state.instantMode && isAnswered);
+          const isCorrect = userChoice === q.answer;
+
+          const batchIndex = batchQs.findIndex(item => item.id === q.id) + 1;
+
+          let statusBadge = "";
+          if (revealThisQuestion) {
+            if (!isAnswered) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">Unanswered</span>`;
+            } else if (isCorrect) {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Correct</span>`;
+            } else {
+              statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Incorrect</span>`;
+            }
+          } else if (isAnswered) {
+            statusBadge = `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700">Selected</span>`;
+          }
+
+          const optionLetters = ["a", "b", "c", "d"];
+          const optionsHtml = q.options.map((optText, optIdx) => {
+            const isSelected = userChoice === optIdx;
+            const isRightOption = q.answer === optIdx;
+
+            let wrapperClass = "border-zinc-200 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-800";
+            let letterClass = "bg-zinc-100 text-zinc-600 border-zinc-200";
+            let rightIcon = "";
+
+            if (!revealThisQuestion) {
+              if (isSelected) {
+                wrapperClass = "border-slate-800 bg-slate-100/80 text-slate-950 font-medium";
+                letterClass = "bg-slate-800 text-white border-slate-800";
+              }
+            } else {
+              if (isRightOption) {
+                wrapperClass = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-medium";
+                letterClass = "bg-emerald-600 text-white border-emerald-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-emerald-700">✓ Answer</span>`;
+              } else if (isSelected && !isRightOption) {
+                wrapperClass = "border-rose-400 bg-rose-50/70 text-rose-950";
+                letterClass = "bg-rose-600 text-white border-rose-600";
+                rightIcon = `<span class="ml-auto text-xs font-medium text-rose-700">✕ Your choice</span>`;
+              } else {
+                wrapperClass = "border-zinc-100 bg-zinc-50/40 text-zinc-400";
+                letterClass = "bg-zinc-100 text-zinc-400 border-zinc-200";
+              }
+            }
+
+            const disabledAttr = (isSubmitted || (state.instantMode && isAnswered)) ? "disabled" : "";
+
+            return `
+              <button
+                type="button"
+                aria-pressed="${isSelected}"
+                ${disabledAttr}
+                onclick="selectOption(${q.id}, ${optIdx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${wrapperClass} disabled:cursor-default"
+              >
+                <span class="w-6 h-6 shrink-0 rounded-md border text-xs font-mono flex items-center justify-center uppercase ${letterClass}">
+                  ${optionLetters[optIdx]}
+                </span>
+                <span class="leading-snug">${optText}</span>
+                ${rightIcon}
+              </button>
+            `;
+          }).join("");
+
+          const reasonHtml = revealThisQuestion ? `
+            <div class="mt-3.5 pt-3 border-t border-zinc-100 fade-in">
+              <div class="bg-zinc-50 border border-zinc-200/80 rounded-lg p-3 text-xs leading-relaxed text-zinc-700">
+                <span class="font-semibold text-zinc-900">Reason: </span>${q.reason}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <article class="quiz-question bg-white border border-zinc-200 rounded-xl p-4 sm:p-5 transition">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-mono text-xs font-medium text-zinc-400">Q${batchIndex}.</span>
+                  <h3 id="question-title-${q.id}" tabindex="-1" class="text-sm sm:text-[15px] font-medium text-zinc-900 leading-relaxed">${q.question}</h3>
+                </div>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  <span class="hidden sm:inline font-mono text-[10px] text-zinc-400">${q.paper}</span>
+                  ${statusBadge}
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+
+              ${reasonHtml}
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Bottom Submit Bar vs End-of-Batch Summary Section
+      const submitSection = document.getElementById("submitSection");
+      const summarySection = document.getElementById("batchSummarySection");
+
+      if (!isSubmitted) {
+        submitSection.classList.remove("hidden");
+        summarySection.classList.add("hidden");
+
+        const submitBtn = document.getElementById("submitBatchBtn");
+        const hintEl = document.getElementById("unansweredHint");
+
+        if (answeredCount === 0) {
+          submitBtn.disabled = true;
+          hintEl.textContent = "Choose at least one answer to submit, or answer every question to finish automatically.";
+        } else {
+          submitBtn.disabled = false;
+          hintEl.textContent = `${answeredCount}/${totalQuestions} answered. You can submit now or keep going.`;
+        }
+      } else {
+        submitSection.classList.add("hidden");
+        summarySection.classList.remove("hidden");
+
+        const pct = Math.round((score / totalQuestions) * 100);
+        document.getElementById("summaryHeadline").textContent = `${meta.shortName} score: ${score} / ${totalQuestions} (${pct}%)`;
+        document.getElementById("summarySubtext").textContent =
+          score === totalQuestions
+            ? "Excellent work! You answered every question in this batch accurately."
+            : `You got ${score} right and missed ${totalQuestions - score}. Review the explanations below.`;
+
+        const visible = getVisibleBatches();
+        const currIdx = visible.findIndex(m => m.batch === state.currentBatch);
+        const nextMeta = (currIdx !== -1 && currIdx + 1 < visible.length) ? visible[currIdx + 1] : visible[0];
+        document.getElementById("nextBatchBtn").textContent = nextMeta ? `Start ${nextMeta.shortName} →` : `Next Batch →`;
+
+        const optionLetters = ["a", "b", "c", "d"];
+        const listEl = document.getElementById("consolidatedReasonsList");
+        listEl.innerHTML = batchQs.map((q, i) => {
+          const userChoice = state.answers[q.id];
+          const isCorrect = userChoice === q.answer;
+          const correctLetter = optionLetters[q.answer];
+          const correctText = q.options[q.answer];
+
+          const statusIndicator = isCorrect
+            ? `<span class="text-emerald-600 font-semibold">✓</span>`
+            : `<span class="text-rose-600 font-semibold">✕</span>`;
+
+          return `
+            <div class="py-3.5 first:pt-1 last:pb-1">
+              <div class="flex items-start gap-2 text-xs sm:text-sm">
+                <span class="font-mono text-zinc-400 shrink-0">Q${i + 1}.</span>
+                <div class="flex-1">
+                  <p class="font-medium text-zinc-900">${statusIndicator} ${q.question}</p>
+                  <p class="text-xs text-emerald-700 font-medium mt-1">
+                    Correct: (${correctLetter}) ${correctText}
+                    ${!isCorrect && userChoice !== undefined ? `<span class="text-rose-600 font-normal ml-2">(You selected: (${optionLetters[userChoice]}))</span>` : ""}
+                  </p>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${q.reason}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // Initialize
+    if (matchMedia("(max-width: 570px)").matches) {
+      document.getElementById("sets-panel").open = false;
+      document.getElementById("stats-panel").open = false;
+    }
+    loadState();
+    render();
+  </script>
+</body>
+</html>
